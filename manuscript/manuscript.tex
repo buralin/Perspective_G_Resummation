@@ -401,10 +401,9 @@ Paritioning the electronic Hamiltonian into a zeroth-order contribution and a pe
 \begin{align}
     \hat{H}(\lambda) = \hat{H}_0 + \lambda \hat{V},
 \end{align}
-
-With this, the dynamical part can be expanded order-by-order in perturbation theory
+the self-energy can be expanded in perturbation theory in terms of $\hat{V}$ as
 \begin{align}
-    \pmb{\Sigma}(\omega) &= \sum_{k=2}^{n} \pmb{\Sigma}^{(k)}(\infty)  + \sum_{k=2}^{n} \bM^{(k)}(\omega)
+    \pmb{\Sigma}(\omega) &= \sum_{k=2}^{n} \pmb{\Sigma}^{(k)}(\infty)  + \sum_{k=2}^{n} \bM^{(k)}(\omega).
     \label{eq:GFNSelfEnergy_n}
 \end{align}
 Truncating at order $n$, one obtains the $n$th-order self-energy, denoted as GF($n$) in the following. 
@@ -429,20 +428,19 @@ IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.}
 \label{fig:NeConvergence}
 \end{figure}
 
-To overcome some of these issues, the algebraic diagrammatic construction (ADC) approach has been developed \textbf{cite}.
-The central realization has been that the perturbative expansion of $\bM(\omega)$ can be written as 
+To overcome some of these issues, the algebraic diagrammatic construction (ADC) approach has been developed \textbf{cite}, where the central idea is to represent $\bM(\omega)$ as 
 \begin{align}
     \bM(\omega) = \bU (\omega - \bK - \bC)^{-1} \bU^\dagger,
     \label{eq:Momega}
 \end{align}
-whose order-by-order expansion arises by geomteric series of
+whose order-by-order expansion arises by geometric series of
 \begin{align}
     (\omega - \bK - \bC)^{-1} 
     &= (\omega - \bK)^{-1} + (\omega - \bK)^{-1} \bC (\omega - \bK)^{-1} + \dots \nonumber \\
     &= (\omega - \bK)^{-1} \sum_{n=0}^{\infty} \left[\bC (\omega - \bK)^{-1}\right]^n,
     \label{eq:CExpansion}
 \end{align}
-and expansion in $\bU$
+and $\bU$
 \begin{align}
     \bU = \bU^{(0)} + \bU^{(1)} + \bU^{(2)} + \dots
     \label{eq:UExpansion} 
@@ -458,15 +456,36 @@ The importance of such resummations becomes also evident in Fig.~\ref{fig:NeConv
 In contrast to GF($n$), ADC($n$) shows improved convergence properties.
 Nevertheless, the perturbative expansion based on the bare Coulomb interaction still diverges.
 
-Realizing the the resulting eigenvalue problem Eq.~\eqref{eq:QP_eigenvalue} with the ADC self-energy can be linearized via the so-called supermatrix approach, one can identify the ADC supermatrix as
+Realizing the the resulting eigenvalue problem, Eq.~\eqref{eq:QP_eigenvalue}, in ADC can be rewritten as
+\begin{align}
+     \tilde{\mathbf{M}} \mathbf{X}_n = \epsilon^\mathrm{QP}_n \mathbf{X}_n,
+\end{align} 
+with
 \begin{align}
     \tilde{\mathbf{M}} =
     \begin{pmatrix}
         \pmb{\epsilon} + \pmb{\Sigma}(\infty) & \mathbf{U}\\
         \mathbf{U}^\dagger & \mathbf{K} + \mathbf{C} \\
-    \end{pmatrix} .
-    \label{eq:ISRunion}
+    \end{pmatrix},
 \end{align}
+difficulties due to the non-linearity of Eq.~\eqref{eq:QP_eigenvalue} are circumvented.
+Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\mathbf{M}}$) ensures that all eigenvalues are real.
+
+\subsection{Perturbative expansion: Screened Coulomb interaction}
+
+Resorting to perturbative approach based ion the screened Coulomb interaction offers an alternative route for determining the self-energy. 
+In contrast to the bare Coulomb interaction, the screened Coulomb interaction already includes charge fluctuation effects from the outset. 
+
+At lowest order the self-energy becomes 
+\begin{align}
+    \pmb{\Sigma}(\omega) = G W[G] ,
+\end{align}
+which is the $GW$ approximation. 
+Note that $W$ itself depends on the interacting Green's function $G$.
+
+After integration, the analytic expression for the self-energy ...
+
+\subsection{Perturbative expansion: Dyson vs. non-Dyson}
 
 \clearpage
 \newpage
