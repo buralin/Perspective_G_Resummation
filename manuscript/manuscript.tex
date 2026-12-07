@@ -427,7 +427,7 @@ The convergence towards the exact self-energy is not guaranteed, as illustrated 
 \includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
 \caption{Error of the 2s (a) and 2p (b) IP of Ne against FCI in aug-cc-pVDZ basis (1s orbital is frozen).
 ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$ [Eq.~\eqref{eq:GFNSelfEnergy_n}], solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
-IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.}
+IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11,13$.}
 \label{fig:NeConvergence}
 \end{figure}
 
@@ -457,7 +457,7 @@ Consequently, GF($2$) and ADC($2$) coincide at second order.
 It becomes immediately clear that the ADC construction includes partial infinite-order resummations of the perturbative series through the geometric series in Eq.~\eqref{eq:CExpansion}.
 The importance of such resummations becomes also evident in Fig.~\ref{fig:NeConvergence}.
 In contrast to GF($n$), ADC($n$) shows improved convergence properties.
-Nevertheless, the perturbative expansion based on the bare Coulomb interaction still diverges.
+Nevertheless, the perturbative expansion based on the bare Coulomb interaction still oscillates for the orders displayed and eventually diverges.
 
 Realizing that the resulting eigenvalue problem Eq.~\eqref{eq:QP_eigenvalue} with the ADC self-energy can be linearized via the so-called supermatrix approach, one can identify the ADC supermatrix as
 \begin{align}
@@ -473,17 +473,48 @@ Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\
 
 \subsection{Perturbative expansion: Screened Coulomb interaction}
 
-Resorting to perturbative approach based ion the screened Coulomb interaction offers an alternative route for determining the self-energy. 
-In contrast to the bare Coulomb interaction, the screened Coulomb interaction already includes charge fluctuation effects from the outset. 
+Resorting to perturbative approaches based on the screened Coulomb interaction offers an alternative route for determining the self-energy. 
+In contrast to the bare Coulomb interaction, the screened Coulomb interaction already includes charge fluctuation effects from the outset and therefore might represent a better perturbative starting point. 
 
-At lowest order the self-energy becomes 
+At lowest order, the self-energy becomes 
 \begin{align}
-    \pmb{\Sigma}(\omega) = G W[G] ,
+    \Sigma_{pq}(\omega) =  \lim_{\eta \to 0^+} \sum_{rs}\frac{\mathrm{i}}{2 \pi} \int_{-\infty}^{\infty} d\omega' \, e^{- \mathrm{i} \eta \omega'} G_{rs}(\omega + \omega') W_{pr,qs}(\omega'),
 \end{align}
-which is the $GW$ approximation. 
-Note that $W$ itself depends on the interacting Green's function $G$.
+with $W_{pr,qs}$ denoting the screened Coulomb interaction. 
+Since $\Sigma$ depends only on $G$ and $W$ the approximation is commonly denoted as the $GW$ approximation.
 
-After integration, the analytic expression for the self-energy ...
+The screened Coulomb interaction $W$ can be expressed in terms of the bare Coulomb interaction $v$ and the non-interacting polarizability $\chi_0$ as
+\begin{align}
+    W = v + v \chi^0 W,
+\end{align}
+with
+\begin{align}
+    \chi^0_{pq,rs}(\omega) = \int \frac{d\omega'}{2\pi} G_{pr}(\omega') G_{sq}(\omega' - \omega).
+\end{align}
+Already at this first order, the difficult interconnection of the different quantities $G$, $W$, and $\Sigma$ becomes apparent.
+While $G$ is determined from the Dyson equation [Eq.~\eqref{eq:Dyson}], $\Sigma$ and $W$ also depend on the interacting Green's function $G$.
+This means a self-consistent solution is required, where $G$, $W$, and $\Sigma$ are determined iteratively until convergence.
+This is done in the self-consistent $GW$ procedure, where $G$, $W$, and $\Sigma$ are updated iteratively until convergence is achieved.
+To start the procedure, one typically uses the non-interacting Green's function $G_0$ to compute the initial $W$, denoted as $W_0$, and $\Sigma^{G_0W_0}$.
+This is the $G_0W_0$ approximation.
+If one stops here one realizes that the results depend on the initial choice of $G_0$, which is often referred to as starting point dependence in the literature \textbf{cite}, and is an artifact from the non-self-consistent nature of the $G_0W_0$ approximation.
+Excellent reviews of the $GW$ approximation can be found in Refs.~\citenum{Hedin_1999,Reining_2017,Golze_2019,Marie_2024a}.
+
+
+
+An appealing fact of the $GW$ approximation is its interpretability:
+It describes a particle or hole propagation through the system, and its interaction with the remaining electrons is described by dynamical charge fluctuations captured by the screened Coulomb interaction $W$.
+The $GW$ quasiparticle is therefore an electronic polaron, since the charge fluctuations can be characterized by collective electron-hole excitations, described as bosonic composite particles \cite{Tolle_2022,Tolle_2026}.
+Realizing that this results in a violation of the Pauli exclusion principle, one can understand the so-called self-screening error inherent in the $GW$ approximation, where the particle interacts with the screening cloud it generates itself.
+
+From a chemist's point of view, where exchange effects are known to be essential to accurately model the electronic structure of molecular systems, one might rightfully wonder whether the $GW$ approximation adequately describes quasiparticles and their energies. 
+Luckily, similar to KS-DFT with hybrid functionals, error cancellation results in very accurate quasiparticle energies in many cases.
+The authors of Ref.~\cite{Bruneval_2021} even claimed that there is `The GW Miracle in Many-Body Perturbation Theory for the Ionization Potential of Molecules'.
+The successful application of the $GW$ approximation to molecular systems also manifests in numerical implementations in various electronic structure software packages, enabling practical calculations for a wide range of molecular systems.
+
+Besides the major success of the $GW$ approximation, one major limitation is the lack of systematic improvability. 
+Going beyond the lowest order in $W$ is difficult.
+We will discuss this in greater detail in Sec.~.
 
 \subsection{Perturbative expansion: Dyson vs. non-Dyson}
 
