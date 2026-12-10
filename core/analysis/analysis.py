@@ -12,7 +12,7 @@ print(data_ref['qsGW_SRG_QP_failed_final'].value_counts())
 print(data_ref['qsGW_SRG_QP_failed_final'].value_counts())
 diff_gw_pbeh = (data_ref['G0W0_PBEh_eV'] - data_ref['CVS_FCI_eV'])
 # %%
-fig, ax1 = plt.subplots(1, 1, figsize=(8, 4), sharey=True)
+fig, ax1 = plt.subplots(1, 1, figsize=(6, 5), sharey=True)
 # data
 error = [
     data_ref['G0W0_HF_error_eV'],
@@ -79,7 +79,13 @@ ax1.grid(True, linestyle='--', color='gray', alpha=0.7)
 plot_violin_with_mae(ax1, error, positions, models, maes)
 
 ax1.set_ylabel('$\\Delta E$ / eV')
-ax1.axhline(0, color='tab:red', linewidth=2, linestyle='-', alpha=0.7)
+ax1.axhline(0, color='black', linewidth=2, linestyle='-', alpha=0.7)
+
+for label in ax1.get_xticklabels():
+    label.set_fontweight("bold")
+    label.set_fontsize(20)
+    label.set_rotation(90)
+
 plt.tight_layout()
 #plt.savefig("violin_plot_core.pdf")
 plt.show()
