@@ -174,6 +174,7 @@
 \newcommand{\beps}{\boldsymbol{\epsilon}}
 \newcommand{\bh}{\boldsymbol{h}}
 \newcommand{\bF}{\boldsymbol{F}}
+\newcommand{\bP}{\boldsymbol{P}}
 \newcommand{\bcK}{\boldsymbol{\mathcal{K}}}
 
 \newcommand{\hT}{\Hat{T}}
@@ -381,6 +382,7 @@ Having emerged from different communities, these two paradigms have largely deve
 In either case, the approximate self-energy corrects the poles of $\bG^0$ via the Dyson equation [Eq.~\eqref{eq:Dyson}]
 \begin{align}
     \bG(\omega) = (\bG^0(\omega)^{-1} - \bSig(\omega))^{-1}.
+    \label{eq:Dyson2}
 \end{align}
 To avoid scanning $\bG(\omega)$ to identify its poles, one can make use of the condition
 \begin{align}
@@ -471,6 +473,11 @@ Realizing that the resulting eigenvalue problem Eq.~\eqref{eq:QP_eigenvalue} wit
 \end{align}
 difficulties due to the non-linearity of Eq.~\eqref{eq:QP_eigenvalue} are circumvented.
 Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\mathbf{M}}$) ensures that all eigenvalues are real.
+For $n = \infty$, the ADC($\infty$) method becomes exact and we can solve the Dyson equation exactly, compare Eq.~\eqref{eq:Dyson2}
+\begin{align}
+    \bG(\omega) = (\underbrace{\omega \mathbf{1} - \bF}_{\bG^0(\omega)^{-1}} - \underbrace{\pmb{\Sigma}(\infty) - \bU (\omega \mathbf{1} - \bK - \bC)^{-1} \bU^\dagger}_{\pmb{\Sigma(\omega)}} )^{-1}.
+    \label{eq:Dyson3}
+\end{align}
 
 \subsection{Perturbative expansion: Screened Coulomb interaction}
 
@@ -535,12 +542,69 @@ Above all, it is still an open question how to go beyond $GW$ in a systematic ma
 
 \subsection{Perturbative expansion: Dyson vs. non-Dyson}
 
+So far, we restricted the discussion on different perturbative expansions for the self-energy, which can then be used to construct approximations to the interaction Green's function and quasiparticle energies via the Dyson equation.
+Particularly, within the quantum chemistry community alternative perturbative expansions, which approximate the wavefunction of the $N$ ground- and $N\pm1$ electronic states [Eq.~\eqref{eq:Lehmann}] directly, have been developed \textbf{cite}.
+To highlight the difference to the former approach, we denote this strategy as the non-Dyson perturbative expansion in the following.
 
+Since there seems to be some confusion about similarities and difference regarding these two approaches (Dyson vs. non-Dyson perturbative expansions), we would like to highlight the key distinctions first.
 
+We start by rewriting the Dyson equation, making use of the supermatrix $\tilde{M}$ as
+\begin{align}
+    \bG(\omega) = 
+    \bP^\dagger
+    \left[\omega \mathbf{1}  - \tilde{\bM}\right]^{-1}
+    \bP
+    \label{eq:Dyson_tildeM}
+\end{align}
+being identical to Eq.~\eqref{eq:Dyson3} with $\mathbf{P}$ denoting the projection onto the 1-particle space
+\begin{align}
+    \bP = 
+    \begin{pmatrix}
+        \mathbf{1}_1 \\
+        0
+    \end{pmatrix}.
+\end{align}
+Realizing that $\tilde{M}$ can be also derived through the equation-of-motion formalism in a suitable excitation basis, e.g.,
+\begin{align}
+    \tilde{\bM}_{\nu \mu} = \bra{\Phi_0} \left[ \hat{C}_\nu \left[ \hat{H}, \hat{C}_\mu^\dagger \right]\right]_+ \ket{\Phi_0}
+\end{align}
+with $\left[ \dots \right]_+$ denoting the anticommutator, and $\hat{C}_\nu$ being the excitation operators defining the chosen excitation basis.
+\iffalse
+The requirement of having an underlying Dyson boils down to
+\begin{align}
+    \mathbf{P}_p 
+    &=
+    \begin{pmatrix}
+        \bra{\Phi_0} \left[ a_p, \hat{C}_1 \right] \ket{\Phi_0} \\
+        \bra{\Phi_0} \left[ a^\dagger_q, \hat{C}_1 \right] \ket{\Phi_0} \\
+        \bra{\Phi_0} \left[ a_p, \hat{C}_2 \right] \ket{\Phi_0} \\ 
+        \bra{\Phi_0} \left[ a^\dagger_q, \hat{C}_2 \right] \ket{\Phi_0} \\
+        \vdots
+    \end{pmatrix} \nonumber \\
+    &= 
+    \begin{pmatrix}
+        \delta_{p1} \\
+        \delta_{q1}\\
+        0 \\
+        0 \\
+        \vdots
+    \end{pmatrix},
+\end{align}
+highlighting that the commutator with higher-order excitation operators $2,\dots$ vanishes in the projection onto the 1-particle space.
 
+However, if we first approximate the ground-state wavefunction via a wave-operator $\hat{X}$
+\begin{align}
+    \ket{\Psi_0} \approx \hat{X} \ket{\Phi_0},
+\end{align}
+Eq~\eqref{eq:Dyson3} now involves the approximate ground-state wavefunction $\hat{X} \ket{\Phi_0}$ instead of $\ket{\Phi_0}$, resulting in additional couplings between the one-particle space the $2, 3, \dots$ excitation spaces.
+Consequently, Eq.~\eqref{eq:Dyson_tildeM} will not correspond to the Dyson equation in the usual sense.
 
-\clearpage
-\newpage
+However, the wave-operator is commonly determined from decoupling conditions of the reference determinant $\Phi_0$ from its excited configurations $\Phi^a_i, \Phi^{ab}_{ij}, \dots$.
+In this case $N\pm1$ sector are (approximately) decoupled, and the $N+1$ and $N-1$ part of the Green's function can be solved for separately \textbf{cite}.
+
+\textbf{Next CC and ISR-ADC}
+\fi
+
 \iffalse
 \subsection{Expansions in the Coulomb interaction}
 The exact self-energy may be expressed as 
@@ -1189,7 +1253,7 @@ Instead, the different components of $\bG$ have to determined separately. (See a
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \fi
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section*{References}
+%\section*{References}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 %%%%%%%%%%%%%%%%%%%%%%%%
