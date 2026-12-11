@@ -263,8 +263,17 @@
 	\email{loos@irsamc.ups-tlse.fr}
 	\affiliation{\LCPQ}
 
+\iffalse
 \begin{abstract}
-\textbf{Abstract:} abstract abstract ... 
+\textbf{This is ai generated; I have not read. Please verify the content carefully.}
+\textbf{Abstract:} The one-body Green's function provides a unified framework for describing charged excitations, quasiparticles, satellites, and ground-state properties of molecules and materials.
+Its central ingredient, the self-energy, is in practice approximated through infinite partial resummations of the perturbation series.
+Two such resummations have become standard in different communities: the $GW$ approximation, built on the dynamically screened Coulomb interaction and widely used in condensed-matter physics, and the algebraic diagrammatic construction (ADC), built on the bare Coulomb interaction and popular in molecular quantum chemistry.
+Both are remarkably successful for principal ionization potentials, yet neither offers a reliable route to systematic improvement:
+$GW$ deteriorates for inner-valence, satellite, and core ionizations, while the ADC($n$) hierarchy converges irregularly or even diverges with increasing order, in stark contrast to the rapid convergence of the coupled-cluster hierarchy.
+In this Perspective, we examine the origin of these limitations, clarify the relation between Dyson and non-Dyson constructions of the Green's function, and trace the decisive role of ground-state correlation.
+We then discuss routes beyond $GW$ and low-order ADC, namely vertex corrections, the Faddeev construction, and parquet theory, and argue that consistently coupling the relevant correlation channels can matter more than resumming each channel separately to higher order.
+Throughout, we seek to shed light on a central question: why do comparatively simple resummations sometimes outperform formally more complete approximations?
 \iffalse
 \bigskip
 \begin{center}
@@ -273,7 +282,7 @@
 \bigskip
 \fi
 \end{abstract}
-
+\fi
 \maketitle
 
 \section{Introduction}
@@ -407,7 +416,7 @@ Partitioning the electronic Hamiltonian into a zeroth-order contribution and a p
     \hat{H}(\lambda) = \hat{H}_0 + \lambda \hat{V},
 \end{align}
 
-With this, and $\hat{H}_0$ the Fock operator of a Hartree--Fock reference (M{\o}ller--Plesset partitioning), the self-energy can be expanded order-by-order in perturbation theory
+With this, and $\hat{H}_0$ the Fock operator of a Hartree--Fock reference (M{\o}ller--Plesset partitioning), the self-energy can be expanded order-by-order in perturbation theory (in $\lambda$)
 \begin{align}
     \bSig(\omega) &= \sum_{k=3}^{n} \bSig^{(k)}(\infty)  + \sum_{k=2}^{n} \bM^{(k)}(\omega)
     \label{eq:GFNSelfEnergy_n}
@@ -475,7 +484,7 @@ difficulties due to the non-linearity of Eq.~\eqref{eq:QP_eigenvalue} are circum
 Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\mathbf{M}}$) ensures that all eigenvalues are real.
 For $n = \infty$, the ADC($\infty$) method becomes exact and we can solve the Dyson equation exactly, compare Eq.~\eqref{eq:Dyson2}
 \begin{align}
-    \bG(\omega) = (\underbrace{\omega \mathbf{1} - \bF}_{\bG^0(\omega)^{-1}} - \underbrace{\pmb{\Sigma}(\infty) - \bU (\omega \mathbf{1} - \bK - \bC)^{-1} \bU^\dagger}_{\pmb{\Sigma(\omega)}} )^{-1}.
+    \bG(\omega) = \Big(\underbrace{\omega \mathbf{1} - \beps}_{\bG^0(\omega)^{-1}} - \underbrace{\big[\bSig(\infty) + \bU (\omega \mathbf{1} - \bK - \bC)^{-1} \bU^\dagger\big]}_{\bSig(\omega)} \Big)^{-1}.
     \label{eq:Dyson3}
 \end{align}
 
@@ -506,7 +515,7 @@ with
 \begin{align}
     \chi^0_{pq,rs}(\omega) = \int \frac{d\omega'}{2\pi} G_{pr}(\omega') G_{sq}(\omega' - \omega).
 \end{align}
-It becomes clear that the screened Coulomb interaction $W$ itself arises from an infinite series of charge fluctuation processes, as captured by the non-interacting polarizability $\chi^0$
+It becomes clear that the screened Coulomb interaction $W$ itself arises from an infinite series of charge fluctuation processes, described through the non-interacting polarizability $\chi^0$
 \begin{align}
     W = v + v \chi^0 v + v \chi^0 v \chi^0 v + \dots .
 \end{align}
@@ -537,73 +546,54 @@ The successful application of the $GW$ approximation to molecular systems also m
 The accuracy of the $GW$ approximation nonetheless degrades rapidly for non-principal ionization potentials, as reflected in the mean absolute error (MAE) of $0.34$ eV for the principal IPs versus $0.42$ eV for the remaining ones. The deterioration is even more pronounced for core IPs [Fig.~\ref{fig:GWOverview} c)], where $GW$ in this case exhibits substantially larger errors than for valence IPs.
 Empirically adjusted starting points, denoted $G_0W_0$@PBE($\alpha$), appear to mitigate these errors, although their transferability may be limited.
 These observations show that, despite the considerable success of the $GW$ approximation, significant challenges remain. 
-Above all, it is still an open question how to go beyond $GW$ in a systematic manner so as to remedy the deficiencies noted above. We examine this question in more detail in Sec.~\ref{sec:beyond_gw}.
+Above all, it is still an open question how to go beyond $GW$ in a systematic manner so as to remedy the deficiencies noted above. We examine this question in more detail in Sec.~\ref{sec:beyond}.
 
 
-\subsection{Perturbative expansion: Dyson vs. non-Dyson}
+\subsection{Perturbative expansion: Dyson vs.\ non-Dyson}
+\JT{Include discussion on Christopher Coveneys approach}
 
-So far, we restricted the discussion on different perturbative expansions for the self-energy, which can then be used to construct approximations to the interaction Green's function and quasiparticle energies via the Dyson equation.
-Particularly, within the quantum chemistry community alternative perturbative expansions, which approximate the wavefunction of the $N$ ground- and $N\pm1$ electronic states [Eq.~\eqref{eq:Lehmann}] directly, have been developed \textbf{cite}.
-To highlight the difference to the former approach, we denote this strategy as the non-Dyson perturbative expansion in the following.
+So far, we have restricted the discussion to different perturbative expansions for the self-energy, which can then be used to construct approximations to the interacting Green's function and quasiparticle energies via the Dyson equation.
+In particular, within the quantum chemistry community, alternative perturbative expansions, which directly approximate the wavefunctions of the $N$-electron ground state and the $(N\pm1)$-electron states [Eq.~\eqref{eq:Lehmann}], have been developed.\cite{Schirmer_1991,Mertins_1996,Schirmer_1998,Trofimov_2005,Nooijen_1992,Nooijen_1993,Stanton_1994,Nooijen_1995}
+To highlight the difference from the former approach, we refer to this strategy as the non-Dyson perturbative expansion in the following.
 
-Since there seems to be some confusion about similarities and difference regarding these two approaches (Dyson vs. non-Dyson perturbative expansions), we would like to highlight the key distinctions first.
+Since there seems to be some confusion about the similarities and differences between these two approaches (Dyson vs.\ non-Dyson perturbative expansions), we would like to highlight the key distinctions first.
 
-We start by rewriting the Dyson equation, making use of the supermatrix $\tilde{M}$ as
+We start by rewriting the Dyson equation, making use of the supermatrix $\tilde{\bM}$ [Eq.~\eqref{eq:ISRunion}] as
 \begin{align}
     \bG(\omega) = 
     \bP^\dagger
     \left[\omega \mathbf{1}  - \tilde{\bM}\right]^{-1}
-    \bP
+    \bP,
     \label{eq:Dyson_tildeM}
 \end{align}
-being identical to Eq.~\eqref{eq:Dyson3} with $\mathbf{P}$ denoting the projection onto the 1-particle space
+which is identical to Eq.~\eqref{eq:Dyson3}, with $\bP$ denoting the projection onto the one-particle space
 \begin{align}
     \bP = 
     \begin{pmatrix}
         \mathbf{1}_1 \\
-        0
+        \mathbf{0}
     \end{pmatrix}.
 \end{align}
-Realizing that $\tilde{M}$ can be also derived through the equation-of-motion formalism in a suitable excitation basis, e.g.,
-\begin{align}
-    \tilde{\bM}_{\nu \mu} = \bra{\Phi_0} \left[ \hat{C}_\nu \left[ \hat{H}, \hat{C}_\mu^\dagger \right]\right]_+ \ket{\Phi_0}
-\end{align}
-with $\left[ \dots \right]_+$ denoting the anticommutator, and $\hat{C}_\nu$ being the excitation operators defining the chosen excitation basis.
-\iffalse
-The requirement of having an underlying Dyson boils down to
-\begin{align}
-    \mathbf{P}_p 
-    &=
-    \begin{pmatrix}
-        \bra{\Phi_0} \left[ a_p, \hat{C}_1 \right] \ket{\Phi_0} \\
-        \bra{\Phi_0} \left[ a^\dagger_q, \hat{C}_1 \right] \ket{\Phi_0} \\
-        \bra{\Phi_0} \left[ a_p, \hat{C}_2 \right] \ket{\Phi_0} \\ 
-        \bra{\Phi_0} \left[ a^\dagger_q, \hat{C}_2 \right] \ket{\Phi_0} \\
-        \vdots
-    \end{pmatrix} \nonumber \\
-    &= 
-    \begin{pmatrix}
-        \delta_{p1} \\
-        \delta_{q1}\\
-        0 \\
-        0 \\
-        \vdots
-    \end{pmatrix},
-\end{align}
-highlighting that the commutator with higher-order excitation operators $2,\dots$ vanishes in the projection onto the 1-particle space.
+The simple form of the projector reflects the single-determinant reference underlying $\bG^0$: $\bG^0(\omega)^{-1}$ acts in the one-particle space only, and all correlation effects are folded into $\bSig(\omega)$ through the couplings $\bU$ to the higher configurations.
+Going beyond a non-interacting reference Green's function in a field-theoretical approach is not straightforward and is an active area of research.\cite{Wang_2026}
 
-However, if we first approximate the ground-state wavefunction via a wave-operator $\hat{X}$
+A correlated wavefunction-based method, in contrast, does not directly allow for such a simple projector.\cite{tarantelli1992configuration,Mertins_1996b}
+The simple projector can be recovered by explicitly orthogonalizing the higher excitation operators against the one-particle operators within the intermediate-state representation (ISR), at the price of a direct coupling between the $(N+1)$ and $(N-1)$ configurations.\cite{tarantelli1992configuration}
+Hence, an alternative approach for the determination of the Green's function is commonly employed.
+Wavefunction-based electronic structure approaches decouple the reference determinant $\Phi_0$ from its excited configurations ($\Phi^a_i$, $\Phi^{ab}_{ij}$, etc.) in the transformed Hamiltonian $\bar{H} = \hat{X}^{-1} \hat{H} \hat{X}$, with $\hat{X}$ denoting the wave operator that generates the correlated ground state from $\Phi_0$.
+Since $\Phi_0$ thereby becomes an eigenstate of $\bar{H}$, the $\bG^+$ (electron addition) and $\bG^-$ (electron removal) components of the Green's function, i.e., the first and second terms of Eq.~\eqref{eq:Lehmann}, can be determined separately.
+In the case of the $\bG^+$ component, one considers excitations that add an electron to the reference determinant, while for the $\bG^-$ component, one considers excitations that remove an electron from the reference determinant.
+Writing $\bG^+$ explicitly in the basis of 1p, 2p1h, 3p2h, \dots\ configurations, one finds
 \begin{align}
-    \ket{\Psi_0} \approx \hat{X} \ket{\Phi_0},
+    \bG^+(\omega) = 
+    \boldsymbol{f}^\dagger \left( \omega \mathbf{1} - \bar{\bM} \right)^{-1} \boldsymbol{f},
 \end{align}
-Eq~\eqref{eq:Dyson3} now involves the approximate ground-state wavefunction $\hat{X} \ket{\Phi_0}$ instead of $\ket{\Phi_0}$, resulting in additional couplings between the one-particle space the $2, 3, \dots$ excitation spaces.
-Consequently, Eq.~\eqref{eq:Dyson_tildeM} will not correspond to the Dyson equation in the usual sense.
-
-However, the wave-operator is commonly determined from decoupling conditions of the reference determinant $\Phi_0$ from its excited configurations $\Phi^a_i, \Phi^{ab}_{ij}, \dots$.
-In this case $N\pm1$ sector are (approximately) decoupled, and the $N+1$ and $N-1$ part of the Green's function can be solved for separately \textbf{cite}.
-
-\textbf{Next CC and ISR-ADC}
-\fi
+with $\boldsymbol{f}$ being the effective transition amplitudes, and $\bar{\bM}$ denoting the effective Hamiltonian in the chosen excitation basis.
+A common approach for determining $\bar{\bM}$ is the equation-of-motion formalism.\cite{Rowe_1968a,Pickup_1973,Simons_1973,Linderberg_2004}
+This also establishes the link between EOM theory and the one-particle Green's function. 
+If one is only interested in the eigenvalues of $\bar{\bM}$, i.e., the ionization potentials and electron affinities, the explicit form of the transition amplitudes $\boldsymbol{f}$ is not required and one can focus solely on the diagonalization of $\bar{\bM}$.
+Famously, this route has been taken in the non-Dyson ADC approach,\cite{Schirmer_1998,Trofimov_2005,Schirmer_1991,Mertins_1996,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Banerjee_2019,Banerjee_2023,Leitner2024Fourth-OrderMethods,Dreuw_2023} and within the equation-of-motion coupled-cluster (EOM-CC) framework.\cite{Stanton_1993a,Stanton_1994,Nooijen_1995,Nooijen_1992,Nooijen_1993,Musial_2003a,Musial_2003b,Krylov_2008}
+Note that in non-Hermitian formulations such as EOM-CC, $\bar{\bM}$ is non-Hermitian and $\boldsymbol{f}^\dagger$ has to be replaced by the corresponding left-hand transition amplitudes.
 
 \iffalse
 \subsection{Expansions in the Coulomb interaction}
