@@ -100,7 +100,7 @@ print(calc_mad(states, np.array(data_order_gw_1['Energy (eV)']) - np.array(data_
 print(calc_mad(states, np.array(data_order_qsgw_1['Energy (eV)']) - np.array(data_order_ref_1['Energy (eV)'])))
 # %%
 methods = ["GF($2$)", "CC2", "CCSD", "CCSDT", "CCSDTQ","$G_0W_0$ ","$G_0W_0$ (1st)", "$G_0W_0$ (rest)", "qs$GW$", 'qs$GW$ (1st)', 'qs$GW$ (rest)']
-mae = [0.807, 0.769, 0.175, 0.041, 0.010, 0.453, 0.345, 0.418, 0.336, 0.209, 0.524]
+mae = [0.807, 0.769, 0.175, 0.041, 0.010, 0.453, 0.345, 0.524, 0.336, 0.209, 0.418]
 # Create figure
 fig, ax = plt.subplots(figsize=(8, 4))
 
