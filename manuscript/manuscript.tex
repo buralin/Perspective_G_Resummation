@@ -604,174 +604,174 @@ If one is only interested in the eigenvalues of $\bar{\bM}$, i.e., the ionizatio
 Famously, this route has been taken in the non-Dyson ADC approach,\cite{Schirmer_1998,Trofimov_2005,Schirmer_1991,Mertins_1996,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Banerjee_2019,Banerjee_2023,Leitner2024Fourth-OrderMethods,Dreuw_2023} and within the equation-of-motion coupled-cluster (EOM-CC) framework.\cite{Stanton_1993a,Stanton_1994,Nooijen_1995,Nooijen_1992,Nooijen_1993,Musial_2003a,Musial_2003b,Krylov_2008}
 Note that in non-Hermitian formulations such as EOM-CC, $\bar{\bM}$ is non-Hermitian and $\boldsymbol{f}^\dagger$ has to be replaced by the corresponding left-hand transition amplitudes.
 
-\iffalse
-\subsection{Expansions in the Coulomb interaction}
-The exact self-energy may be expressed as 
-\begin{align}
-    \bSig(\omega) =& \bSig(\infty) + \bU^{+} \left(\omega - \bK^{+} - \bC^{+}\right)^{-1} \bU^{+\dagger} \nonumber \\
-    &+ \bU^{-} \left(\omega + \bK^{-} + \bC^{-}\right)^{-1} \bU^{-\dagger},
-    \label{eq:SigmaADC}
-\end{align}
-with separate electron addition $(N+1)$ and removal $(N-1)$ parts. This split of the self-energy follows from time ordering and holds order by order in perturbation theory. $\bK^{\pm}$ contains the zeroth-order configuration energies (2p1h, 2h1p, \dots), $\bC^{\pm}$ their couplings, and $\bU^{\pm}$ the couplings to the one-particle states. For the exact self-energy, these matrices span the complete space of 2p1h, 3p2h, \dots\ and 2h1p, 3h2p, \dots\ configurations, and $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$ are power series in the interaction.
-
-\subsubsection{\label{sec:GFn}The $n$th-order Self-Energy}
-
-The conceptually simplest way to approximate this self-energy is through an order-by-order expansion. For the $(N+1)$ part (dropping the superscript $+$), the first orders are
-\begin{align}
-    \bSig^{\mathrm{GF}(n)}(\omega) =& \bSig^{[n]}(\infty) + \bU^{(1)} \bg(\omega) \bU^{(1)\dagger} \nonumber \\
-    &+ \bU^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bU^{(1)\dagger} + \big[ \bU^{(1)} \bg(\omega) \bU^{(2)\dagger} + \mathrm{h.c.} \big] \nonumber \\
-    &+ \bU^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bU^{(1)\dagger} + \dots.
-    \label{eq:GFn}
-\end{align}
-This is the GF($n$) self-energy. The superscripts denote the order in the interaction, $\bSig^{[n]}(\infty)$ is the static part through order $n$, $\bg(\omega) = (\omega - \bK)^{-1}$ is the zeroth-order resolvent, and the three lines contain the second-order, the third-order, and part of the fourth-order terms. By construction, this truncation is equivalent to summing all irreducible self-energy diagrams through order $n$.
-
-The result is no longer a resolvent. Instead, it has poles of increasing multiplicity at the zeroth-order energies $\bK^{\pm}$. As such, it loses two important properties that the resolvent structure of the self-energy guarantees: real quasiparticle solutions and positive spectral weights. This loss appears from third order on.\cite{Winter_1972,Cederbaum_1973}
-
-The self-energy of Eq.~\eqref{eq:GFn} directly inherits the ground-state correlation energies of the $N$-~and $(N \pm 1)$-particle systems to $n$th order. Of course, this can already be inferred from the definition of the exact Green's function Eq.~\eqref{eq:Lehmann}, together with Eq.~\eqref{eq:Dyson}. To illustrate this point we write the second-order self-energy in a basis of Hartree--Fock spin orbitals, with $i,j$ occupied, $a,b$ virtual, and $p,q$ arbitrary,
-\begin{align}
-    \Sigma^{(2)}_{pq}(\omega) =& \frac{1}{2}\sum_{iab} \frac{\langle pi||ab\rangle \langle ab||qi\rangle}{\omega + \epsilon_i - \epsilon_a - \epsilon_b} + \frac{1}{2}\sum_{ija} \frac{\langle pa||ij\rangle \langle ij||qa\rangle}{\omega + \epsilon_a - \epsilon_i - \epsilon_j} \;.
-    \label{eq:Sigma2}
-\end{align}
-The first and the second term are the $(N+1)$ (2p1h) and the $(N-1)$ (2h1p) branch of Eq.~\eqref{eq:SigmaADC} to lowest order. In a diagonal, frequency-independent approximation, the energy required to remove an electron from the $k$th orbital is then obtained by setting $\omega = \epsilon_k$. The $(N-1)$ branch then describes the relaxation of the remaining electrons around the hole and lowers the IP. The $(N+1)$ branch equals the sum of the MP2 pair energies of the removed electron. Physically, this describes that removing an electron also removes its ground-state pair correlation.\cite{Pickup_1973,Cederbaum_1977a,SzaboBook} More generally, since $\mathrm{IP} = E_{N-1} - E_N$, any self-energy that is exact through order $n$ contains the MP series of the ground-state energy through this order; in Eq.~\eqref{eq:GFn}, it enters through $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$. A proof to order $n \leq 3$ has been given by \citet{Hirata_2017}.
-
-\subsubsection{\label{sec:adc}Algebraic Diagrammatic Construction}
-
-ADC($n$) instead keeps the resolvent form and truncates only its matrices, i.e., the configuration space and the orders of $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$. It does so in a way that the self-energy is exact through order $n$.
-Almost as a by-product of this construction, it resums certain diagram classes to infinite order. This can be seen from the expansion of the resolvent as a power series through the identity
-\begin{equation}
-\left(\omega - \bK^{+} - \bC^{+}\right)^{-1} = 
-\sum_{r \geq 0} \left[\left(\omega - \bK^{+} \right)^{-1}\bC^{+} \right]^r
-\left(\omega - \bK^{+} \right)^{-1} \;,
-\end{equation}
-and analogously for the $(N-1)$ branch. 
-
-Historically, ADC emerged from a broader effort to construct propagators with a consistent treatment of the ground state that includes the diagrammatic methods of \citet{Cederbaum_1977a}, equation-of-motion and superoperator methods,\cite{Rowe_1968a,Simons_1973,Linderberg_2004} self-consistent propagators built on correlated references such as antisymmetrized geminal powers,\cite{Born_1980,Weiner_1980,Weiner_1983} as well as a propagator based on the unitary coupled-cluster (UCC) ansatz.\cite{prasad1985some,Kutzelnigg_1982,mukherjee1989effective} Much of this work was eventually absorbed into ADC and its intermediate-state representation (see below),\cite{Schirmer_1982,Schirmer_1983,Schirmer_1991} and into coupled-cluster Green's-function\cite{Nooijen_1992,Nooijen_1993} and equation-of-motion methods.\cite{Stanton_1993a,Krylov_2008}
-
-There are several ways to build an ADC of the self-energy. In the original formulation of Dyson-ADC,\cite{Schirmer_1983} the matrices in Eq.~\eqref{eq:SigmaADC} are fixed by comparison with the diagrammatic expansion of $\bSig$ through order $n$, and the static part $\bSig(\infty)$ is obtained from the ground-state density matrix.\cite{Schirmer_1983}
-Ionization and attachment are coupled through the Dyson equation [Eq.~\eqref{eq:Dyson}], so that both sectors enter every pole of $\bG$.
-
-In non-Dyson ADC,\cite{Schirmer_1998,Trofimov_2005} the IP and EA parts of $\bG$ [Eq.~\eqref{eq:Lehmann}] are built separately, which leads to separate IP- and EA-ADC eigenvalue problems.
-For the IPs, only $(N-1)$ configurations (1h, 2h1p, \dots) are needed. The eigenvalues are directly the IPs, and the spectral weights follow from the transition moments.
-This does, however, not mean that the IP part neglects the EA part.
-As we have just seen, this term includes the ground-state correlation energy that is lost upon ionization
-and cannot be neglected. It is folded statically into the ionization sector and becomes part of the static self-energy.
-
-From fourth order on, a naive static fold is no longer correct, and the consistent form follows from the intermediate-state representation,\cite{Schirmer_1991,Schirmer_2018} nowadays, the most popular way to formulate ADCs.\cite{Dreuw_2023,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Leitner2022ThePropagator,Leitner2024Fourth-OrderMethods,Banerjee_2019,Banerjee2022Non-DysonSolids,Banerjee_2023}
-The intermediate states $\ket{\tilde{\Psi}_J}$ are obtained by applying excitation operators of increasing excitation class ($a_i$, $a^\dagger_a a_j a_i$, \dots) to the perturbatively expanded (MP) ground state, followed by orthonormalization of each class against all lower classes.
-For non-Dyson ADC, this procedure is usually applied to the individual branches of $\bG$
-directly. In the complete $(N \pm 1)$-electron spaces, this procedure is exact.
-ADC($n$) keeps only as many operator classes as needed for $\bG$ to be exact through order $n$.
-\citet{Mertins_1996} have shown that UCC($n$) and ADC($n$) methods can both be obtained in the same framework with different intermediate states.
-
-For Dyson ADC, the IS procedure is more subtle.
-To obtain $\bSig$, one uses all operators that add one electron, i.e., the $(N+1)$ operators ($a^\dagger_a$, $a^\dagger_a a^\dagger_b a_j$, \dots) together with the adjoints of the $(N-1)$ operators ($a^\dagger_i$, $a^\dagger_i a^\dagger_j a_b$, \dots).
-The ISR matrix then assumes the form
-\begin{align}
-    \tilde{\bM} =
-    \begin{pmatrix}
-        \beps + \bSig(\infty) & \bU^{-} & \bU^{+} \\
-        \bU^{-\dagger} & -\bK^{-} - \bC^{-} & \bX \\
-        \bU^{+\dagger} & \bX^{\dagger} & \bK^{+} + \bC^{+}
-    \end{pmatrix} \;.
-    \label{eq:ISRunion}
-\end{align}
-Projecting its resolvent onto the one-particle block gives $\bG$ in Dyson form.
-In the complete space and to all orders, this is exact, and the ISR is thus equivalent to the diagrammatic construction.
-However, Eq.~\eqref{eq:ISRunion} does not separate into IP and EA contributions, as it contains a block $\bX$ that couples the $(N+1)$ and $(N-1)$ configurations.
-The self-energy therefore only takes the form of Eq.~\eqref{eq:SigmaADC} after a further transformation that decouples the two sectors order by order.\cite{tarantelli1992configuration}
-As demonstrated in the supplementary material, diagrammatic ADC($n$) is exactly this decoupled form.
-
-If the sectors are not decoupled, i.e., the $(N+1)$ and $(N-1)$ intermediate states are built separately and inserted directly into Eq.~\eqref{eq:SigmaADC}, one obtains the two-sector ISR.
-This amounts to dropping $\bX$.
-As shown by Tarantelli and Cederbaum,\cite{tarantelli1992configuration} $\bX$ vanishes in zeroth and first order (the orders that enter ADC(2) and ADC(3)), but not in second order.
-Therefore, the two-sector ISR is identical to diagrammatic ADC through third order, but differs from fourth order on.
-At second order $\bX$ contains information on the ionization-induced change in ground-state correlation due to connected triples that enter the wave 
-function for the first time at second order and the energy at fourth order in perturbation theory. 
-Generally, this contribution is small. In practice, all variants differ much less from one another than from the exact result (see below).
-
-
-
-\subsection{The $GW$ approximation}
-
-\begin{figure}
-\includegraphics[width=\columnwidth]{../core/analysis/violin_plot_core.pdf}
-\caption{Error distribution of core IPs for the }
-\end{figure}
-
-\begin{figure}[htb]
-\includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
-\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
-ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
-IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
-Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
-\label{fig:NeConvergence}
-\end{figure}
-\fi
-\iffalse
-\subsection{Why are GW and ADC so difficult to improve?}
-
-\subsubsection{ADC benchmarks}
-
-
-\begin{figure}[htb]
-\includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
-\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
-ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
-IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
-Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
-\label{fig:NeConvergence}
-\end{figure}
-
-\begin{figure}[htb]
-\includegraphics[width=\columnwidth]{figures/ne_adc_cc_gf}
-\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
-ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
-IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
-Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
-\label{fig:NeConvergence}
-\end{figure}
-
-\begin{figure*}[htb]
-\includegraphics[width=\textwidth]{figures/ne_mp_series}
-\caption{MP series of the ground state ($N$) and of the 2p and 2s Koopmans cation states ($N-1$) of Ne.
-(a) Magnitude of the energy coefficients $E^{(k)}$ in cc-pVDZ and (b) in aug-cc-pVDZ; filled symbols: $E^{(k)} > 0$, open symbols: $E^{(k)} < 0$.
-(c) Ratio of successive coefficients, $|E^{(k)}/E^{(k-1)}|$, in aug-cc-pVDZ, together with the ratio of successive errors of non-Dyson ADC($n$), $|\mathrm{ADC}(n) - \mathrm{FCI}| / |\mathrm{ADC}(n-1) - \mathrm{FCI}|$, for the 2p and 2s IPs (Fig.~\ref{fig:NeConvergence}).}
-\label{fig:NeMP}
-\end{figure*}
-
-Being exact through order $n$ does not mean being accurate at the physical interaction strength.
-Fig.~\ref{fig:NeConvergence} shows this for the 2s and 2p IPs of Ne,
-where the full series can be followed to high order (up to ADC(11)/GF(11) and IP-EOM-CCSDTQPH)
-and compared against FCI in the same basis.
-Neon in an augmented basis set is a well-known case of a divergent MP perturbation series for the ground state (Fig.~\ref{fig:NeMP})\cite{Olsen1996} due to a back-door intruder state, a singularity inside the unit circle, at $\lambda \approx -0.8$ for Ne/aug-cc-pVDZ.\cite{Olsen_2000}
-From the discussion in Section~\ref{sec:GFn}, it is clear that the GF$(n)$ self-energy will inherit this intruder due to the ground-state correlation. Indeed, while in the cc-pVDZ basis set GF($n$) shows an oscillatory but slow convergence pattern, the series diverges in the aug-cc-pVDZ basis set. The 2p error grows with increasing perturbation order, and for the 2s state, no solution is found for odd orders starting from $n=5$. This reflects the fact that the inner-valence hole lies close in energy to many 2h1p satellite configurations in the augmented basis. The same mechanism underlies the breakdown of the quasiparticle picture for inner-valence ionizations in molecules.\cite{Cederbaum_1977,Schirmer_1978b} 
-
-In addition to the ones of the ground state, GF$(n)$ also inherits the even stronger divergence (Fig.~\ref{fig:NeMP}) in the perturbative expansion of the 2s and 2p $(N-1)$-electron ground states. This is in contrast to ADC($n$) that does not expand the $(N-1)$-electron states perturbatively but instead keeps the resolvent and diagonalizes the configuration block at the physical coupling strength. Therefore, ADC($n$) only inherits the divergence of the ground-state MP series. The consequence is a somewhat weaker divergence than in the case of GF$(n)$, but the series is not even close to converged even at ADC($11$) and the divergence of the ground-state correlation energy at perturbation orders around $k=15$ shows that it will actually diverge. However, at least a solution is found at all orders for all states, the existence of which is mathematically guaranteed by the resolvent structure of ADC($n$).
-
-Finally, we turn to IP-EOM-CC, where each excitation class can be identified with an odd-order GF($n$) or ADC($n$), as they share the same diagrammatic completeness. 
-For all states and all basis sets, IP-EOM-CC converges to FCI quickly from below without changing sign, and at CCSDTQ it is already within 10\,meV of the reference. CC avoids the divergences of MP($n$), since it does not perturbatively expand the ground state. Instead, it truncates the excitation rank and solves the resulting equations at the physical interaction strength.
-
-These results illustrate that the convergence of a hierarchy primarily depends on the treatment of ground-state correlation, and the resummations in ADC($n$) can only overcome the shortcomings of GF($n$) if the ground-state energy does not diverge. This points at the treatment of ground-state correlation as the primary lever for improved 
-approximations to the self-energy. Another point of view is possible as well. In ADC($n$), ground-state correlation is captured by MP amplitudes that are part of the couplings between the one-particle and satellite and higher configurations. An infinite-order treatment of the ground state will therefore show up in resummations of the amplitudes. In other words, a resummation of the couplings and an all-order treatment of ground-state correlation are equivalent. This Perspective will explore both points in Section~\ref{sec:beyond}.
-
-Before doing so, we compare the performance of ADC and CC for a broader set of IPs of realistic molecules.
-Fig.~\ref{fig:ADCviolin} shows the errors of 52 IPs of 22 small molecules against the sCI reference values of \citet{Marie_2024b} for ADC($n$), $n=2,3,4,5$ in the aug-cc-pVDZ basis set. We exclude three IPs of CO$_2$ and CH$_2$O from the comparison as ADC(5) calculations for these states were beyond our computational capabilities.
-Here, we also compare Dyson- and non-Dyson ADC that are diagrammatically complete at each order and the two-sector ISR-ADC that is equivalent to Dyson-ADC until $n=3$ but deviates from it starting from fourth order as discussed above. 
-
-\begin{figure}[htb]
-\includegraphics[width=\columnwidth]{figures/adc_cc_violin}
-\caption{Distribution of the IP errors (method $-$ sCI) of Dyson diagrammatic ADC(2)--(5) and of CC2, CCSD, CC3, CCSDT for 52 states of 22 molecules of the set of Ref.~\citenum{Marie_2024b}, aug-cc-pVDZ, frozen core. Bars: mean signed error. CC values from Ref.~\citenum{Marie_2024b}. All values in eV.}
-\label{fig:ADCviolin}
-\end{figure}
-
-No matter the ADC of the self-energy, the same behavior as previously for Neon is observed. The mean signed error of ADC($n$) alternates in sign ($-0.58$, $+0.39$, $-0.34$, $+0.22$\,eV for Dyson-ADC(2)--(5)). Fig.~\ref{fig:ADCviolin} shows Dyson-ADC; on the 50 states for which all three constructions are available, ADC(5) reaches a mean absolute error of 0.27\,eV (Dyson), 0.24\,eV (non-Dyson), and 0.30\,eV (two-sector ISR). As is well known, ADC(3) is a major improvement over ADC(2), but ADC(4) and ADC(5) yield only modest further improvements. This becomes especially apparent when comparing the results to the CC series (CC2, CCSD, CC3, CCSDT), that share the configuration spaces of ADC(2)--ADC(5). While CC2 is no improvement over ADC(2), CCSD, CC3, and CCSDT reach rapidly decreasing mean absolute errors of 0.17, 0.07, and 0.04\,eV, with a largest error of 0.18\,eV for CCSDT. It is to be emphasized that CCSDT does not only come with the same formal scaling of $\mathcal{O}\left(N^8\right)$ with system size as ADC(5). CCSDT is much cheaper and more memory efficient than ADC(5) since the latter requires 8-index quantities.
-
-For 32 out of the 52 considered states the absolute value of the ADC($n$) error shrinks monotonically, indicating a converging series. Even in these cases, it outperforms CCSDT for only 8 states, and at most by 19\,meV. These are weakly correlated cases for which CCSDT is already within 10--20\,meV from the sCI reference.
-Since we here compare aug-cc-pVDZ numbers, this is within numerical noise (see supplementary material). Our results do not render low-order ADC($n$) useless. ADC(3) captures dominant correlation effects at modest computational cost compared to CCSD. However, our results strongly suggest that there is no single good reason to perform ADC calculations beyond third order.    
-
-\subsection{What lessons do we learn?}
-
-\fi
+%\iffalse
+%\subsection{Expansions in the Coulomb interaction}
+%The exact self-energy may be expressed as 
+%\begin{align}
+%    \bSig(\omega) =& \bSig(\infty) + \bU^{+} \left(\omega - \bK^{+} - \bC^{+}\right)^{-1} \bU^{+\dagger} \nonumber \\
+%    &+ \bU^{-} \left(\omega + \bK^{-} + \bC^{-}\right)^{-1} \bU^{-\dagger},
+%    \label{eq:SigmaADC}
+%\end{align}
+%with separate electron addition $(N+1)$ and removal $(N-1)$ parts. This split of the self-energy follows from time ordering and holds order by order in perturbation theory. $\bK^{\pm}$ contains the zeroth-order configuration energies (2p1h, 2h1p, \dots), $\bC^{\pm}$ their couplings, and $\bU^{\pm}$ the couplings to the one-particle states. For the exact self-energy, these matrices span the complete space of 2p1h, 3p2h, \dots\ and 2h1p, 3h2p, \dots\ configurations, and $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$ are power series in the interaction.
+%
+%\subsubsection{\label{sec:GFn}The $n$th-order Self-Energy}
+%
+%The conceptually simplest way to approximate this self-energy is through an order-by-order expansion. For the $(N+1)$ part (dropping the superscript $+$), the first orders are
+%\begin{align}
+%    \bSig^{\mathrm{GF}(n)}(\omega) =& \bSig^{[n]}(\infty) + \bU^{(1)} \bg(\omega) \bU^{(1)\dagger} \nonumber \\
+%    &+ \bU^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bU^{(1)\dagger} + \big[ \bU^{(1)} \bg(\omega) \bU^{(2)\dagger} + \mathrm{h.c.} \big] \nonumber \\
+%    &+ \bU^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bC^{(1)} \bg(\omega) \bU^{(1)\dagger} + \dots.
+%    \label{eq:GFn}
+%\end{align}
+%This is the GF($n$) self-energy. The superscripts denote the order in the interaction, $\bSig^{[n]}(\infty)$ is the static part through order $n$, $\bg(\omega) = (\omega - \bK)^{-1}$ is the zeroth-order resolvent, and the three lines contain the second-order, the third-order, and part of the fourth-order terms. By construction, this truncation is equivalent to summing all irreducible self-energy diagrams through order $n$.
+%
+%The result is no longer a resolvent. Instead, it has poles of increasing multiplicity at the zeroth-order energies $\bK^{\pm}$. As such, it loses two important properties that the resolvent structure of the self-energy guarantees: real quasiparticle solutions and positive spectral weights. This loss appears from third order on.\cite{Winter_1972,Cederbaum_1973}
+%
+%The self-energy of Eq.~\eqref{eq:GFn} directly inherits the ground-state correlation energies of the $N$-~and $(N \pm 1)$-particle systems to $n$th order. Of course, this can already be inferred from the definition of the exact Green's function Eq.~\eqref{eq:Lehmann}, together with Eq.~\eqref{eq:Dyson}. To illustrate this point we write the second-order self-energy in a basis of Hartree--Fock spin orbitals, with $i,j$ occupied, $a,b$ virtual, and $p,q$ arbitrary,
+%\begin{align}
+%    \Sigma^{(2)}_{pq}(\omega) =& \frac{1}{2}\sum_{iab} \frac{\langle pi||ab\rangle \langle ab||qi\rangle}{\omega + \epsilon_i - \epsilon_a - \epsilon_b} + \frac{1}{2}\sum_{ija} \frac{\langle pa||ij\rangle \langle ij||qa\rangle}{\omega + \epsilon_a - \epsilon_i - \epsilon_j} \;.
+%    \label{eq:Sigma2}
+%\end{align}
+%The first and the second term are the $(N+1)$ (2p1h) and the $(N-1)$ (2h1p) branch of Eq.~\eqref{eq:SigmaADC} to lowest order. In a diagonal, frequency-independent approximation, the energy required to remove an electron from the $k$th orbital is then obtained by setting $\omega = \epsilon_k$. The $(N-1)$ branch then describes the relaxation of the remaining electrons around the hole and lowers the IP. The $(N+1)$ branch equals the sum of the MP2 pair energies of the removed electron. Physically, this describes that removing an electron also removes its ground-state pair correlation.\cite{Pickup_1973,Cederbaum_1977a,SzaboBook} More generally, since $\mathrm{IP} = E_{N-1} - E_N$, any self-energy that is exact through order $n$ contains the MP series of the ground-state energy through this order; in Eq.~\eqref{eq:GFn}, it enters through $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$. A proof to order $n \leq 3$ has been given by \citet{Hirata_2017}.
+%
+%\subsubsection{\label{sec:adc}Algebraic Diagrammatic Construction}
+%
+%ADC($n$) instead keeps the resolvent form and truncates only its matrices, i.e., the configuration space and the orders of $\bU^{\pm}$, $\bC^{\pm}$, and $\bSig(\infty)$. It does so in a way that the self-energy is exact through order $n$.
+%Almost as a by-product of this construction, it resums certain diagram classes to infinite order. This can be seen from the expansion of the resolvent as a power series through the identity
+%\begin{equation}
+%\left(\omega - \bK^{+} - \bC^{+}\right)^{-1} = 
+%\sum_{r \geq 0} \left[\left(\omega - \bK^{+} \right)^{-1}\bC^{+} \right]^r
+%\left(\omega - \bK^{+} \right)^{-1} \;,
+%\end{equation}
+%and analogously for the $(N-1)$ branch. 
+%
+%Historically, ADC emerged from a broader effort to construct propagators with a consistent treatment of the ground state that includes the diagrammatic methods of \citet{Cederbaum_1977a}, equation-of-motion and superoperator methods,\cite{Rowe_1968a,Simons_1973,Linderberg_2004} self-consistent propagators built on correlated references such as antisymmetrized geminal powers,\cite{Born_1980,Weiner_1980,Weiner_1983} as well as a propagator based on the unitary coupled-cluster (UCC) ansatz.\cite{prasad1985some,Kutzelnigg_1982,mukherjee1989effective} Much of this work was eventually absorbed into ADC and its intermediate-state representation (see below),\cite{Schirmer_1982,Schirmer_1983,Schirmer_1991} and into coupled-cluster Green's-function\cite{Nooijen_1992,Nooijen_1993} and equation-of-motion methods.\cite{Stanton_1993a,Krylov_2008}
+%
+%There are several ways to build an ADC of the self-energy. In the original formulation of Dyson-ADC,\cite{Schirmer_1983} the matrices in Eq.~\eqref{eq:SigmaADC} are fixed by comparison with the diagrammatic expansion of $\bSig$ through order $n$, and the static part $\bSig(\infty)$ is obtained from the ground-state density matrix.\cite{Schirmer_1983}
+%Ionization and attachment are coupled through the Dyson equation [Eq.~\eqref{eq:Dyson}], so that both sectors enter every pole of $\bG$.
+%
+%In non-Dyson ADC,\cite{Schirmer_1998,Trofimov_2005} the IP and EA parts of $\bG$ [Eq.~\eqref{eq:Lehmann}] are built separately, which leads to separate IP- and EA-ADC eigenvalue problems.
+%For the IPs, only $(N-1)$ configurations (1h, 2h1p, \dots) are needed. The eigenvalues are directly the IPs, and the spectral weights follow from the transition moments.
+%This does, however, not mean that the IP part neglects the EA part.
+%As we have just seen, this term includes the ground-state correlation energy that is lost upon ionization
+%and cannot be neglected. It is folded statically into the ionization sector and becomes part of the static self-energy.
+%
+%From fourth order on, a naive static fold is no longer correct, and the consistent form follows from the intermediate-state representation,\cite{Schirmer_1991,Schirmer_2018} nowadays, the most popular way to formulate ADCs.\cite{Dreuw_2023,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Leitner2022ThePropagator,Leitner2024Fourth-OrderMethods,Banerjee_2019,Banerjee2022Non-DysonSolids,Banerjee_2023}
+%The intermediate states $\ket{\tilde{\Psi}_J}$ are obtained by applying excitation operators of increasing excitation class ($a_i$, $a^\dagger_a a_j a_i$, \dots) to the perturbatively expanded (MP) ground state, followed by orthonormalization of each class against all lower classes.
+%For non-Dyson ADC, this procedure is usually applied to the individual branches of $\bG$
+%directly. In the complete $(N \pm 1)$-electron spaces, this procedure is exact.
+%ADC($n$) keeps only as many operator classes as needed for $\bG$ to be exact through order $n$.
+%\citet{Mertins_1996} have shown that UCC($n$) and ADC($n$) methods can both be obtained in the same framework with different intermediate states.
+%
+%For Dyson ADC, the IS procedure is more subtle.
+%To obtain $\bSig$, one uses all operators that add one electron, i.e., the $(N+1)$ operators ($a^\dagger_a$, $a^\dagger_a a^\dagger_b a_j$, \dots) together with the adjoints of the $(N-1)$ operators ($a^\dagger_i$, $a^\dagger_i a^\dagger_j a_b$, \dots).
+%The ISR matrix then assumes the form
+%\begin{align}
+%    \tilde{\bM} =
+%    \begin{pmatrix}
+%        \beps + \bSig(\infty) & \bU^{-} & \bU^{+} \\
+%        \bU^{-\dagger} & -\bK^{-} - \bC^{-} & \bX \\
+%        \bU^{+\dagger} & \bX^{\dagger} & \bK^{+} + \bC^{+}
+%    \end{pmatrix} \;.
+%    \label{eq:ISRunion}
+%\end{align}
+%Projecting its resolvent onto the one-particle block gives $\bG$ in Dyson form.
+%In the complete space and to all orders, this is exact, and the ISR is thus equivalent to the diagrammatic construction.
+%However, Eq.~\eqref{eq:ISRunion} does not separate into IP and EA contributions, as it contains a block $\bX$ that couples the $(N+1)$ and $(N-1)$ configurations.
+%The self-energy therefore only takes the form of Eq.~\eqref{eq:SigmaADC} after a further transformation that decouples the two sectors order by order.\cite{tarantelli1992configuration}
+%As demonstrated in the supplementary material, diagrammatic ADC($n$) is exactly this decoupled form.
+%
+%If the sectors are not decoupled, i.e., the $(N+1)$ and $(N-1)$ intermediate states are built separately and inserted directly into Eq.~\eqref{eq:SigmaADC}, one obtains the two-sector ISR.
+%This amounts to dropping $\bX$.
+%As shown by Tarantelli and Cederbaum,\cite{tarantelli1992configuration} $\bX$ vanishes in zeroth and first order (the orders that enter ADC(2) and ADC(3)), but not in second order.
+%Therefore, the two-sector ISR is identical to diagrammatic ADC through third order, but differs from fourth order on.
+%At second order $\bX$ contains information on the ionization-induced change in ground-state correlation due to connected triples that enter the wave 
+%function for the first time at second order and the energy at fourth order in perturbation theory. 
+%Generally, this contribution is small. In practice, all variants differ much less from one another than from the exact result (see below).
+%
+%
+%
+%\subsection{The $GW$ approximation}
+%
+%\begin{figure}
+%\includegraphics[width=\columnwidth]{../core/analysis/violin_plot_core.pdf}
+%\caption{Error distribution of core IPs for the }
+%\end{figure}
+%
+%\begin{figure}[htb]
+%\includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
+%\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
+%ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
+%IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
+%Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
+%\label{fig:NeConvergence}
+%\end{figure}
+%\fi
+%\iffalse
+%\subsection{Why are GW and ADC so difficult to improve?}
+%
+%\subsubsection{ADC benchmarks}
+%
+%
+%\begin{figure}[htb]
+%\includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
+%\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
+%ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
+%IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
+%Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
+%\label{fig:NeConvergence}
+%\end{figure}
+%
+%\begin{figure}[htb]
+%\includegraphics[width=\columnwidth]{figures/ne_adc_cc_gf}
+%\caption{Error of the 2p (top) and 2s (bottom) IP of Ne against FCI in the same basis, cc-pVDZ (left) and aug-cc-pVDZ (right), 1s frozen.
+%ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$, solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
+%IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11$.
+%Logarithmic axis, linear within $\pm 10$\,meV (grey). All values in eV.}
+%\label{fig:NeConvergence}
+%\end{figure}
+%
+%\begin{figure*}[htb]
+%\includegraphics[width=\textwidth]{figures/ne_mp_series}
+%\caption{MP series of the ground state ($N$) and of the 2p and 2s Koopmans cation states ($N-1$) of Ne.
+%(a) Magnitude of the energy coefficients $E^{(k)}$ in cc-pVDZ and (b) in aug-cc-pVDZ; filled symbols: $E^{(k)} > 0$, open symbols: $E^{(k)} < 0$.
+%(c) Ratio of successive coefficients, $|E^{(k)}/E^{(k-1)}|$, in aug-cc-pVDZ, together with the ratio of successive errors of non-Dyson ADC($n$), $|\mathrm{ADC}(n) - \mathrm{FCI}| / |\mathrm{ADC}(n-1) - \mathrm{FCI}|$, for the 2p and 2s IPs (Fig.~\ref{fig:NeConvergence}).}
+%\label{fig:NeMP}
+%\end{figure*}
+%
+%Being exact through order $n$ does not mean being accurate at the physical interaction strength.
+%Fig.~\ref{fig:NeConvergence} shows this for the 2s and 2p IPs of Ne,
+%where the full series can be followed to high order (up to ADC(11)/GF(11) and IP-EOM-CCSDTQPH)
+%and compared against FCI in the same basis.
+%Neon in an augmented basis set is a well-known case of a divergent MP perturbation series for the ground state (Fig.~\ref{fig:NeMP})\cite{Olsen1996} due to a back-door intruder state, a singularity inside the unit circle, at $\lambda \approx -0.8$ for Ne/aug-cc-pVDZ.\cite{Olsen_2000}
+%From the discussion in Section~\ref{sec:GFn}, it is clear that the GF$(n)$ self-energy will inherit this intruder due to the ground-state correlation. Indeed, while in the cc-pVDZ basis set GF($n$) shows an oscillatory but slow convergence pattern, the series diverges in the aug-cc-pVDZ basis set. The 2p error grows with increasing perturbation order, and for the 2s state, no solution is found for odd orders starting from $n=5$. This reflects the fact that the inner-valence hole lies close in energy to many 2h1p satellite configurations in the augmented basis. The same mechanism underlies the breakdown of the quasiparticle picture for inner-valence ionizations in molecules.\cite{Cederbaum_1977,Schirmer_1978b} 
+%
+%In addition to the ones of the ground state, GF$(n)$ also inherits the even stronger divergence (Fig.~\ref{fig:NeMP}) in the perturbative expansion of the 2s and 2p $(N-1)$-electron ground states. This is in contrast to ADC($n$) that does not expand the $(N-1)$-electron states perturbatively but instead keeps the resolvent and diagonalizes the configuration block at the physical coupling strength. Therefore, ADC($n$) only inherits the divergence of the ground-state MP series. The consequence is a somewhat weaker divergence than in the case of GF$(n)$, but the series is not even close to converged even at ADC($11$) and the divergence of the ground-state correlation energy at perturbation orders around $k=15$ shows that it will actually diverge. However, at least a solution is found at all orders for all states, the existence of which is mathematically guaranteed by the resolvent structure of ADC($n$).
+%
+%Finally, we turn to IP-EOM-CC, where each excitation class can be identified with an odd-order GF($n$) or ADC($n$), as they share the same diagrammatic completeness. 
+%For all states and all basis sets, IP-EOM-CC converges to FCI quickly from below without changing sign, and at CCSDTQ it is already within 10\,meV of the reference. CC avoids the divergences of MP($n$), since it does not perturbatively expand the ground state. Instead, it truncates the excitation rank and solves the resulting equations at the physical interaction strength.
+%
+%These results illustrate that the convergence of a hierarchy primarily depends on the treatment of ground-state correlation, and the resummations in ADC($n$) can only overcome the shortcomings of GF($n$) if the ground-state energy does not diverge. This points at the treatment of ground-state correlation as the primary lever for improved 
+%approximations to the self-energy. Another point of view is possible as well. In ADC($n$), ground-state correlation is captured by MP amplitudes that are part of the couplings between the one-particle and satellite and higher configurations. An infinite-order treatment of the ground state will therefore show up in resummations of the amplitudes. In other words, a resummation of the couplings and an all-order treatment of ground-state correlation are equivalent. This Perspective will explore both points in Section~\ref{sec:beyond}.
+%
+%Before doing so, we compare the performance of ADC and CC for a broader set of IPs of realistic molecules.
+%Fig.~\ref{fig:ADCviolin} shows the errors of 52 IPs of 22 small molecules against the sCI reference values of \citet{Marie_2024b} for ADC($n$), $n=2,3,4,5$ in the aug-cc-pVDZ basis set. We exclude three IPs of CO$_2$ and CH$_2$O from the comparison as ADC(5) calculations for these states were beyond our computational capabilities.
+%Here, we also compare Dyson- and non-Dyson ADC that are diagrammatically complete at each order and the two-sector ISR-ADC that is equivalent to Dyson-ADC until $n=3$ but deviates from it starting from fourth order as discussed above. 
+%
+%\begin{figure}[htb]
+%\includegraphics[width=\columnwidth]{figures/adc_cc_violin}
+%\caption{Distribution of the IP errors (method $-$ sCI) of Dyson diagrammatic ADC(2)--(5) and of CC2, CCSD, CC3, CCSDT for 52 states of 22 molecules of the set of Ref.~\citenum{Marie_2024b}, aug-cc-pVDZ, frozen core. Bars: mean signed error. CC values from Ref.~\citenum{Marie_2024b}. All values in eV.}
+%\label{fig:ADCviolin}
+%\end{figure}
+%
+%No matter the ADC of the self-energy, the same behavior as previously for Neon is observed. The mean signed error of ADC($n$) alternates in sign ($-0.58$, $+0.39$, $-0.34$, $+0.22$\,eV for Dyson-ADC(2)--(5)). Fig.~\ref{fig:ADCviolin} shows Dyson-ADC; on the 50 states for which all three constructions are available, ADC(5) reaches a mean absolute error of 0.27\,eV (Dyson), 0.24\,eV (non-Dyson), and 0.30\,eV (two-sector ISR). As is well known, ADC(3) is a major improvement over ADC(2), but ADC(4) and ADC(5) yield only modest further improvements. This becomes especially apparent when comparing the results to the CC series (CC2, CCSD, CC3, CCSDT), that share the configuration spaces of ADC(2)--ADC(5). While CC2 is no improvement over ADC(2), CCSD, CC3, and CCSDT reach rapidly decreasing mean absolute errors of 0.17, 0.07, and 0.04\,eV, with a largest error of 0.18\,eV for CCSDT. It is to be emphasized that CCSDT does not only come with the same formal scaling of $\mathcal{O}\left(N^8\right)$ with system size as ADC(5). CCSDT is much cheaper and more memory efficient than ADC(5) since the latter requires 8-index quantities.
+%
+%For 32 out of the 52 considered states the absolute value of the ADC($n$) error shrinks monotonically, indicating a converging series. Even in these cases, it outperforms CCSDT for only 8 states, and at most by 19\,meV. These are weakly correlated cases for which CCSDT is already within 10--20\,meV from the sCI reference.
+%Since we here compare aug-cc-pVDZ numbers, this is within numerical noise (see supplementary material). Our results do not render low-order ADC($n$) useless. ADC(3) captures dominant correlation effects at modest computational cost compared to CCSD. However, our results strongly suggest that there is no single good reason to perform ADC calculations beyond third order.    
+%
+%\subsection{What lessons do we learn?}
+%
+%\fi
 
 \section{\label{sec:beyond}Beyond GW and ADC: vertex corrections, Faddeev, and parquet}
 
@@ -922,330 +922,330 @@ Since the resummation in Eq.~\eqref{eq:FR} itself generates successive scatterin
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\iffalse
-Alternatively, $\bG$ can be constructed directly from the many-body wavefunctions of the ground- ($\Psi_0$) and excited states ($\Psi_m^{N\pm1}$)
-\begin{align}
-    G_{pq}(\omega) &= \sum_{m}^{N+1} \frac{\langle \Psi_0 | a_p | \Psi_m^{N+1} \rangle \langle \Psi_m^{N+1} | a_q^\dagger | \Psi_0 \rangle}{\omega - (E_m^{N+1} - E_0) + i\eta} \nonumber \\
-    &+ \sum_{m}^{N-1} \frac{\langle \Psi_0 | a_q^\dagger | \Psi_m^{N-1} \rangle \langle \Psi_m^{N-1} | a_p | \Psi_0 \rangle}{\omega - (E_0 - E_m^{N-1}) - i\eta}.
-    \label{eq:Lehmann}
-\end{align}
-Formally, both approaches are exact and constitute a different philosophy. 
-While the Dyson equation [Eq.~\eqref{eq:Dyson}] builds $\bG$ without knowledge of the explicit ground-state of the system through, the wavefunction-based construction requires explicit knowledge of the ground-state and excited states of the system [Eq.~\eqref{eq:Lehmann}].
-The latter procedure is often denoted as non-Dyson Green's function construction.
-
-Either way, it becomes clear that $\bG$ provides direct access to the ionization potentials and electron affinities of the system, which allow for direct comparison with (inverse) angle-resolved photoemission spectroscopy [AR(I)PES] experiments through the spectral function $A(\omega)$, defined as
-\begin{align}
-    A(\omega) = \mathrm{sgn}(\epsilon_F - \omega) \frac{1}{\pi} \mathrm{Im} \, \mathrm{Tr} \, \bG(\omega),
-\end{align}
-with $\epsilon_F$ denoting the Fermi level.
-Furthermore, the ground-state energy and denstity matrix can be deduced from the Green's function as
-\begin{align}
-    E_0 &= \frac{1}{4 \pi \ii} \sum_{pq} \oint_\mathrm{IP} d\omega \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) \\
-    \gamma_{pq} &= \frac{1}{2 \pi \ii} \oint_\mathrm{IP} d\omega \, G_{qp}(\omega),
-\end{align}
-where $\bh$ is the one-electron Hamiltonian, $\bgam$ is the one-particle density matrix, and $\oint_\mathrm{IP}$ denotes a contour integral in the upper half of the complex plane.
-
-With this background, we aim to highlight recent advances in constructing approximations to the one-particle Green's function and their implications for electronic structure theory. 
-Along the way, we identify open research questions that must be addressed to advance our understanding of the challenges outlined at the outset.
-
-As its origin in quantum field theory suggests, common strategies for finding self-energy approximations rely on diagrammatic expansions and perturbative techniques.
-The central problem lies in the inclusion of many-body effects in the self-energy, which describe the effect of the surrounding electronic structure on the added electron or hole.
-An simplest way to include these effects would be through the effective classical Coulombic potential or self-energy generated by the electronic density $\rho$
-\begin{align}
-    \Sigma_\mathrm{C}[\rho](\br) = \int d\br' \frac{\rho(\br')}{|\br - \br'|}  ,
-\end{align}
-where $\rho(\br)$ is the electronic density.
-However, this is problematic for two reasons: 1) It does suffer of self-interaction error, meaning an electron incorrectly interacts with itself; 2) It neglects any dynamical adjustment due to the presence of the added electron or hole (screening).
-
-The former (1) can be corrected at first order through inclusion of the exchange interaction
-\begin{align}
-    \Sigma_\mathrm{X}[\gamma](\br,\br') = - \frac{\gamma(\br,\br')}{|\br - \br'|},
-\end{align}
-depending on the one-particle density matrix $\gamma(\br,\br')$.
-
-The inclusion of the dynamical adjustment (2) can be motivated through the fact that the Coulomb interaction between two electrons is modified by the presence of the remaining electrons of the system. 
-
-Such a modification can be studied by assuming the presence of an external time-dependent charge density that perturbs the electronic system.
-The corresponding potential reads
-\begin{align}
-    v_\mathrm{ext}(\br,t) = \int d\br' \frac{\rho_\mathrm{ext}(\br', t)}{|\br - \br'|}.
-    \label{eq:ExtPot}
-\end{align}
-The first-order change in the electronic density due to the external potential reads
-\begin{align}
-    \delta \rho(\br, t) = \int d\br' \int dt' \chi(\br,\br', t-t') v_\mathrm{ext}(\br', t'),
-\end{align}
-with the (interacting) density-density response function $\chi(\br,\br', t-t')$ defined as
-\begin{align}
-    \chi(\br,\br', t-t') = \frac{\delta \rho(\br, t)}{\delta v_\mathrm{ext}(\br', t')}.
-\end{align}
-Note that this external potential can be assumed to be weak \JT{footnote regarding this aspect?}, justifying the use of linear response theory.
-
-With this, the total dynamical adjustment of the system becomes 
-\begin{align}
-    V_\mathrm{tot}(\br,t) &= v_\mathrm{ext}(\br,t) + \Sigma_\mathrm{C}[\delta \rho](\br,t) \\
-    &=v_\mathrm{ext}(\br,t) + \int d\br' \frac{\delta \rho(\br', t)}{|\br - \br'|} \nonumber \\
-    &=v_\mathrm{ext}(\br,t) \nonumber \\
-    &+
-    \int d\br' \frac{1}{|\br - \br'|} \int d\br'' \int dt'' \chi(\br',\br'', t-t'') v_\mathrm{ext}(\br'', t'').
-\end{align}
-Together with Eq.~\eqref{eq:ExtPot} we identify the changes in the Coulomb interaction due to dynamical fluctuations as
-\begin{align}
-    W(\br&,\br', t'-t) = \frac{\delta(t-t')}{|\br - \br'|} \nonumber \\
-    &+ \int d\br'' \int d \br''' \frac{1}{|\br - \br''|} \chi(\br'',\br''', t'-t)\frac{1}{|\br''' - \br'|},
-    \label{eq:W}
-\end{align}
-where $W$ denotes the so-called dynamically screened Coulomb interaction, which can be interpreted as the modification of the direct interaction between two particles at $\br$ and $\br'$ by the intrinsic fluctuations present in the system described by $\chi$.
-Note that the fluctuation dissipation theorem enables such an interpretation by linking the the response due to external perturbations described by $\chi$ to intrinsic fluctuations of the system.
-Eq.~\eqref{eq:W} thus provides a direct route for adjusting the Coulomb interaction.
-Note, however, that the above modification only accounts for density fluctuations through the (interacting) response functions $\chi$.
-
-
-Making use of $W$ directly enables for an alternative route for determining the self-energy
-\begin{align}
-    \Sigma(\br,\br', t-t') = i G(\br,\br', t-t') W(\br,\br', t-t'),
-\end{align}
-\JT{Somewhere must be a $t^+$}
-referred to as the $GW$ self-energy.
-Here the electron/hole (described through $G$) is dynamically dressed by a polarization cloud of (collective) electron-hole pairs through $W$.
-While being a highly successful approximations in electronic structure theory, some approximations become evident:
-The screened Coulomb interaction in Eq.~\eqref{eq:W} only includes changes from the classical Coulomb potential. 
-Exchange effects are therefore absent in the screening, resulting in the so-called self-screening error, where an electron incorrectly screens itself, in $GW$.
-
-To go beyond the $GW$ approximation requires a more sophisticated of the treatment of electron screening effects.
-Such a procedure has been formulated by Lars Hedin in terms of a set of coupled integro-differential equations, now known as Hedin's equations.
-Following this, the recipe would allow for the construction of the exact self-energy. 
-Such an approach is overly complex and computationally demanding for practical applications.
-Finding practical ways to go beyond $GW$ while not solving the full set of Hedin's equations is a significant challenge.
-
-Alternative theoretical strategies rely on putting a particular emphasis on effective two- (or higher-order) particle interactions that are then used to construct approximations to the self-energy.
-A famous example is the Parquet approximation. Here different two particle scattering channels are treated on an equal footing, and their effect is incorporated in the self-energy through the Dyson-Schwinger equation.
-While offering an attractive route also to understand microscopic effects that give rise to electronic phases in correlated condensed matter, the Parquet approximation suffer from similar problems as Hedin's equation when going beyond the lowest order, and a systematically improvable route remains challenging.
-
-\begin{figure*}[h]
-\centering
-\includegraphics[width=0.6\textwidth]{../Graphics/screening.png}
-\caption{Screening}
-\label{fig:Screening}
-\end{figure*}
-
-\clearpage 
-\newpage
-\section{One-particle Green's function}
-\label{sec:OnepartGreen}
-As a sum-over-state expression for the interacting one-particle Green's function reads 
-\begin{align}
-    G_{pq}(\omega) \nonumber &=
-    \sum_N  \bra{\Psi_0} a_p \ket{\Psi_N} \left(\omega - \Delta E^{+}_N \right)^{-1} \bra{\Psi_N} a^\dagger_q \ket{\Psi_0} \nonumber \\
-    &+ \sum_M  \bra{\Psi_0} a^\dagger_q \ket{\Psi_N} \left(\omega - \Delta E^{-}_M \right)^{-1} \bra{\Psi_N} a_p \ket{\Psi_0}
-    \label{eq:OneParticleGreensFunction}
-\end{align}
-with $a^\dagger_q$ and $a_p$ denoting fermionic creation and annihilation operators, and $\Delta E_N^+ = E^+_N - E_0$ and $\Delta E_N^- = E_0 - E^-_N$.
-With $+$ and $-$ referring to the energy of system with an added/removed electron.
-\\
-As an alternative to Eq.~(\ref{eq:OneParticleGreensFunction}), the one-particle Green's function can be determined through the Dyson equation 
-\begin{align}
-    G_{pq}(\omega) = G^0_{pq}(\omega) + \sum_{rs} G^0_{pr}(\omega) \Sigma_{rs}(\omega) G_{sq}(\omega),
-    \label{eq:Dyson1}
-\end{align}
-with $G^0_{pq}(\omega)$ denoting the non-interacting Green's function
-\begin{align}
-    G^0_{pq}(\omega) = \delta_{pq} \frac{1-n_p}{\omega +  \epsilon_p} + \delta_{pq} \frac{n_p}{\omega - \epsilon_p},
-\end{align}
-with $n_p$ denoting the occupation number from the Fermi--Dirac distribution.
-We assume the zero temperature limit throughout, $n_p$ associated with a mean-field orbital $p$ is therefore either $0$ (for an unoccupied orbital) or $1$ (for an occupied orbital).
-Eq.~(\ref{eq:Dyson1}) can also be rearranged to (in explicit matrix form)
-\begin{align}
-    \bG(\omega) = \frac{1}{\bG^{-1}_0(\omega) - \bSig(\omega)}.
-\end{align}
-The connection between the sum-over-state expression and the Dyson equation is made explicit in the following.
-For this, we define a new vacuum $\ket{\Psi_0}$
-\begin{align}
-    \ket{\Psi_0} = e^\sigma \ket{0}, 
-\end{align}
-via exponential parametrization of the reference mean-field state $\ket{0}$.
-$\sigma$ denotes an anti-Hermitian particle-hole excitation operator
-\begin{align}
-    \sigma = \hat{T} - \hat{T}^\dagger,
-\end{align}
-with 
-\begin{align}
-    \hat{T} = \sum_\nu t_\nu \bar{\tau}_\nu.
-    \label{eq:ClusterExpansion}
-\end{align}
-$\bar{\tau}_\nu$ represents an arbitrary particle-hole excitation operator ($\bar{a}^\dagger_a \bar{a}_i + \dots$).
-Note that the amplitudes $t_\nu$ [Eq.~(\ref{eq:ClusterExpansion})] are determined by projection and satisfy the general Brioullin conditions
-\begin{align}
-    \bra{\Psi_0} [\hat{H},\bar{\tau}_\nu - \bar{\tau}^\dagger_\nu] \ket{\Psi_0} = 0.
-    \label{eq:Brioullin}
-\end{align}
-In the following, occupied orbitals are referred to with subscripts $i,j,k,\dots$, virtual orbitals with $a,b,c,\dots$ and arbitrary orbitals with $p,q,r,\dots$. Furthermore, the particle and hole creation and annihilation operators acting on the vacuum are (still obeying their anti-commutation relations)
-\begin{align}
-    \bar{a}_p = e^{\sigma} a_p e^{-\sigma} \\
-    \bar{a}^\dagger_p = e^{\sigma} a^\dagger_p e^{-\sigma}.
-\end{align}
-Within this formalism an arbitrary excited state $N$ is obtained as 
-\begin{align}
-    \ket{\Psi_N} = \hat{R}_N \ket{\Psi_0}.
-\end{align}
-$\hat{R}_N$ is given as 
-\begin{align}
-    \hat{R}_N \ket{\Psi_0} &= \sum_\nu R_\nu^N \tilde{r}_\nu \ket{\Psi_0} \nonumber \\
-    &= \sum_\nu R_\nu^N e^{\sigma} \hat{r}_\nu e^{-\sigma} \ket{\Psi_0} = \sum_\nu R_\nu^N e^{\sigma} \ket{\Phi_\nu}, 
-    \label{eq:excOperator}
-\end{align}
-with $R_\nu^N$ denoting the expansion coefficients so that
-\begin{align}
-    \ket{\Psi_N} = \sum_\nu R_\nu^N e^{\sigma} \hat{r}_\nu \ket{0}.
-\end{align}
-Note that $\hat{r}_\nu$ is chosen according to the excited state of interest, e.g., for charged (N$\pm1$) excitations
-\begin{align}
-    \hat{r}^-_\nu &= \left\{a_i, a^\dagger_b a_j a_i,\dots\right\} \\
-    \hat{r}^{+}_\nu &= \left\{a^\dagger_a,a^\dagger_a a^\dagger_b  a_j,\dots\right\}\\
-    \hat{r}_\nu &= \{\hat{r}^-_\nu\} \cup \{\hat{r}^{+,\dagger}_\nu\}
-    \label{eq:ExOpBasis}
-\end{align}
-so that
-\begin{align}
-    1 &= \sum_\nu \tilde{r}_\nu \ket{\Psi_0} \bra{\Psi_0} \tilde{r}^\dagger_\nu \nonumber \\
-    1 &= \sum_\nu e^{\sigma} \hat{r}_\nu \ket{0} \bra{0} \hat{r}^\dagger_\nu e^{-\sigma} 
-    \label{eq:identity}
-\end{align}
-is satisfied.
-The Hamiltonian for that new vacuum is defined in terms of the new set of creation and annihilation operators
-\begin{align}
-    \bar{H} &= e^{\sigma}\hat{H}e^{-\sigma} \nonumber \\
-    &= \sum_{pq} F_{pq} \bar{a}^\dagger_p \bar{a}_q + \frac{1}{4} \sum_{pqrs} V_{pqsr}  \bar{a}^\dagger_p \bar{a}^\dagger_q \bar{a}_r  \bar{a}_s.
-\end{align}
-Within the newly defined quantities excitation energy differences $\Delta E_N$ are evaluated using the EOM approach 
-\begin{align}
-    &\bra{\Psi_0} [ \tilde{r}^\dagger_\nu,[\bar{H},\sum_\mu R_\mu^N \tilde{r}_\mu]]\ket{\Psi_0} \nonumber \\
-    &= \Delta E_N \bra{\Psi_0} [\tilde{r}^\dagger_\nu,\sum_\mu R_\mu^N \tilde{r}_\mu] \ket{\Psi_0},
-\end{align}
-which can be rewritten to 
-\begin{align}
-    &\bra{0} [ \hat{r}^\dagger_\nu,[\hat{H},\sum_\mu R_\mu^N \hat{r}_\mu]]\ket{0} \nonumber \\
-    &=  \bra{0} [\hat{r}^\dagger_\nu,\sum_\mu R_\mu^N \hat{r}_\mu] \ket{0} \Delta E_N.
-    \label{eq:EOMTransformed}
-\end{align}
-Eq.~(\ref{eq:EOMTransformed}) resembles the common EOM configuration interaction approach and can be explicitly written in matrix form
-\begin{align}
-    \bH \bR &= \bS \bR \bE \\
-    \Leftrightarrow \tilde{\bH} \bR &= \bR \bE
-    \label{eq:EOMMatrix}
-\end{align}
-(assuming $\bS$ is invertible and a symmetric transformation). 
-%Due to the fact that $\bH$ contains also disconnected terms, the contraction with $\bS$ is important for correct cancellation. 
-With the above definitions, Eq.~(\ref{eq:OneParticleGreensFunction}) reads
-\begin{align}
-    G_{pq}(\omega) \nonumber &=
-    \sum_N  \bra{\Psi_0} \bar{a}_p \ket{\Psi_N} \left(\omega - \Delta E^{+}_N \right)^{-1} \bra{\Psi_N} \bar{a}^\dagger_q \ket{\Psi_0} \nonumber \\
-    &+ \sum_M  \bra{\Psi_0} \bar{a}^\dagger_q \ket{\Psi_N} \left(\omega - \Delta E^{-}_M \right)^{-1} \bra{\Psi_N} \bar{a}_p \ket{\Psi_0},
-    \label{eq:OneParticleGreensFunction2}
-\end{align}
-which can be rearranged to 
-\begin{align}
-    \bG_{11}(\omega)  = 
-    \begin{pmatrix}
-        \bI_{11} & \bO 
-    \end{pmatrix}
-    \begin{pmatrix}
-        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
-        \bH_{21} & \omega\bI_{22} - \bH_{22} 
-    \end{pmatrix}^{-1}
-    \begin{pmatrix}
-        \bI_{11} \\
-        \bO
-    \end{pmatrix},
-    \label{eq:ExpressionG}
-\end{align}
-where the subscript $11$ denotes the p/h subspace and 2 refers to all higher order excitations, i.e., hhp, pph etc..
-The connection to the Dyson equation becomes apparent by rewriting Eq.~(\ref{eq:ExpressionG})
-\begin{align}
-    \bG_{11}(\omega) \nonumber &= \left[\omega\bI_{11} - \bH_{11} - \bH_{12}[\omega\bI_{22} - \bH_{22}]^{-1}\bH_{21}\right]^{-1} \\
-    \Rightarrow \bG(\omega) \nonumber &= \left[\omega - \bF - \bSig(\infty ) - \tilde{\bSig}(\omega) \right]^{-1}\\
-    \Leftrightarrow \bG(\omega) \nonumber &= \left[\omega - \bF - \bSig(\omega) \right]^{-1} \nonumber \\
-    \Leftrightarrow \bG(\omega)  &= \left[\bG^{-1}_0(\omega) - \bSig(\omega) \right]^{-1}.
-\end{align}
-Consequently, we have demonstrated the connection of the effective Hamiltonian used for the determination of single-particle excitation energies and the Dyson equation of the one-particle Green's function.
-For generality, we have partitioned $H_{11}$ into the bare Fock matrix and additional screening effects summarized in $\Sigma(\infty)$ (for example HF exchange is often considered to be part of $\Sigma(\infty)$). Furthermore, particle and hole space are now intrinsically coupled in $\Sigma(\omega)$.
-\\
-The route described above is not the strategy commonly used in quantum chemistry for the determination of the one-particle Green's function.
-Instead, the original definition of creation and annihilation operators is kept, so that the EOM reads 
-\begin{align}
-    &\bra{0} [ \hat{r}^\dagger_\nu,[\bar{H},\sum_\mu R_\mu^N \hat{r}_\mu]]\ket{0} \nonumber \\
-    &=  \bra{0} [\hat{r}^\dagger_\nu,\sum_\mu R_\mu^N \hat{r}_\mu] \ket{0} \Delta E_N
-    \label{eq:EOMTransformed2},
-\end{align}
-with $\bar{H}$ denoting the unitary transformed Hamiltonian
-\begin{align}
-    \bar{H} = e^{-\sigma} \hat{H} e^{\sigma}
-\end{align}
-and the one-particle Green's function written as 
-\begin{align}
-    &G_{pq}(\omega) \nonumber  \\ 
-    &=\sum_{\nu,\mu}  \bra{0} e^{-\sigma} a_p e^{\sigma} \ket{\Phi_\nu} \left[ \left(\omega - \bH^{+} \right)^{-1} \right]_{\nu \mu} \bra{\Phi_\mu} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Psi_0} \nonumber \\
-    &+ \sum_{\nu,\mu}  \bra{0} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Phi_\nu} \left[ \left(\omega - \bH^{-} \right)^{-1} \right]_{\nu \mu} \bra{\Phi_\mu} e^{-\sigma} a_p e^{\sigma} \ket{\Psi_0} ,
-    \label{eq:OneParticleGreensFunction3}
-\end{align}
-with $\bH^{+}$, $\bH^{-}$ denoting the EOM Hamiltonian in the complete $N\pm 1$ excitation basis. Note that no coupling between these two sectors occurs due to Eq.~(\ref{eq:Brioullin}).
-Furthermore, $\Phi_\nu$ denotes excited Slater determinants in the $N\pm 1$ sectors [compare Eq.~(\ref{eq:excOperator})].
-Next, we write Eq.~(\ref{eq:OneParticleGreensFunction3}) compactly as 
-\begin{align}
-    &\bG_{11}(\omega) = \nonumber
-    \\
-    &\begin{pmatrix}
-        \bM^\dagger_{11} & \bM^\dagger_{21} \\
-    \end{pmatrix}
-    \begin{pmatrix}
-        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
-        \bH_{21} & \omega\bI_{22} - \bH_{22} 
-    \end{pmatrix}^{-1}
-    \begin{pmatrix}
-        \bM_{11} \\
-        \bM_{21} \\
-    \end{pmatrix}
-    \label{eq:Gcompact}
-\end{align}
-(note that in the blocks the N$+1$ and N$-1$ are still decoupled).
-$\bM_{11}$ denotes contributions from $\bra{\Phi_\mu} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Psi_0}$ and $\bra{\Phi_\mu} e^{-\sigma} a_p e^{\sigma} \ket{\Psi_0}$ in the 1h-1p sector and $\bM_{12}$ in all higher excitation sectors.
-It becomes clear that the terms such as  $\bra{0} e^{-\sigma} a_p e^{\sigma} \ket{\Phi_\nu}$ in Eq.~(\ref{eq:OneParticleGreensFunction3}) prohibit a simple projetion of the decoupled EOM Hamiltonians $\bH^{+}$/$\bH^{-}$  in the 1-h/1-p space as in Eq.~(\ref{eq:ExpressionG}).
-Consequently the precise connection to the Dyson equation can be only made approximately by separating $e^{-\sigma} a^\dagger_q e^{\sigma}$ into zeros order term $a_q$ and higher order terms of the BCH. Consequently, Eq.~(\ref{eq:Gcompact}) is rearranged to
-\begin{align}
-    &\bG_{11}(\omega) = \nonumber
-    \\
-    &\begin{pmatrix}
-        \bI_{11} & \bO \\
-    \end{pmatrix}
-    \begin{pmatrix}
-        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
-        \bH_{21} & \omega\bI_{22} - \bH_{22} 
-    \end{pmatrix}^{-1}
-    \begin{pmatrix}
-        \bI_{11} \\
-        \bO \\
-    \end{pmatrix} 
-    \nonumber \\
-    +&\begin{pmatrix}
-        \tilde{\bM}^\dagger_{11} & \bM^\dagger_{21} \\
-    \end{pmatrix}
-    \begin{pmatrix}
-        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
-        \bH_{21} & \omega\bI_{22} - \bH_{22} 
-    \end{pmatrix}^{-1}
-    \begin{pmatrix}
-        \tilde{\bM}_{11} \\
-        \bM_{21} \\
-    \end{pmatrix}.
-    \label{eq:Gcompact2}
-\end{align}
-From the above considerations for the one-particle Green's function it becomes apparent that a ground-state p/h transformation of the Hamiltonian $\hat{H}$ prohibits the determination of $\bG$ through the Dyson equation [Eq.~(\ref{eq:Dyson1})] exactly.
-Instead, the different components of $\bG$ have to determined separately. (See also the work by Tarantelli and Cederbaum \cite{tarantelli1992configuration}).
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Hedin vs Parquet}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\fi
+%\iffalse
+%Alternatively, $\bG$ can be constructed directly from the many-body wavefunctions of the ground- ($\Psi_0$) and excited states ($\Psi_m^{N\pm1}$)
+%\begin{align}
+%    G_{pq}(\omega) &= \sum_{m}^{N+1} \frac{\langle \Psi_0 | a_p | \Psi_m^{N+1} \rangle \langle \Psi_m^{N+1} | a_q^\dagger | \Psi_0 \rangle}{\omega - (E_m^{N+1} - E_0) + i\eta} \nonumber \\
+%    &+ \sum_{m}^{N-1} \frac{\langle \Psi_0 | a_q^\dagger | \Psi_m^{N-1} \rangle \langle \Psi_m^{N-1} | a_p | \Psi_0 \rangle}{\omega - (E_0 - E_m^{N-1}) - i\eta}.
+%    \label{eq:Lehmann}
+%\end{align}
+%Formally, both approaches are exact and constitute a different philosophy. 
+%While the Dyson equation [Eq.~\eqref{eq:Dyson}] builds $\bG$ without knowledge of the explicit ground-state of the system through, the wavefunction-based construction requires explicit knowledge of the ground-state and excited states of the system [Eq.~\eqref{eq:Lehmann}].
+%The latter procedure is often denoted as non-Dyson Green's function construction.
+%
+%Either way, it becomes clear that $\bG$ provides direct access to the ionization potentials and electron affinities of the system, which allow for direct comparison with (inverse) angle-resolved photoemission spectroscopy [AR(I)PES] experiments through the spectral function $A(\omega)$, defined as
+%\begin{align}
+%    A(\omega) = \mathrm{sgn}(\epsilon_F - \omega) \frac{1}{\pi} \mathrm{Im} \, \mathrm{Tr} \, \bG(\omega),
+%\end{align}
+%with $\epsilon_F$ denoting the Fermi level.
+%Furthermore, the ground-state energy and denstity matrix can be deduced from the Green's function as
+%\begin{align}
+%    E_0 &= \frac{1}{4 \pi \ii} \sum_{pq} \oint_\mathrm{IP} d\omega \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) \\
+%    \gamma_{pq} &= \frac{1}{2 \pi \ii} \oint_\mathrm{IP} d\omega \, G_{qp}(\omega),
+%\end{align}
+%where $\bh$ is the one-electron Hamiltonian, $\bgam$ is the one-particle density matrix, and $\oint_\mathrm{IP}$ denotes a contour integral in the upper half of the complex plane.
+%
+%With this background, we aim to highlight recent advances in constructing approximations to the one-particle Green's function and their implications for electronic structure theory. 
+%Along the way, we identify open research questions that must be addressed to advance our understanding of the challenges outlined at the outset.
+%
+%As its origin in quantum field theory suggests, common strategies for finding self-energy approximations rely on diagrammatic expansions and perturbative techniques.
+%The central problem lies in the inclusion of many-body effects in the self-energy, which describe the effect of the surrounding electronic structure on the added electron or hole.
+%An simplest way to include these effects would be through the effective classical Coulombic potential or self-energy generated by the electronic density $\rho$
+%\begin{align}
+%    \Sigma_\mathrm{C}[\rho](\br) = \int d\br' \frac{\rho(\br')}{|\br - \br'|}  ,
+%\end{align}
+%where $\rho(\br)$ is the electronic density.
+%However, this is problematic for two reasons: 1) It does suffer of self-interaction error, meaning an electron incorrectly interacts with itself; 2) It neglects any dynamical adjustment due to the presence of the added electron or hole (screening).
+%
+%The former (1) can be corrected at first order through inclusion of the exchange interaction
+%\begin{align}
+%    \Sigma_\mathrm{X}[\gamma](\br,\br') = - \frac{\gamma(\br,\br')}{|\br - \br'|},
+%\end{align}
+%depending on the one-particle density matrix $\gamma(\br,\br')$.
+%
+%The inclusion of the dynamical adjustment (2) can be motivated through the fact that the Coulomb interaction between two electrons is modified by the presence of the remaining electrons of the system. 
+%
+%Such a modification can be studied by assuming the presence of an external time-dependent charge density that perturbs the electronic system.
+%The corresponding potential reads
+%\begin{align}
+%    v_\mathrm{ext}(\br,t) = \int d\br' \frac{\rho_\mathrm{ext}(\br', t)}{|\br - \br'|}.
+%    \label{eq:ExtPot}
+%\end{align}
+%The first-order change in the electronic density due to the external potential reads
+%\begin{align}
+%    \delta \rho(\br, t) = \int d\br' \int dt' \chi(\br,\br', t-t') v_\mathrm{ext}(\br', t'),
+%\end{align}
+%with the (interacting) density-density response function $\chi(\br,\br', t-t')$ defined as
+%\begin{align}
+%    \chi(\br,\br', t-t') = \frac{\delta \rho(\br, t)}{\delta v_\mathrm{ext}(\br', t')}.
+%\end{align}
+%Note that this external potential can be assumed to be weak \JT{footnote regarding this aspect?}, justifying the use of linear response theory.
+%
+%With this, the total dynamical adjustment of the system becomes 
+%\begin{align}
+%    V_\mathrm{tot}(\br,t) &= v_\mathrm{ext}(\br,t) + \Sigma_\mathrm{C}[\delta \rho](\br,t) \\
+%    &=v_\mathrm{ext}(\br,t) + \int d\br' \frac{\delta \rho(\br', t)}{|\br - \br'|} \nonumber \\
+%    &=v_\mathrm{ext}(\br,t) \nonumber \\
+%    &+
+%    \int d\br' \frac{1}{|\br - \br'|} \int d\br'' \int dt'' \chi(\br',\br'', t-t'') v_\mathrm{ext}(\br'', t'').
+%\end{align}
+%Together with Eq.~\eqref{eq:ExtPot} we identify the changes in the Coulomb interaction due to dynamical fluctuations as
+%\begin{align}
+%    W(\br&,\br', t'-t) = \frac{\delta(t-t')}{|\br - \br'|} \nonumber \\
+%    &+ \int d\br'' \int d \br''' \frac{1}{|\br - \br''|} \chi(\br'',\br''', t'-t)\frac{1}{|\br''' - \br'|},
+%    \label{eq:W}
+%\end{align}
+%where $W$ denotes the so-called dynamically screened Coulomb interaction, which can be interpreted as the modification of the direct interaction between two particles at $\br$ and $\br'$ by the intrinsic fluctuations present in the system described by $\chi$.
+%Note that the fluctuation dissipation theorem enables such an interpretation by linking the the response due to external perturbations described by $\chi$ to intrinsic fluctuations of the system.
+%Eq.~\eqref{eq:W} thus provides a direct route for adjusting the Coulomb interaction.
+%Note, however, that the above modification only accounts for density fluctuations through the (interacting) response functions $\chi$.
+%
+%
+%Making use of $W$ directly enables for an alternative route for determining the self-energy
+%\begin{align}
+%    \Sigma(\br,\br', t-t') = i G(\br,\br', t-t') W(\br,\br', t-t'),
+%\end{align}
+%\JT{Somewhere must be a $t^+$}
+%referred to as the $GW$ self-energy.
+%Here the electron/hole (described through $G$) is dynamically dressed by a polarization cloud of (collective) electron-hole pairs through $W$.
+%While being a highly successful approximations in electronic structure theory, some approximations become evident:
+%The screened Coulomb interaction in Eq.~\eqref{eq:W} only includes changes from the classical Coulomb potential. 
+%Exchange effects are therefore absent in the screening, resulting in the so-called self-screening error, where an electron incorrectly screens itself, in $GW$.
+%
+%To go beyond the $GW$ approximation requires a more sophisticated of the treatment of electron screening effects.
+%Such a procedure has been formulated by Lars Hedin in terms of a set of coupled integro-differential equations, now known as Hedin's equations.
+%Following this, the recipe would allow for the construction of the exact self-energy. 
+%Such an approach is overly complex and computationally demanding for practical applications.
+%Finding practical ways to go beyond $GW$ while not solving the full set of Hedin's equations is a significant challenge.
+%
+%Alternative theoretical strategies rely on putting a particular emphasis on effective two- (or higher-order) particle interactions that are then used to construct approximations to the self-energy.
+%A famous example is the Parquet approximation. Here different two particle scattering channels are treated on an equal footing, and their effect is incorporated in the self-energy through the Dyson-Schwinger equation.
+%While offering an attractive route also to understand microscopic effects that give rise to electronic phases in correlated condensed matter, the Parquet approximation suffer from similar problems as Hedin's equation when going beyond the lowest order, and a systematically improvable route remains challenging.
+%
+%\begin{figure*}[h]
+%\centering
+%\includegraphics[width=0.6\textwidth]{../Graphics/screening.png}
+%\caption{Screening}
+%\label{fig:Screening}
+%\end{figure*}
+%
+%\clearpage 
+%\newpage
+%\section{One-particle Green's function}
+%\label{sec:OnepartGreen}
+%As a sum-over-state expression for the interacting one-particle Green's function reads 
+%\begin{align}
+%    G_{pq}(\omega) \nonumber &=
+%    \sum_N  \bra{\Psi_0} a_p \ket{\Psi_N} \left(\omega - \Delta E^{+}_N \right)^{-1} \bra{\Psi_N} a^\dagger_q \ket{\Psi_0} \nonumber \\
+%    &+ \sum_M  \bra{\Psi_0} a^\dagger_q \ket{\Psi_N} \left(\omega - \Delta E^{-}_M \right)^{-1} \bra{\Psi_N} a_p \ket{\Psi_0}
+%    \label{eq:OneParticleGreensFunction}
+%\end{align}
+%with $a^\dagger_q$ and $a_p$ denoting fermionic creation and annihilation operators, and $\Delta E_N^+ = E^+_N - E_0$ and $\Delta E_N^- = E_0 - E^-_N$.
+%With $+$ and $-$ referring to the energy of system with an added/removed electron.
+%\\
+%As an alternative to Eq.~(\ref{eq:OneParticleGreensFunction}), the one-particle Green's function can be determined through the Dyson equation 
+%\begin{align}
+%    G_{pq}(\omega) = G^0_{pq}(\omega) + \sum_{rs} G^0_{pr}(\omega) \Sigma_{rs}(\omega) G_{sq}(\omega),
+%    \label{eq:Dyson1}
+%\end{align}
+%with $G^0_{pq}(\omega)$ denoting the non-interacting Green's function
+%\begin{align}
+%    G^0_{pq}(\omega) = \delta_{pq} \frac{1-n_p}{\omega +  \epsilon_p} + \delta_{pq} \frac{n_p}{\omega - \epsilon_p},
+%\end{align}
+%with $n_p$ denoting the occupation number from the Fermi--Dirac distribution.
+%We assume the zero temperature limit throughout, $n_p$ associated with a mean-field orbital $p$ is therefore either $0$ (for an unoccupied orbital) or $1$ (for an occupied orbital).
+%Eq.~(\ref{eq:Dyson1}) can also be rearranged to (in explicit matrix form)
+%\begin{align}
+%    \bG(\omega) = \frac{1}{\bG^{-1}_0(\omega) - \bSig(\omega)}.
+%\end{align}
+%The connection between the sum-over-state expression and the Dyson equation is made explicit in the following.
+%For this, we define a new vacuum $\ket{\Psi_0}$
+%\begin{align}
+%    \ket{\Psi_0} = e^\sigma \ket{0}, 
+%\end{align}
+%via exponential parametrization of the reference mean-field state $\ket{0}$.
+%$\sigma$ denotes an anti-Hermitian particle-hole excitation operator
+%\begin{align}
+%    \sigma = \hat{T} - \hat{T}^\dagger,
+%\end{align}
+%with 
+%\begin{align}
+%    \hat{T} = \sum_\nu t_\nu \bar{\tau}_\nu.
+%    \label{eq:ClusterExpansion}
+%\end{align}
+%$\bar{\tau}_\nu$ represents an arbitrary particle-hole excitation operator ($\bar{a}^\dagger_a \bar{a}_i + \dots$).
+%Note that the amplitudes $t_\nu$ [Eq.~(\ref{eq:ClusterExpansion})] are determined by projection and satisfy the general Brioullin conditions
+%\begin{align}
+%    \bra{\Psi_0} [\hat{H},\bar{\tau}_\nu - \bar{\tau}^\dagger_\nu] \ket{\Psi_0} = 0.
+%    \label{eq:Brioullin}
+%\end{align}
+%In the following, occupied orbitals are referred to with subscripts $i,j,k,\dots$, virtual orbitals with $a,b,c,\dots$ and arbitrary orbitals with $p,q,r,\dots$. Furthermore, the particle and hole creation and annihilation operators acting on the vacuum are (still obeying their anti-commutation relations)
+%\begin{align}
+%    \bar{a}_p = e^{\sigma} a_p e^{-\sigma} \\
+%    \bar{a}^\dagger_p = e^{\sigma} a^\dagger_p e^{-\sigma}.
+%\end{align}
+%Within this formalism an arbitrary excited state $N$ is obtained as 
+%\begin{align}
+%    \ket{\Psi_N} = \hat{R}_N \ket{\Psi_0}.
+%\end{align}
+%$\hat{R}_N$ is given as 
+%\begin{align}
+%    \hat{R}_N \ket{\Psi_0} &= \sum_\nu R_\nu^N \tilde{r}_\nu \ket{\Psi_0} \nonumber \\
+%    &= \sum_\nu R_\nu^N e^{\sigma} \hat{r}_\nu e^{-\sigma} \ket{\Psi_0} = \sum_\nu R_\nu^N e^{\sigma} \ket{\Phi_\nu}, 
+%    \label{eq:excOperator}
+%\end{align}
+%with $R_\nu^N$ denoting the expansion coefficients so that
+%\begin{align}
+%    \ket{\Psi_N} = \sum_\nu R_\nu^N e^{\sigma} \hat{r}_\nu \ket{0}.
+%\end{align}
+%Note that $\hat{r}_\nu$ is chosen according to the excited state of interest, e.g., for charged (N$\pm1$) excitations
+%\begin{align}
+%    \hat{r}^-_\nu &= \left\{a_i, a^\dagger_b a_j a_i,\dots\right\} \\
+%    \hat{r}^{+}_\nu &= \left\{a^\dagger_a,a^\dagger_a a^\dagger_b  a_j,\dots\right\}\\
+%    \hat{r}_\nu &= \{\hat{r}^-_\nu\} \cup \{\hat{r}^{+,\dagger}_\nu\}
+%    \label{eq:ExOpBasis}
+%\end{align}
+%so that
+%\begin{align}
+%    1 &= \sum_\nu \tilde{r}_\nu \ket{\Psi_0} \bra{\Psi_0} \tilde{r}^\dagger_\nu \nonumber \\
+%    1 &= \sum_\nu e^{\sigma} \hat{r}_\nu \ket{0} \bra{0} \hat{r}^\dagger_\nu e^{-\sigma} 
+%    \label{eq:identity}
+%\end{align}
+%is satisfied.
+%The Hamiltonian for that new vacuum is defined in terms of the new set of creation and annihilation operators
+%\begin{align}
+%    \bar{H} &= e^{\sigma}\hat{H}e^{-\sigma} \nonumber \\
+%    &= \sum_{pq} F_{pq} \bar{a}^\dagger_p \bar{a}_q + \frac{1}{4} \sum_{pqrs} V_{pqsr}  \bar{a}^\dagger_p \bar{a}^\dagger_q \bar{a}_r  \bar{a}_s.
+%\end{align}
+%Within the newly defined quantities excitation energy differences $\Delta E_N$ are evaluated using the EOM approach 
+%\begin{align}
+%    &\bra{\Psi_0} [ \tilde{r}^\dagger_\nu,[\bar{H},\sum_\mu R_\mu^N \tilde{r}_\mu]]\ket{\Psi_0} \nonumber \\
+%    &= \Delta E_N \bra{\Psi_0} [\tilde{r}^\dagger_\nu,\sum_\mu R_\mu^N \tilde{r}_\mu] \ket{\Psi_0},
+%\end{align}
+%which can be rewritten to 
+%\begin{align}
+%    &\bra{0} [ \hat{r}^\dagger_\nu,[\hat{H},\sum_\mu R_\mu^N \hat{r}_\mu]]\ket{0} \nonumber \\
+%    &=  \bra{0} [\hat{r}^\dagger_\nu,\sum_\mu R_\mu^N \hat{r}_\mu] \ket{0} \Delta E_N.
+%    \label{eq:EOMTransformed}
+%\end{align}
+%Eq.~(\ref{eq:EOMTransformed}) resembles the common EOM configuration interaction approach and can be explicitly written in matrix form
+%\begin{align}
+%    \bH \bR &= \bS \bR \bE \\
+%    \Leftrightarrow \tilde{\bH} \bR &= \bR \bE
+%    \label{eq:EOMMatrix}
+%\end{align}
+%(assuming $\bS$ is invertible and a symmetric transformation). 
+%%Due to the fact that $\bH$ contains also disconnected terms, the contraction with $\bS$ is important for correct cancellation. 
+%With the above definitions, Eq.~(\ref{eq:OneParticleGreensFunction}) reads
+%\begin{align}
+%    G_{pq}(\omega) \nonumber &=
+%    \sum_N  \bra{\Psi_0} \bar{a}_p \ket{\Psi_N} \left(\omega - \Delta E^{+}_N \right)^{-1} \bra{\Psi_N} \bar{a}^\dagger_q \ket{\Psi_0} \nonumber \\
+%    &+ \sum_M  \bra{\Psi_0} \bar{a}^\dagger_q \ket{\Psi_N} \left(\omega - \Delta E^{-}_M \right)^{-1} \bra{\Psi_N} \bar{a}_p \ket{\Psi_0},
+%    \label{eq:OneParticleGreensFunction2}
+%\end{align}
+%which can be rearranged to 
+%\begin{align}
+%    \bG_{11}(\omega)  = 
+%    \begin{pmatrix}
+%        \bI_{11} & \bO 
+%    \end{pmatrix}
+%    \begin{pmatrix}
+%        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
+%        \bH_{21} & \omega\bI_{22} - \bH_{22} 
+%    \end{pmatrix}^{-1}
+%    \begin{pmatrix}
+%        \bI_{11} \\
+%        \bO
+%    \end{pmatrix},
+%    \label{eq:ExpressionG}
+%\end{align}
+%where the subscript $11$ denotes the p/h subspace and 2 refers to all higher order excitations, i.e., hhp, pph etc..
+%The connection to the Dyson equation becomes apparent by rewriting Eq.~(\ref{eq:ExpressionG})
+%\begin{align}
+%    \bG_{11}(\omega) \nonumber &= \left[\omega\bI_{11} - \bH_{11} - \bH_{12}[\omega\bI_{22} - \bH_{22}]^{-1}\bH_{21}\right]^{-1} \\
+%    \Rightarrow \bG(\omega) \nonumber &= \left[\omega - \bF - \bSig(\infty ) - \tilde{\bSig}(\omega) \right]^{-1}\\
+%    \Leftrightarrow \bG(\omega) \nonumber &= \left[\omega - \bF - \bSig(\omega) \right]^{-1} \nonumber \\
+%    \Leftrightarrow \bG(\omega)  &= \left[\bG^{-1}_0(\omega) - \bSig(\omega) \right]^{-1}.
+%\end{align}
+%Consequently, we have demonstrated the connection of the effective Hamiltonian used for the determination of single-particle excitation energies and the Dyson equation of the one-particle Green's function.
+%For generality, we have partitioned $H_{11}$ into the bare Fock matrix and additional screening effects summarized in $\Sigma(\infty)$ (for example HF exchange is often considered to be part of $\Sigma(\infty)$). Furthermore, particle and hole space are now intrinsically coupled in $\Sigma(\omega)$.
+%\\
+%The route described above is not the strategy commonly used in quantum chemistry for the determination of the one-particle Green's function.
+%Instead, the original definition of creation and annihilation operators is kept, so that the EOM reads 
+%\begin{align}
+%    &\bra{0} [ \hat{r}^\dagger_\nu,[\bar{H},\sum_\mu R_\mu^N \hat{r}_\mu]]\ket{0} \nonumber \\
+%    &=  \bra{0} [\hat{r}^\dagger_\nu,\sum_\mu R_\mu^N \hat{r}_\mu] \ket{0} \Delta E_N
+%    \label{eq:EOMTransformed2},
+%\end{align}
+%with $\bar{H}$ denoting the unitary transformed Hamiltonian
+%\begin{align}
+%    \bar{H} = e^{-\sigma} \hat{H} e^{\sigma}
+%\end{align}
+%and the one-particle Green's function written as 
+%\begin{align}
+%    &G_{pq}(\omega) \nonumber  \\ 
+%    &=\sum_{\nu,\mu}  \bra{0} e^{-\sigma} a_p e^{\sigma} \ket{\Phi_\nu} \left[ \left(\omega - \bH^{+} \right)^{-1} \right]_{\nu \mu} \bra{\Phi_\mu} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Psi_0} \nonumber \\
+%    &+ \sum_{\nu,\mu}  \bra{0} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Phi_\nu} \left[ \left(\omega - \bH^{-} \right)^{-1} \right]_{\nu \mu} \bra{\Phi_\mu} e^{-\sigma} a_p e^{\sigma} \ket{\Psi_0} ,
+%    \label{eq:OneParticleGreensFunction3}
+%\end{align}
+%with $\bH^{+}$, $\bH^{-}$ denoting the EOM Hamiltonian in the complete $N\pm 1$ excitation basis. Note that no coupling between these two sectors occurs due to Eq.~(\ref{eq:Brioullin}).
+%Furthermore, $\Phi_\nu$ denotes excited Slater determinants in the $N\pm 1$ sectors [compare Eq.~(\ref{eq:excOperator})].
+%Next, we write Eq.~(\ref{eq:OneParticleGreensFunction3}) compactly as 
+%\begin{align}
+%    &\bG_{11}(\omega) = \nonumber
+%    \\
+%    &\begin{pmatrix}
+%        \bM^\dagger_{11} & \bM^\dagger_{21} \\
+%    \end{pmatrix}
+%    \begin{pmatrix}
+%        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
+%        \bH_{21} & \omega\bI_{22} - \bH_{22} 
+%    \end{pmatrix}^{-1}
+%    \begin{pmatrix}
+%        \bM_{11} \\
+%        \bM_{21} \\
+%    \end{pmatrix}
+%    \label{eq:Gcompact}
+%\end{align}
+%(note that in the blocks the N$+1$ and N$-1$ are still decoupled).
+%$\bM_{11}$ denotes contributions from $\bra{\Phi_\mu} e^{-\sigma} a^\dagger_q e^{\sigma} \ket{\Psi_0}$ and $\bra{\Phi_\mu} e^{-\sigma} a_p e^{\sigma} \ket{\Psi_0}$ in the 1h-1p sector and $\bM_{12}$ in all higher excitation sectors.
+%It becomes clear that the terms such as  $\bra{0} e^{-\sigma} a_p e^{\sigma} \ket{\Phi_\nu}$ in Eq.~(\ref{eq:OneParticleGreensFunction3}) prohibit a simple projetion of the decoupled EOM Hamiltonians $\bH^{+}$/$\bH^{-}$  in the 1-h/1-p space as in Eq.~(\ref{eq:ExpressionG}).
+%Consequently the precise connection to the Dyson equation can be only made approximately by separating $e^{-\sigma} a^\dagger_q e^{\sigma}$ into zeros order term $a_q$ and higher order terms of the BCH. Consequently, Eq.~(\ref{eq:Gcompact}) is rearranged to
+%\begin{align}
+%    &\bG_{11}(\omega) = \nonumber
+%    \\
+%    &\begin{pmatrix}
+%        \bI_{11} & \bO \\
+%    \end{pmatrix}
+%    \begin{pmatrix}
+%        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
+%        \bH_{21} & \omega\bI_{22} - \bH_{22} 
+%    \end{pmatrix}^{-1}
+%    \begin{pmatrix}
+%        \bI_{11} \\
+%        \bO \\
+%    \end{pmatrix} 
+%    \nonumber \\
+%    +&\begin{pmatrix}
+%        \tilde{\bM}^\dagger_{11} & \bM^\dagger_{21} \\
+%    \end{pmatrix}
+%    \begin{pmatrix}
+%        \omega\bI_{11} - \bH_{11} & \bH_{12} \\
+%        \bH_{21} & \omega\bI_{22} - \bH_{22} 
+%    \end{pmatrix}^{-1}
+%    \begin{pmatrix}
+%        \tilde{\bM}_{11} \\
+%        \bM_{21} \\
+%    \end{pmatrix}.
+%    \label{eq:Gcompact2}
+%\end{align}
+%From the above considerations for the one-particle Green's function it becomes apparent that a ground-state p/h transformation of the Hamiltonian $\hat{H}$ prohibits the determination of $\bG$ through the Dyson equation [Eq.~(\ref{eq:Dyson1})] exactly.
+%Instead, the different components of $\bG$ have to determined separately. (See also the work by Tarantelli and Cederbaum \cite{tarantelli1992configuration}).
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\section{Hedin vs Parquet}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\fi
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %\section*{References}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
