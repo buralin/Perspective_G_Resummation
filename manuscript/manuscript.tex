@@ -436,15 +436,17 @@ At second order, one obtains the GF($2$) self-energy, given by
     + \frac{1}{2}\sum_{ija} \frac{\langle pa||ij\rangle \langle ij||qa\rangle}{\omega + \epsilon_a - \epsilon_i - \epsilon_j}.
     \label{eq:Sigma2}
 \end{equation}
-Throughout this work, we will denote mean-field orbitals, with $i,j,\dots$ when they are occupied, $a,b,\dots$ when they are virtual, and $p,q,\dots$ when they refer to arbitrary orbitals, and the corresponding orbital energies as $\epsilon_i$, $\epsilon_a$, and $\epsilon_p$, respectively.
-From Eq.~\eqref{eq:Sigma2} it becomes clear that the self-energy can be decomposed into two branches that correspond either to electron addition $(N+1)$ or electron removal $(N-1)$ processes.
+Throughout this work, we will denote mean-field orbitals with $i,j,\dots$ when they are occupied, $a,b,\dots$ when they are virtual, and $p,q,\dots$ when they refer to arbitrary orbitals, and the corresponding orbital energies as $\epsilon_i$, $\epsilon_a$, and $\epsilon_p$, respectively.
+From Eq.~\eqref{eq:Sigma2}, it becomes clear that the self-energy can be decomposed into two branches that correspond either to electron addition $(N+1)$ or electron removal $(N-1)$ processes.
 
 Several problems arise from the construction of the self-energy via the order-by-order expansion of Eq.~\eqref{eq:GFNSelfEnergy_n}: 
 The convergence towards the exact self-energy is not guaranteed, as illustrated in Fig.~\ref{fig:NeConvergence}, and the pole structure can become complex so that real solutions to the Dyson equation may not exist, or are difficult to find.
+
+%%% FIG. 1 %%%
 \begin{figure}[htb]
 \includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
 \caption{Error of the 2s (a) and 2p (b) IP of Ne against FCI in aug-cc-pVDZ basis (1s orbital is frozen).
-ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$ [Eq.~\eqref{eq:GFNSelfEnergy_n}], solved with the Dyson equation;\cite{Hirata_2024} missing GF points have no real root.
+ADC($n$): non-Dyson ADC($n$); GF($n$): bare self-energy through order $n$ [see Eq.~\eqref{eq:GFNSelfEnergy_n}], solved via the Dyson equation;\cite{Hirata_2024} missing GF points have complex root.
 IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11,13$.}
 \label{fig:NeConvergence}
 \end{figure}
@@ -488,10 +490,10 @@ Realizing that the resulting eigenvalue problem Eq.~\eqref{eq:QP_eigenvalue} wit
     \label{eq:ISRunion}
 \end{equation}
 difficulties due to the non-linearity of Eq.~\eqref{eq:QP_eigenvalue} are circumvented.
-Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\mathbf{M}}$) ensures that all eigenvalues are real.
+Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\boldsymbol{M}}$) ensures that all eigenvalues are real.
 As $n \to \infty$, the ADC($n$) method becomes exact, and one can solve the Dyson equation exactly; compare Eq.~\eqref{eq:Dyson2}
 \begin{equation}
-    \bG(\omega) = \Big(\underbrace{\omega \mathbf{1} - \beps}_{\bG^0(\omega)^{-1}} - \underbrace{\big[\bSig(\infty) + \bU (\omega \mathbf{1} - \bK - \bC)^{-1} \bU^\dagger\big]}_{\bSig(\omega)} \Big)^{-1}.
+    \bG(\omega) = \Big(\underbrace{\omega \boldsymbol{1} - \beps}_{\bG^0(\omega)^{-1}} - \underbrace{\big[\bSig(\infty) + \bU (\omega \boldsymbol{1} - \bK - \bC)^{-1} \bU^\dagger\big]}_{\bSig(\omega)} \Big)^{-1}.
     \label{eq:Dyson3}
 \end{equation}
 
@@ -569,7 +571,7 @@ We start by rewriting the Dyson equation, making use of the supermatrix $\tilde{
 \begin{equation}
     \bG(\omega) = 
     \bP^\dagger
-    \left[\omega \mathbf{1}  - \tilde{\bM}\right]^{-1}
+    \left[\omega \boldsymbol{1}  - \tilde{\bM}\right]^{-1}
     \bP,
     \label{eq:Dyson_tildeM}
 \end{equation}
@@ -577,8 +579,8 @@ which is identical to Eq.~\eqref{eq:Dyson3}, with $\bP$ denoting the projection 
 \begin{equation}
     \bP = 
     \begin{pmatrix}
-        \mathbf{1}_1 \\
-        \mathbf{0}
+        \boldsymbol{1}_1 \\
+        \boldsymbol{0}
     \end{pmatrix}.
 \end{equation}
 The simple form of the projector reflects the single-determinant reference underlying $\bG^0$: $\bG^0(\omega)^{-1}$ acts in the one-particle space only, and all correlation effects are folded into $\bSig(\omega)$ through the couplings $\bU$ to the higher configurations.
@@ -593,7 +595,7 @@ In the case of the $\bG^+$ component, one considers excitations that add an elec
 Writing $\bG^+$ explicitly in the basis of 1p, 2p1h, 3p2h, \dots\ configurations, one finds
 \begin{equation}
     \bG^+(\omega) = 
-    \boldsymbol{f}^\dagger \left( \omega \mathbf{1} - \bar{\bM} \right)^{-1} \boldsymbol{f},
+    \boldsymbol{f}^\dagger \left( \omega \boldsymbol{1} - \bar{\bM} \right)^{-1} \boldsymbol{f},
 \end{equation}
 with $\boldsymbol{f}$ being the effective transition amplitudes, and $\bar{\bM}$ denoting the effective Hamiltonian in the chosen excitation basis.
 A common approach for determining $\bar{\bM}$ is the equation-of-motion formalism.\cite{Rowe_1968a,Pickup_1973,Simons_1973,Linderberg_2004}
@@ -820,27 +822,22 @@ connected three-body contributions:
   \label{eq:G3}
 \end{equation}
 In practice, it leads to ADC-like effective Hamiltonians, which is seen by partitioning Eq.~\eqref{eq:Momega} into three-particle configurations (class 1 satellites) and higher configuration classes,
-\begin{equation}
-\begin{aligned}
-\bM(\omega)={}&\begin{pmatrix}\bU_1 & \bU_\mathrm{h}\end{pmatrix}
-\begin{pmatrix}\omega-\bK-\bC_{11} & -\bC_{1\mathrm{h}}\\ -\bC_{\mathrm{h}1} & \omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}}\end{pmatrix}^{-1}\begin{pmatrix}\bU_1^\dagger\\ \bU_\mathrm{h}^\dagger\end{pmatrix} .
-\end{aligned}
-\label{eq:Fblocks}
+\begin{equation} \label{eq:Fblocks}
+	\bM(\omega)=\begin{pmatrix}\bU_1 & \bU_\mathrm{h}\end{pmatrix}
+	\begin{pmatrix}\omega-\bK-\bC_{11} & -\bC_{1\mathrm{h}}\\ -\bC_{\mathrm{h}1} & \omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}}\end{pmatrix}^{-1}\begin{pmatrix}\bU_1^\dagger\\ \bU_\mathrm{h}^\dagger\end{pmatrix}.
 \end{equation}
 Defining the dressed couplings
-\begin{equation}
-\tilde{\bU}_1(\omega)=\bU_1+
-\bU_\mathrm{h}
-(\omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}})^{-1}
-\bC_{\mathrm{h}1}
-\label{eq:FUt}
+\begin{equation} \label{eq:FUt}
+	\tilde{\bU}_1(\omega)=\bU_1+
+	\bU_\mathrm{h}
+	(\omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}})^{-1}
+	\bC_{\mathrm{h}1}
 \end{equation}
 the four terms that include couplings to class 1 configurations combine into a single product and the self-energy becomes
-\begin{equation}
-\bM(\omega)=\tilde{\bU}_1(\omega)\,\bR(\omega)\,\tilde{\bU}_1^\dagger(\omega)+\bU_\mathrm{h}
-(\omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}})^{-1}
-\bU_\mathrm{h}^\dagger .
-\label{eq:Fsigma}
+\begin{equation} \label{eq:Fsigma}
+	\bM(\omega)=\tilde{\bU}_1(\omega)\,\bR(\omega)\,\tilde{\bU}_1^\dagger(\omega)+\bU_\mathrm{h}
+	(\omega-\bK_\mathrm{h}-\bC_{\mathrm{hh}})^{-1}
+	\bU_\mathrm{h}^\dagger.
 \end{equation}
 The three-particle propagator, i.e., the 2h1p/2p1h block of $G_3$,
 \begin{equation}
