@@ -56,8 +56,8 @@
 
   \lstset{style=mystyle}
 
-\newcommand{\cre}[1]{a_{#1}^\dagger}
-\newcommand{\ani}[1]{a_{#1}} 
+\newcommand{\cre}[1]{\Hat{a}_{#1}^\dagger}
+\newcommand{\ani}[1]{\Hat{a}_{#1}} 
 
 \newcommand{\fcre}[1]{\Hat{a}_{#1}^{\dag}}
 \newcommand{\fani}[1]{\Hat{a}_{#1}}
@@ -233,6 +233,9 @@
 \newcommand{\xc}{\text{xc}}
 \newcommand{\x}{\text{x}}
 
+\newcommand{\eF}{\epsilon_F}
+\DeclareMathOperator{\sgn}{sgn}
+
 \newcommand{\ldr}{\text{$\lambda$-dr}}
 \newcommand{\dr}{\text{dr}}
 \newcommand{\ii}{\text{i}}
@@ -249,7 +252,7 @@
 
 \begin{document}	
 
-\title{Perspective: The One-Body Green's Function in Physics and Chemistry}
+\title{The One-Body Green's Function in Physics and Chemistry}
 
 \author{Johannes T\"olle$^{\ast}$}
         \email{johannes.toelle@uni-hamburg.de}
@@ -263,9 +266,7 @@
 	\email{loos@irsamc.ups-tlse.fr}
 	\affiliation{\LCPQ}
 
-\iffalse
 \begin{abstract}
-\textbf{This is ai generated; I have not read. Please verify the content carefully.}
 \textbf{Abstract:} The one-body Green's function provides a unified framework for describing charged excitations, quasiparticles, satellites, and ground-state properties of molecules and materials.
 Its central ingredient, the self-energy, is in practice approximated through infinite partial resummations of the perturbation series.
 Two such resummations have become standard in different communities: the $GW$ approximation, built on the dynamically screened Coulomb interaction and widely used in condensed-matter physics, and the algebraic diagrammatic construction (ADC), built on the bare Coulomb interaction and popular in molecular quantum chemistry.
@@ -274,43 +275,45 @@ $GW$ deteriorates for inner-valence, satellite, and core ionizations, while the 
 In this Perspective, we examine the origin of these limitations, clarify the relation between Dyson and non-Dyson constructions of the Green's function, and trace the decisive role of ground-state correlation.
 We then discuss routes beyond $GW$ and low-order ADC, namely vertex corrections, the Faddeev construction, and parquet theory, and argue that consistently coupling the relevant correlation channels can matter more than resumming each channel separately to higher order.
 Throughout, we seek to shed light on a central question: why do comparatively simple resummations sometimes outperform formally more complete approximations?
-\iffalse
-\bigskip
-\begin{center}
-	\boxed{\includegraphics[width=0.5\linewidth]{TOCExample}}
-\end{center}
-\bigskip
-\fi
+%\bigskip
+%\begin{center}
+%	\boxed{\includegraphics[width=0.5\linewidth]{TOCExample}}
+%\end{center}
+%\bigskip
 \end{abstract}
-\fi
+
 \maketitle
 
 \section{Introduction}
 Although electronic structure theory has made significant progress in the last decades, there are still phenomena that cannot routinely be described with sufficient accuracy using the available methods.
-For example, strongly correlated materials with different competing electronic phases require a sufficient accuracy in order to correctly disentangle them \JT{I will add something here}.
-At the same time, finite size effects have to be critically assessed, requiring computationally tractable yet accurate methods.
-Similarly, metal clusters in biological systems, such as the iron--sulfur clusters of nitrogenase\cite{Hoffman_2014,VanStappen_2020,Sharma_2014} and photosystem~I\cite{Jordan_2001} or the Mn$_4$CaO$_5$ cluster of photosystem~II,\cite{Kurashige_2013} or the description of certain types of excitations, e.g., double excitations \JT{@Titou can you add something here? Also mention satellites}, are not routinely captured with sufficient accuracy.
+For example, strongly correlated materials with different competing electronic phases require sufficient accuracy in order to correctly disentangle them \titou{REF}.
+At the same time, finite-size effects have to be critically assessed, requiring computationally tractable yet accurate methods. \titou{REF}
+Similarly, metal clusters in biological systems, such as the iron-sulfur clusters of nitrogenase~\cite{Hoffman_2014,VanStappen_2020,Sharma_2014} and photosystem~I~\cite{Jordan_2001} or the \ce{Mn4CaO5} cluster of photosystem~II,\cite{Kurashige_2013} or the description of certain types of excitations, e.g., double excitations and satellites \titou{REF}, are not routinely captured with sufficient accuracy.
 A common challenge in these scenarios is the need to account for higher-order configurations, either to describe the ground state or to capture excited states from a configuration-interaction point of view.
-Inclusion of those comes with a steep increase in computational cost, making it challenging to apply these methods to the situations described above.
+Inclusion of these comes with a steep increase in computational cost, making it challenging to apply these methods to the situations described above.
 
-Although progress has been made using alternative strategies in these areas, significant limitations remain, highlighting the need for new theoretical and computational approaches that combine accuracy with computational efficiency.
-The one-body Green's function ($\bG$) provides a common framework to approach these challenges in electronic structure theory.
-Due to its description of the collective behavior of a system through its changes in the presence of an additional particle (electron or hole), useful concepts such as electronic screening, quasiparticles, satellites, and charged excitations and ground-state properties can be deduced.
+Although progress has been made using alternative strategies in these areas, \titou{REF} significant limitations remain, highlighting the need for new theoretical and computational approaches that combine accuracy with computational efficiency.
+The one-body Green's function $\bG$ provides a common framework to approach these challenges in electronic structure theory. \titou{REF}
+Due to its description of the collective behavior of a system through its changes in the presence of an additional particle (electron or hole), useful concepts such as electronic screening, quasiparticles, satellites, and charged excitations and ground-state properties can be deduced. \titou{REF}
 
 From a theoretical point of view, the central ingredient needed for determining the Green's function is the description of the additional particle and its effective interactions with the remaining system.
 The self-energy, often denoted as $\Sigma(\br,\br';\omega)$, encapsulates these effective non-local and generally energy-dependent interactions.
-It therefore corrects the non-interacting description of the particle, described by the non-interacting Green's function ($\bG^0$), to the fully interacting Green's function ($\bG$).
+It therefore corrects the non-interacting description of the particle, described by the non-interacting Green's function $\bG^0$, to the fully interacting Green's function $\bG$.
 The central equation that expresses this connection mathematically is the Dyson equation
-\begin{align}
-    \bG(\omega) =& \bG^0(\omega) + \bG^0(\omega) \bSig(\omega) \bG(\omega) \nonumber \\
-    =& \bG^0(\omega) + \bG^0(\omega) \bSig(\omega) \bG^0(\omega) \nonumber \\
+\begin{equation} \label{eq:Dyson}
+\begin{split}
+    \bG(\omega) 
+    &= \bG^0(\omega) + \bG^0(\omega) \bSig(\omega) \bG(\omega)
+    \\
+    &= \bG^0(\omega) + \bG^0(\omega) \bSig(\omega) \bG^0(\omega)
+    \\
     &+ \bG^0(\omega) \bSig(\omega) \bG^0(\omega) \bSig(\omega) \bG^0(\omega) + \dots.
-    \label{eq:Dyson}
-\end{align}
+\end{split}
+\end{equation}
 From this, the importance of infinite resummation becomes evident. 
 Only when the infinite series is summed to all orders does the Green's function fully capture the effects of interactions.
 
-The central challenge thus reduces to finding practical approximations to $\Sigma$.
+The central challenge thus reduces to finding practical approximations to $\bSig$.
 Here, \emph{practical} refers to a problem-dependent accuracy threshold that must be reached to answer the underlying physical or chemical question with sufficient confidence.
 Two successful yet complementary approaches to approximating $\Sigma$ are $GW$ and the algebraic diagrammatic construction (ADC).
 $GW$ is particularly effective for principal quasiparticle ionizations, whereas ADC offers a perturbative hierarchy and a convenient spectral representation.
@@ -319,42 +322,47 @@ A key difficulty is determining what constitutes sufficient accuracy, especially
 Ideally, one would therefore establish a systematic hierarchy of approximations to $\Sigma$ and the corresponding Green's function.
 However, neither $GW$ nor ADC guarantees a reliable improvement as additional correlation effects are included (see below).
 In this Perspective, we examine these limitations, their connections to coupled-cluster theory, and possible directions beyond $GW$ and low-order ADC, with the aim of shedding light on a central question:
-why do comparatively simple resummations sometimes outperform formally more complete approximations?
+why do comparatively simple resummations sometimes outperform more complete approximations formally?
 
 This perspective is structured as follows: 
 .....
 
 \section{One Green's function, two communities}
 \subsection{The one-particle Green's function}
+
 Formally, the exact one-particle Green's function is defined as 
-\begin{align}
-    G_{pq}(t-t') = -\mathrm{i} \langle \Psi_0 | \mathcal{T} \left[ a_p(t) a_q^\dagger(t') \right] | \Psi_0 \rangle,
-\end{align}
-with $\Psi_0$ denoting the exact ground-state wavefunction of the $N$-electron system, $\mathcal{T}$ the time-ordering operator, and $a_q^\dagger(t')/a_p(t)$ the creation/annihilation operator in the Heisenberg picture.
+\begin{equation}
+    G_{pq}(t-t') = -\ii \mel{ \Psi_0^N }{ \mathcal{T} \left[ \fani{p}(t) \fcre{q}(t') \right] }{ \Psi_0^N },
+\end{equation}
+with $\Psi_0^N$ denoting the exact ground-state wavefunction of the $N$-electron system, $\mathcal{T}$ the time-ordering operator, and $\fcre{q}(t')$/$\fani{p}(t)$ the creation/annihilation operator in the Heisenberg picture.
 Physically, the Green's function (or sometimes called the propagator) describes the propagation of an added electron or hole in the many-body system at time $t$, and its removal at time $t'$.
 The dressed particle, due to the many-body interactions, is then commonly referred to as a quasiparticle.
 
-After Fourier transforming to the frequency domain, the Green's function can be expressed as a sum-over-state expression (Lehmann representation)
-\begin{align}
-    G_{pq}(\omega) &= \sum_{m}^{N+1} \frac{\langle \Psi_0 | a_p | \Psi_m^{N+1} \rangle \langle \Psi_m^{N+1} | a_q^\dagger | \Psi_0 \rangle}{\omega - (E_m^{N+1} - E_0) + i\eta} \nonumber \\
-    &+ \sum_{m}^{N-1} \frac{\langle \Psi_0 | a_q^\dagger | \Psi_m^{N-1} \rangle \langle \Psi_m^{N-1} | a_p | \Psi_0 \rangle}{\omega - (E_0 - E_m^{N-1}) - i\eta}
-    \label{eq:Lehmann},
-\end{align}
-with $E_m^{N\pm1}$ denoting the energies of the $(N\pm1)$-electron excited states and $E_0$ the ground-state energy of the $N$-electron system.
-Eq.~\eqref{eq:Dyson} and Eq.~\eqref{eq:Lehmann} represent two complementary ways to construct the exact one-particle Green's function.
+After Fourier transforming to the frequency domain, the Green's function can be expressed as a sum-over-states expression (Lehmann representation)
+\begin{equation} \label{eq:Lehmann}
+\begin{split}
+    G_{pq}(\omega) 
+    & = \sum_{m} \frac{\mel*{ \Psi_0^N }{ \fcre{q} }{ \Psi_m^{N-1} } \mel*{ \Psi_m^{N-1} }{ \fani{p} }{ \Psi_0^N }}{\omega - (E_0^N - E_m^{N-1}) - i\eta}
+    \\
+    & + \sum_{m} \frac{\mel*{ \Psi_0^N }{ \fani{p} }{ \Psi_m^{N+1} } \mel*{ \Psi_m^{N+1} }{ \fcre{q} }{ \Psi_0^N }}{\omega - (E_m^{N+1} - E_0^N) + i\eta},
+\end{split}
+\end{equation}
+with $E_m^{N\pm1}$ denoting the energies of the $(N\pm1)$-electron excited states and $E_0^N$ the ground-state energy of the $N$-electron system.
+Equations~\eqref{eq:Dyson} and \eqref{eq:Lehmann} represent two complementary ways to construct the exact one-particle Green's function.
 While the Dyson equation [Eq.~\eqref{eq:Dyson}] builds $\bG$ without knowledge of the explicit ground state of the system through the self-energy, the wavefunction-based construction requires explicit knowledge of the ground state and excited states of the system [Eq.~\eqref{eq:Lehmann}].
-In this perspective, we also aim to illustrate advantages and disadvantages of both approaches for determining the one-particle Green's function.
+In this perspective, we also aim to illustrate the advantages and disadvantages of both approaches for determining the one-particle Green's function.
 
 To gain insights into the physical content of the Green's function, it is instructive to consider its spectral representation [Eq.~\eqref{eq:Lehmann}], which provides direct access to the ionization potentials and electron affinities (quasiparticle energies).
 The imaginary part of the Green's function allows for direct comparison with (inverse) angle-resolved photoemission spectroscopy [AR(I)PES] experiments through the spectral function $A(\omega)$, defined as
-\begin{align}
-    A(\omega) = \mathrm{sgn}(\epsilon_F - \omega) \frac{1}{\pi} \mathrm{Im} \, \mathrm{Tr} \, \bG(\omega),
-\end{align}
-with $\epsilon_F$ denoting the Fermi level.
+\begin{equation}
+    A(\omega) = \sgn(\eF - \omega) \frac{1}{\pi} \Im \Tr[\bG(\omega)],
+\end{equation}
+with $\eF$ denoting the Fermi level.
 Furthermore, the ground-state energy and density matrix can be deduced from the Green's function as
 \begin{align}
-    E_0 &= \frac{1}{4 \pi \mathrm{i}} \sum_{pq} \oint_\mathrm{IP} d\omega \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) \\
-    \gamma_{pq} &= \frac{1}{2 \pi \mathrm{i}} \oint_\mathrm{IP} d\omega \, G_{qp}(\omega),
+    E_0 & = \frac{1}{4 \pi \ii} \sum_{pq} \oint_\mathrm{IP} \dd{\omega} \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) 
+    \\
+    \gamma_{pq} & = \frac{1}{2 \pi \ii} \oint_\mathrm{IP} \dd{\omega} G_{qp}(\omega),
 \end{align}
 where $\bh$ is the one-electron Hamiltonian, $\bgam$ is the one-particle density matrix, and $\oint_\mathrm{IP}$ denotes a contour integral in the upper half of the complex plane.
 
@@ -368,14 +376,14 @@ The one-body Green's function describes both the main charged excitations and th
 A wide range of approaches has been developed to approximate the one-particle Green's function, most of them within the framework of many-body perturbation theory.
 To motivate these developments, it is instructive to consider the essential physical effects that such approximations must capture.
 The starting point is the non-interacting one-particle Green's function,
-\begin{align}
-    G^0_{pq}(\omega) = \frac{\delta_{pq}}{\omega - \epsilon_p + i\eta \, \mathrm{sgn}(\epsilon_F - \epsilon_p)},
-\end{align}
+\begin{equation}
+    G^0_{pq}(\omega) = \frac{\delta_{pq}}{\omega - \epsilon_p + \ii \eta \sgn(\epsilon_p - \eF)},
+\end{equation}
 whose poles lie at the non-interacting one-particle energies $\epsilon_p$, which can be obtained, for instance, within the Hartree--Fock approximation.
 At this level of theory, the ionization potentials and electron affinities are given by the negatives of the occupied and unoccupied one-particle energies, respectively, which is precisely the statement of (generalized) Koopmans' theorem.
 
 
-Going beyond this approximation requires the inclusion of orbital relaxation (reorganization) and electron correlation effects, both in the ground state and in the states with an electron added or removed; cf.\ Ref.~\citenum{Cederbaum_1977a}.
+Going beyond this approximation requires the inclusion of orbital relaxation (reorganization) and electron correlation effects, both in the ground state and in the states with an electron added or removed.~\cite{Cederbaum_1977a}
 Historically, strategies to incorporate these effects have fallen into two broad classes: perturbation expansions in terms of i) the bare Coulomb interaction and ii) the screened Coulomb interaction.
 
 The former has traditionally been pursued in molecular physics and quantum chemistry, where ordinary perturbation theory has proven quite successful in capturing the dominant electron correlation effects.
@@ -389,47 +397,45 @@ The simplest realization of this framework is the $GW$ approximation.
 Having emerged from different communities, these two paradigms have largely developed independently of one another: ADC has become popular in molecular quantum chemistry, whereas $GW$ is widely used in condensed matter physics.
 
 In either case, the approximate self-energy corrects the poles of $\bG^0$ via the Dyson equation [Eq.~\eqref{eq:Dyson}]
-\begin{align}
+\begin{equation}
     \bG(\omega) = \left[ \bG^0(\omega)^{-1} - \bSig(\omega) \right]^{-1}.
     \label{eq:Dyson2}
-\end{align}
+\end{equation}
 To avoid scanning $\bG(\omega)$ to identify its poles, one can make use of the condition
-\begin{align}
-    \det(\bG^0(\omega)^{-1} - \bSig(\omega)) = 0,
-\end{align}
+\begin{equation}
+    \det[\bG^0(\omega)^{-1} - \bSig(\omega)] = 0,
+\end{equation}
 which results in a non-linear eigenvalue problem for determining quasiparticle energies 
-\begin{align}
+\begin{equation} \label{eq:QP_eigenvalue}
     \left[ \beps + \bSig(\epsilon^\mathrm{QP}_n) \right] \bR = \epsilon^\mathrm{QP}_n \bR.
-    \label{eq:QP_eigenvalue}
-\end{align}
+\end{equation}
 
 \subsection{Perturbative expansion: Bare Coulomb interaction}
 \label{sec:PertBare}
 The exact self-energy can be written as
-\begin{align}
-    \bSig(\omega) =& \bSig(\infty) + \bM(\omega),
-    \label{eq:SigmaADC}
-\end{align}
+\begin{equation} \label{eq:SigmaADC}
+    \bSig(\omega) = \bSig(\infty) + \bM(\omega),
+\end{equation}
 where $\bSig(\infty)$ denotes the static contribution to the self-energy, essentially describing single-particle renormalization effects \cite{Schirmer_2018}.
 Partitioning the electronic Hamiltonian into a zeroth-order contribution and a perturbation 
-\begin{align}
+\begin{equation}
     \hat{H}(\lambda) = \hat{H}_0 + \lambda \hat{V},
-\end{align}
+\end{equation}
 
 With this, and $\hat{H}_0$ the Fock operator of a Hartree--Fock reference (M{\o}ller--Plesset partitioning), the self-energy can be expanded order-by-order in perturbation theory (in $\lambda$)
-\begin{align}
-    \bSig(\omega) &= \sum_{k=3}^{n} \bSig^{(k)}(\infty)  + \sum_{k=2}^{n} \bM^{(k)}(\omega)
-    \label{eq:GFNSelfEnergy_n}
-\end{align}
+\begin{equation} \label{eq:GFNSelfEnergy_n}
+    \bSig(\omega) = \sum_{k=3}^{n} \bSig^{(k)}(\infty)  + \sum_{k=2}^{n} \bM^{(k)}(\omega)
+\end{equation}
 Truncating at order $n$, one obtains the $n$th-order self-energy, denoted as GF($n$) in the following. 
 General construction schemes for the self-energy within this formalism can be found in Refs.~\textbf{cite}. 
 
 At second order, one obtains the GF($2$) self-energy, given by
-\begin{align}
-    M^{(2)}_{pq}(\omega) &= \frac{1}{2}\sum_{iab} \frac{\langle pi||ab\rangle \langle ab||qi\rangle}{\omega + \epsilon_i - \epsilon_a - \epsilon_b} \nonumber \\
-    &+ \frac{1}{2}\sum_{ija} \frac{\langle pa||ij\rangle \langle ij||qa\rangle}{\omega + \epsilon_a - \epsilon_i - \epsilon_j}.
+\begin{equation}
+    M^{(2)}_{pq}(\omega) 
+    = \frac{1}{2}\sum_{iab} \frac{\langle pi||ab\rangle \langle ab||qi\rangle}{\omega + \epsilon_i - \epsilon_a - \epsilon_b}
+    + \frac{1}{2}\sum_{ija} \frac{\langle pa||ij\rangle \langle ij||qa\rangle}{\omega + \epsilon_a - \epsilon_i - \epsilon_j}.
     \label{eq:Sigma2}
-\end{align}
+\end{equation}
 Throughout this work, we will denote mean-field orbitals, with $i,j,\dots$ when they are occupied, $a,b,\dots$ when they are virtual, and $p,q,\dots$ when they refer to arbitrary orbitals, and the corresponding orbital energies as $\epsilon_i$, $\epsilon_a$, and $\epsilon_p$, respectively.
 From Eq.~\eqref{eq:Sigma2} it becomes clear that the self-energy can be decomposed into two branches that correspond either to electron addition $(N+1)$ or electron removal $(N-1)$ processes.
 
@@ -444,22 +450,23 @@ IP-EOM-CC: CCSD, CCSDT, CCSDTQ, CCSDTQP, CCSDTQPH, placed at $n=3,5,7,9,11,13$.}
 \end{figure}
 
 To overcome some of these issues, the algebraic diagrammatic construction (ADC) approach has been developed \textbf{cite}, where the central idea is to represent $\bM(\omega)$ as 
-\begin{align}
+\begin{equation}
     \bM(\omega) = \bU (\omega - \bK - \bC)^{-1} \bU^\dagger,
     \label{eq:Momega}
-\end{align}
-whose order-by-order expansion arises by geometric series of
-\begin{align}
+\end{equation}
+whose order-by-order expansion arises from the geometric series of
+\begin{equation} \label{eq:CExpansion}
+\begin{split}
     (\omega - \bK - \bC)^{-1} 
-    &= (\omega - \bK)^{-1} + (\omega - \bK)^{-1} \bC (\omega - \bK)^{-1} + \dots \nonumber \\
-    &= (\omega - \bK)^{-1} \sum_{n=0}^{\infty} \left[\bC (\omega - \bK)^{-1}\right]^n,
-    \label{eq:CExpansion}
-\end{align}
-and $\bU$
-\begin{align}
-    \bU = \bU^{(0)} + \bU^{(1)} + \bU^{(2)} + \dots
-    \label{eq:UExpansion} 
-\end{align}
+    & = (\omega - \bK)^{-1} + (\omega - \bK)^{-1} \bC (\omega - \bK)^{-1} + \dots 
+    \\
+    & = (\omega - \bK)^{-1} \sum_{n=0}^{\infty} \left[\bC (\omega - \bK)^{-1}\right]^n,   
+\end{split}
+\end{equation}
+and
+\begin{equation} \label{eq:UExpansion} 
+    \bU = \bU^{(0)} + \bU^{(1)} + \bU^{(2)} + \dots   
+\end{equation}
 $\bK$ denotes the matrix elements of the zeroth-order Hamiltonian ($\hat{H}_0$) in the space of 2p1h/2h1p, 3p2h/3h2p, \dots\ configurations, and $\bC$ the couplings between these configurations via $\hat{V}$.
 
 By comparison of the perturbative expansions of the self-energy in GF($n$) to Eqs.~\eqref{eq:CExpansion} and \eqref{eq:UExpansion}, one can determine the ADC matrices $\bU$, $\bC$, and $\bSig(\infty)$ order by order.
@@ -472,21 +479,21 @@ In contrast to GF($n$), ADC($n$) shows improved convergence properties.
 Nevertheless, the perturbative expansion based on the bare Coulomb interaction still oscillates for the orders displayed and eventually diverges.
 
 Realizing that the resulting eigenvalue problem Eq.~\eqref{eq:QP_eigenvalue} with the ADC self-energy can be linearized via the so-called supermatrix approach, one can identify the ADC supermatrix as
-\begin{align}
+\begin{equation}
     \tilde{\bM} =
     \begin{pmatrix}
         \beps + \bSig(\infty) & \bU\\
         \bU^\dagger & \bK + \bC \\
     \end{pmatrix} .
     \label{eq:ISRunion}
-\end{align}
+\end{equation}
 difficulties due to the non-linearity of Eq.~\eqref{eq:QP_eigenvalue} are circumvented.
 Furthermore, the Hermitian structure of the so-called ADC supermatrix ($\tilde{\mathbf{M}}$) ensures that all eigenvalues are real.
-For $n = \infty$, the ADC($\infty$) method becomes exact and we can solve the Dyson equation exactly, compare Eq.~\eqref{eq:Dyson2}
-\begin{align}
+As $n \to \infty$, the ADC($n$) method becomes exact, and one can solve the Dyson equation exactly; compare Eq.~\eqref{eq:Dyson2}
+\begin{equation}
     \bG(\omega) = \Big(\underbrace{\omega \mathbf{1} - \beps}_{\bG^0(\omega)^{-1}} - \underbrace{\big[\bSig(\infty) + \bU (\omega \mathbf{1} - \bK - \bC)^{-1} \bU^\dagger\big]}_{\bSig(\omega)} \Big)^{-1}.
     \label{eq:Dyson3}
-\end{align}
+\end{equation}
 
 \subsection{Perturbative expansion: Screened Coulomb interaction}
 
@@ -501,24 +508,24 @@ Resorting to perturbative approaches based on the screened Coulomb interaction o
 In contrast to the bare Coulomb interaction, the screened Coulomb interaction already includes charge fluctuation effects from the outset and therefore might represent a better perturbative starting point. 
 
 At lowest order, the self-energy becomes 
-\begin{align}
-    \Sigma_{pq}(\omega) =  \lim_{\eta \to 0^+} \sum_{rs}\frac{\mathrm{i}}{2 \pi} \int_{-\infty}^{\infty} d\omega' \, e^{- \mathrm{i} \eta \omega'} G_{rs}(\omega + \omega') W_{pr,qs}(\omega'),
-\end{align}
+\begin{equation}
+    \Sigma_{pq}(\omega) =  \lim_{\eta \to 0^+} \sum_{rs}\frac{\ii}{2 \pi} \int_{-\infty}^{\infty} d\omega' \, e^{- \ii \eta \omega'} G_{rs}(\omega + \omega') W_{pr,qs}(\omega'),
+\end{equation}
 with $W_{pr,qs}$ denoting the screened Coulomb interaction. 
 Since $\Sigma$ depends only on $G$ and $W$ the approximation is commonly denoted as the $GW$ approximation.
 
 The screened Coulomb interaction $W$ can be expressed in terms of the bare Coulomb interaction $v$ and the non-interacting polarizability $\chi_0$ as (integration variables are omitted for clarity)
-\begin{align}
+\begin{equation}
     W = v + v \chi^0 W,
-\end{align}
+\end{equation}
 with
-\begin{align}
-    \chi^0_{pq,rs}(\omega) = \int \frac{d\omega'}{2\pi} G_{pr}(\omega') G_{sq}(\omega' - \omega).
-\end{align}
+\begin{equation}
+    \chi^0_{pq,rs}(\omega) = \titou{-\ii} \int \frac{d\omega'}{2\pi} G_{pr}(\omega') G_{sq}(\omega' - \omega).
+\end{equation}
 It becomes clear that the screened Coulomb interaction $W$ itself arises from an infinite series of charge fluctuation processes, described through the non-interacting polarizability $\chi^0$
-\begin{align}
+\begin{equation}
     W = v + v \chi^0 v + v \chi^0 v \chi^0 v + \dots .
-\end{align}
+\end{equation}
 
 Already at first order in $W$, the difficult interconnection of the different quantities $G$, $W$, and $\Sigma$ becomes apparent.
 While $G$ is determined from the Dyson equation [Eq.~\eqref{eq:Dyson}], $\Sigma$ and $W$ also depend on the interacting Green's function $G$.
@@ -559,21 +566,21 @@ To highlight the difference from the former approach, we refer to this strategy 
 Since there seems to be some confusion about the similarities and differences between these two approaches (Dyson vs.\ non-Dyson perturbative expansions), we would like to highlight the key distinctions first.
 
 We start by rewriting the Dyson equation, making use of the supermatrix $\tilde{\bM}$ [Eq.~\eqref{eq:Dyson3}] as
-\begin{align}
+\begin{equation}
     \bG(\omega) = 
     \bP^\dagger
     \left[\omega \mathbf{1}  - \tilde{\bM}\right]^{-1}
     \bP,
     \label{eq:Dyson_tildeM}
-\end{align}
+\end{equation}
 which is identical to Eq.~\eqref{eq:Dyson3}, with $\bP$ denoting the projection onto the one-particle space
-\begin{align}
+\begin{equation}
     \bP = 
     \begin{pmatrix}
         \mathbf{1}_1 \\
         \mathbf{0}
     \end{pmatrix}.
-\end{align}
+\end{equation}
 The simple form of the projector reflects the single-determinant reference underlying $\bG^0$: $\bG^0(\omega)^{-1}$ acts in the one-particle space only, and all correlation effects are folded into $\bSig(\omega)$ through the couplings $\bU$ to the higher configurations.
 Going beyond a non-interacting reference Green's function in a field-theoretical approach is not straightforward and is an active area of research.\cite{Wang_2026}
 
@@ -584,10 +591,10 @@ Wavefunction-based electronic structure approaches decouple the reference determ
 Since $\Phi_0$ thereby becomes an eigenstate of $\bar{H}$, the $\bG^+$ (electron addition) and $\bG^-$ (electron removal) components of the Green's function, i.e., the first and second terms of Eq.~\eqref{eq:Lehmann}, can be determined separately.
 In the case of the $\bG^+$ component, one considers excitations that add an electron to the reference determinant, while for the $\bG^-$ component, one considers excitations that remove an electron from the reference determinant.
 Writing $\bG^+$ explicitly in the basis of 1p, 2p1h, 3p2h, \dots\ configurations, one finds
-\begin{align}
+\begin{equation}
     \bG^+(\omega) = 
     \boldsymbol{f}^\dagger \left( \omega \mathbf{1} - \bar{\bM} \right)^{-1} \boldsymbol{f},
-\end{align}
+\end{equation}
 with $\boldsymbol{f}$ being the effective transition amplitudes, and $\bar{\bM}$ denoting the effective Hamiltonian in the chosen excitation basis.
 A common approach for determining $\bar{\bM}$ is the equation-of-motion formalism.\cite{Rowe_1968a,Pickup_1973,Simons_1973,Linderberg_2004}
 This also establishes the link between EOM theory and the one-particle Green's function. 
@@ -936,8 +943,8 @@ Either way, it becomes clear that $\bG$ provides direct access to the ionization
 with $\epsilon_F$ denoting the Fermi level.
 Furthermore, the ground-state energy and denstity matrix can be deduced from the Green's function as
 \begin{align}
-    E_0 &= \frac{1}{4 \pi \mathrm{i}} \sum_{pq} \oint_\mathrm{IP} d\omega \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) \\
-    \gamma_{pq} &= \frac{1}{2 \pi \mathrm{i}} \oint_\mathrm{IP} d\omega \, G_{qp}(\omega),
+    E_0 &= \frac{1}{4 \pi \ii} \sum_{pq} \oint_\mathrm{IP} d\omega \left(h_{pq} + \omega \delta_{pq} \right) G_{qp}(\omega) \\
+    \gamma_{pq} &= \frac{1}{2 \pi \ii} \oint_\mathrm{IP} d\omega \, G_{qp}(\omega),
 \end{align}
 where $\bh$ is the one-electron Hamiltonian, $\bgam$ is the one-particle density matrix, and $\oint_\mathrm{IP}$ denotes a contour integral in the upper half of the complex plane.
 
