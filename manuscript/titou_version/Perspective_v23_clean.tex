@@ -22,7 +22,7 @@
 % Author markup
 % Set \showrevisionstrue for the marked version, \showrevisionsfalse for reading.
 \newif\ifshowrevisions
-\showrevisionstrue
+\showrevisionsfalse
 \ifshowrevisions
   \DeclareRobustCommand{\titou}[1]{\textcolor{red}{#1}}
 \else
@@ -73,7 +73,6 @@
 \newcommand{\bSig}{\boldsymbol{\Sigma}}
 \newcommand{\beps}{\boldsymbol{\epsilon}}
 \newcommand{\bh}{\boldsymbol{h}}
-\newcommand{\bP}{\boldsymbol{P}}
 \newcommand{\bcK}{\boldsymbol{\mathcal{K}}}
 
 % Affiliations
@@ -103,7 +102,7 @@
 How many ionization energies can we associate with a single molecular orbital?
 The answer to this seemingly simple question lies at the heart of one-body Green's function theory.
 Over the past decades, quantum chemists and condensed-matter physicists have developed two remarkably successful approaches to approximating its central ingredient, the self-energy.
-The algebraic diagrammatic construction (ADC) builds upon the bare Coulomb interaction, while the $GW$ approximation exploits the concept of dynamical screening.
+The algebraic diagrammatic construction builds upon the bare Coulomb interaction, while the $GW$ approximation exploits the concept of dynamical screening.
 Both approaches sum infinitely many contributions to the self-energy.
 Yet, in both cases, identifying which contributions to include next remains surprisingly difficult.
 Why do comparatively simple resummations sometimes outperform formally more complete approximations?
@@ -129,22 +128,21 @@ From a quantum chemical standpoint, neon would appear to be a particularly reass
 Its ground state is a closed shell, the Hartree--Fock determinant provides an excellent starting point, and the distinction between a $2s$ and a $2p$ hole hardly calls for an elaborate many-body treatment.
 Yet, as we shall see below, the calculated ionization energies of neon can appear to converge over many successive orders of perturbation theory, only to drift away from the exact values again.
 
-This observation raises a question that goes well beyond the confines of the neon atom.
-Given an approximate ionization energy, how do we improve it?
+The difficulty extends well beyond neon. Even when we have a reasonable estimate of an ionization energy, we still need a systematic way to improve it.
 Much of the predictive power of coupled-cluster (CC) theory rests on the fact that, for weakly correlated systems, we have a remarkably good idea of what to do next.\cite{Crawford_2000,Shavitt_2009}
 We include higher excitations in the cluster operator and in the description of the ionized states.
 What is the equivalent of this simple prescription in Green's function theory?
 
-The one-body Green's function, or electron propagator, gives direct access to the energies required to remove an electron from, or add one to, a many-electron system.\cite{Cederbaum_1990,Danovich_2011,Ortiz_2013,Onida_2002,Martin_2016,Golze_2019}
-Its appeal is particularly obvious to a chemist.
+The one-body Green's function $G$ gives direct access to ionization potentials (IPs) and electron affinities (EAs).\cite{Cederbaum_1990,Danovich_2011,Ortiz_2013,Onida_2002,Martin_2016,Golze_2019}
+Throughout this Perspective, a \emph{particle} is either an electron added to the system or a hole left by removing one.
 We can retain the familiar language of molecular orbitals while allowing the remaining electrons to respond to the creation of a hole.
 Even at fixed nuclear positions, removing an electron from a single orbital can leave the ion in several electronic states.\cite{Cederbaum_1974,Cederbaum_1977,Cederbaum_1978,Cederbaum_1980}
-How can the one-body Green's function account for all these states and tell us how much each of them contributes to the spectrum?
+As we shall see, $G$ tells us both where the corresponding lines appear in the spectrum and how much weight each carries.
 
-The central quantity of one-body Green's function theory is arguably the self-energy $\bSig$, which encapsulates the effective interactions of an added electron or hole with the remaining electrons.
+The self-energy $\bSig$ describes how the propagating particle interacts with the remaining electrons.
 In general, this quantity is both nonlocal and energy dependent.
-It connects the noninteracting Green's function $\bG_0$ to its interacting counterpart $\bG$ through the celebrated Dyson equation.\cite{Dyson1949,FetterBook}
-Omitting the frequency argument for clarity, we have
+Dyson's equation relates the interacting Green's function $\bG$ to the noninteracting reference $\bG_0$.\cite{Dyson1949,FetterBook}
+Using boldface for matrices and vectors and omitting the frequency argument, we have
 \begin{equation}\label{eq:Dyson}
   \begin{aligned}
     \bG &= \bG_0 + \bG_0 \bSig \bG \\
@@ -159,15 +157,14 @@ We are thus faced with a rather intriguing situation.
 Having already summed infinitely many contributions, how do we decide which ones to include next?
 
 Over the years, quantum chemists and condensed-matter physicists have developed two remarkably successful ways of approximating the self-energy.
-The algebraic diagrammatic construction (ADC) starts from a perturbation expansion in the bare Coulomb interaction and provides an explicit spectral representation at each order.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
-The $GW$ approximation starts one step further down the road by building electronic screening into the interaction itself.\cite{Hedin_1965,Reining_2017,Marie_2024a}
-Its success in predicting principal ionization energies is all the more intriguing given how few diagrams one needs to draw.
+The algebraic diagrammatic construction (ADC) starts from a perturbation expansion in the bare Coulomb interaction $v$ and provides an explicit spectral representation at each order.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
+The $GW$ approximation starts one step further down the road by building electronic screening into the interaction, replacing $v$ with $W$.\cite{Hedin_1965,Reining_2017,Marie_2024a}
+The success of $GW$ in predicting principal ionization energies is all the more intriguing given how few diagrams one needs to draw.
 
 In this Perspective, we ask why comparatively simple resummations sometimes outperform formally more complete approximations.
 We examine how ground-state correlation enters the Dyson and non-Dyson constructions of the propagator and what we can learn from the CC hierarchy.
-We then turn to vertex corrections to $GW$.
-Should we improve the way the electrons screen an added charge, the way this charge interacts with its surroundings, or both at once?
-This question leads us naturally to the Faddeev and parquet approaches, in which several scattering channels enter the description of a single added electron or hole.
+We then turn to vertex corrections to $GW$, which affect both the screening of an added charge and its interaction with the induced density.
+The need to treat both effects consistently leads us to the Faddeev and parquet approaches, in which several scattering channels enter the description of a single added electron or hole.
 
 Before discussing the relative merits of these different resummation strategies, it is instructive to take a step back and ask a deceptively simple question.
 Where does the self-energy come from?
@@ -181,24 +178,26 @@ A two-by-two Hamiltonian will suffice.
 \subsection{A two-configuration model}
 
 Suppose that we have diagonalized a Hermitian Hamiltonian $\bH$ in an orthonormal basis.
-How much of a particular basis state $\ket{1}$ do we find in each eigenstate $\ket{s}$ of energy $\omega_s$?
-We need only inspect one row of the eigenvector matrix, $C_{1s}=\braket{1}{s}$. A convenient way of keeping track of both the energies and the weights is to form the resolvent of $\bH$,
+We would like to know how much of a particular basis state $\ket{1}$ we find in each eigenstate $\ket{s}$ of energy $\omega_s$.
+We need only inspect one row of the eigenvector matrix $\boldsymbol{Q}$, $Q_{1s}=\braket{1}{s}$. A convenient way of keeping track of both the energies and the weights is to form the resolvent of $\bH$,
 \begin{equation}\label{eq:pfres}
   \bR(z) = \pqty{z\bI - \bH}^{-1}
-  = \bC\pqty{z\bI - \bOm}^{-1}\bC^\dagger,
+  = \boldsymbol{Q}\pqty{z\bI - \bOm}^{-1}\boldsymbol{Q}^\dagger.
 \end{equation}
-where $\bOm$ collects the eigenvalues on its diagonal and $z$ is a complex energy.
-The single matrix element
+Here $\bI$ is the identity matrix, $\bOm$ collects the eigenvalues on its diagonal, and $z$ is a complex energy.
+The projection onto $\ket{1}$ gives the scalar function $G_1$,
 \begin{equation}\label{eq:pfspectral}
   G_1(z) = R_{11}(z) = \sum_s\frac{Z_s}{z-\omega_s},
-  \qquad Z_s=\abs{C_{1s}}^2,
+  \qquad Z_s=\abs{Q_{1s}}^2.
 \end{equation}
-answers our question.
 Each eigenstate with a nonzero component along $\ket{1}$ gives rise to a pole, and the residue of that pole is precisely the weight we seek.
 Since $\ket{1}$ is normalized, the weights sum to unity.
 
-Consider a one-hole (1h) configuration $\ket{1}$ coupled to a two-hole--one-particle (2h1p) configuration $\ket{2}$, in which a second electron has been promoted to a virtual orbital [Fig.~\ref{fig:pfmodel}(a)].
-Taking removal energies as the negatives of ionization potentials, we have
+In configuration labels, h counts holes in occupied spin orbitals and p counts electrons in virtual spin orbitals, relative to a reference determinant.
+Removing an electron leaves a 1h configuration $\ket{1}$.
+Promoting a second electron to a virtual orbital gives a 2h1p configuration $\ket{2}$ [Fig.~\ref{fig:pfmodel}(a)].
+Let $\epsilon$ and $E$ be their respective uncoupled removal energies and $V$ their real coupling.
+Taking removal energies as negative IPs, the amplitudes $c_1$ and $c_2$ obey
 \begin{equation}\label{eq:pfmodel}
   \pmqty{\epsilon & V \\ V & E}
   \pmqty{c_1\\c_2}
@@ -232,15 +231,15 @@ Rearranging the right-hand side of Eq.~\eqref{eq:pftwo} gives
 Each successive term in Eq.~\eqref{eq:Dyson} describes one more excursion from $\ket{1}$ to $\ket{2}$ and back.
 Even in a two-dimensional space, infinitely many such excursions are possible.
 
-What about the weights?
+The spectral weights are equally informative.
 Normalizing the eigenvector at each root $\omega_s$ gives
 \begin{equation}\label{eq:pfweight}
   Z_s=\abs{c_1^{(s)}}^2
   = \bqty{1 + \frac{V^2}{(\omega_s-E)^2}}^{-1}
   = \bqty{1 - \Sigma_1'(\omega_s)}^{-1}.
 \end{equation}
-The derivative of the self-energy thus accounts for the norm carried by the eliminated configuration.
-Figure~\ref{fig:pfmodel}(c) shows how the original 1h weight is shared between the main line and its satellite.
+The prime denotes differentiation with respect to energy. The derivative of the self-energy thus accounts for the norm carried by the eliminated configuration.
+In Fig.~\ref{fig:pfmodel}(c), the pole carrying most of the 1h weight gives the main (quasiparticle) line and the weaker pole gives its satellite.
 At resonance ($\epsilon=E$, $V\ne0$), the two lines carry equal weight.
 Which one would we call the satellite?
 
@@ -288,17 +287,20 @@ Which one would we call the satellite?
 
 \subsection{Electron removal and addition}
 
-Which states should we project onto for a real molecule?
-The operators $\fcre{p}$ and $\fani{p}$ create and annihilate an electron in spin orbital $p$, respectively.
-Starting from the exact $N$-electron ground state, removal prepares $\fani{p}\ket{\Psi_0^N}$ and addition prepares $\fcre{p}\ket{\Psi_0^N}$.
-Since the electronic Hamiltonian conserves particle number, these states evolve independently in the $(N-1)$- and $(N+1)$-electron sectors of Fock space.
-For instance, the removal part of the one-body Green's function is
+For a molecule, the experiment itself suggests which states to project onto. We either remove an electron or add one.
+Let $\ket{\Psi_0^N}$ be the ground state of the electronic Hamiltonian $\hH$ for $N$ electrons, with energy $E_0^N$.
+We use $p,q,r,s$ for arbitrary spin orbitals, $i,j$ for occupied ones and $a,b$ for virtual ones in a reference determinant.
+The annihilation operator $\fani{p}$ removes an electron from orbital $p$, and the creation operator $\fcre{p}$ adds one.
+Since $\hH$ conserves electron number, $\fani{p}\ket{\Psi_0^N}$ and $\fcre{p}\ket{\Psi_0^N}$ evolve independently in the $(N-1)$- and $(N+1)$-electron sectors of Fock space.
+We denote the removal and addition parts of $G$ by $G^-$ and $G^+$, respectively.
+For removal, we obtain
 \begin{equation}\label{eq:pfremove}
   G^-_{pq}(z)=\mel{\Psi_0^N}{\fcre{q}
   \frac{1}{z-E_0^N+\hH}\fani{p}}{\Psi_0^N}.
 \end{equation}
-Resolving the identity in the eigenstates of each ion, just as in Eq.~\eqref{eq:pfres}, gives the Lehmann representation.\cite{Lehmann1954,Linderberg_2004}
-For the time-ordered Green's function we approach the real axis from below for removal and from above for addition ($\eta\to0^+$),
+The operator $E_0^N-\hH$ in this resolvent plays the role of the matrix in Eq.~\eqref{eq:pfmodel}.
+Resolving the identity in the ionic eigenstates $\ket{\Psi_\nu^{N\pm1}}$ of energies $E_\nu^{N\pm1}$ gives the Lehmann representation.\cite{Lehmann1954,Linderberg_2004}
+For the time-ordered one-body Green's function $G=G^-+G^+$ we approach the real axis from below for removal and from above for addition ($\eta\to0^+$),
 
 \begin{equation}\label{eq:Lehmann}
   \begin{aligned}
@@ -318,7 +320,7 @@ The two sums carry complementary weights.
 For a spin orbital $p$ of occupation $n_p=\expval{\fcre{p}\fani{p}}{\Psi_0^N}$, the removal weights sum to $n_p$ and the addition weights to $1-n_p$.
 We shall return to this observation in Sec.~\ref{sec:pfsectors}.
 
-In the time domain the same quantity reads
+In the time domain ($\hbar=1$), the same quantity reads
 \begin{equation}
   G_{pq}(t-t')=-\ii\expval{\mathcal T\bqty{\fani{p}(t)\fcre{q}(t')}}{\Psi_0^N}.
 \end{equation}
@@ -328,7 +330,7 @@ For $t<t'$ a hole propagates from $t$ to $t'$.
 
 Equations~\eqref{eq:Dyson} and \eqref{eq:Lehmann} are the many-electron counterparts of the two sides of Eq.~\eqref{eq:pftwo}.
 In the Lehmann representation we start from the ground state and ask which states of the two ions we can reach by removing or adding an electron.
-In the Dyson representation we choose a reference propagator $\bG_0$ and seek the self-energy $\bSig=(\bG_0)^{-1}-\bG^{-1}$.
+In the Dyson representation we seek $\bSig=\bG_0^{-1}-\bG^{-1}$ for a given $\bG_0$.
 This second route allows us to locate the poles without explicitly constructing the many-electron eigenstates.
 The distinction becomes particularly useful when we have to decide what to approximate.
 
@@ -341,34 +343,33 @@ The corresponding intensities depend on transition matrix elements, whereas the 
 with $\eF$ denoting the Fermi level.
 Furthermore, the ground-state energy and density matrix can be deduced from the Green's function as\cite{Galitskii_1958,Holm_2000,Dickhoff_2008}
 \begin{align}
-    E_0 & = \frac{1}{4 \pi \ii} \sum_{pq} \oint_{\mathrm{IP}} \dd{\omega} \pqty{h_{pq} + \omega \delta_{pq} } G_{qp}(\omega)
+    E_0^N & = \frac{1}{4 \pi \ii} \sum_{pq} \oint_{\mathrm{IP}} \dd{\omega} \pqty{h_{pq} + \omega \delta_{pq} } G_{qp}(\omega)
     \\
-    \gamma_{pq} & = \frac{1}{2 \pi \ii} \oint_{\mathrm{IP}} \dd{\omega} G_{qp}(\omega),
+    \gamma_{pq} & = \frac{1}{2 \pi \ii} \oint_{\mathrm{IP}} \dd{\omega} G_{qp}(\omega).
 \end{align}
-where $\bh$ is the one-electron Hamiltonian, $\bgam$ is the one-particle density matrix, and $\oint_{\mathrm{IP}}$ denotes a contour integral in the upper half of the complex plane.
+Here $\bh$ is the one-electron Hamiltonian, $\gamma_{pq}=\expval{\fcre{p}\fani{q}}{\Psi_0^N}$ is an element of the one-body density matrix, and the contour encloses the removal poles counterclockwise.
 
 % ------------------------------------------------------------------------
 \section{One Green's function, two communities}
 
 \subsection{Perturbative expansions}
 
-We are now in a position to ask how much of this spectrum survives if we switch off the interaction between the particles.
-In a basis of canonical spin orbitals, the answer takes a particularly simple form,
+We are now in a position to ask how much of this spectrum survives if we switch off the interaction between electrons.
+In the canonical spin-orbital basis, $\beps$ is diagonal with entries $\epsilon_p$. Using the Kronecker delta $\delta_{pq}$, we obtain
 \begin{equation}
-  G_{0,pq}(\omega) = \frac{\delta_{pq}}{\omega - \epsilon_p + \ii \eta \sgn(\epsilon_p - \eF)},
+  G_{0,pq}(\omega) = \frac{\delta_{pq}}{\omega - \epsilon_p + \ii \eta \sgn(\epsilon_p - \eF)}.
 \end{equation}
 Each orbital contributes a single pole of unit weight.
 For a Hartree--Fock reference, we recognize Koopmans' theorem.\cite{Koopmans1934}
-The negatives of the occupied and virtual orbital energies give the frozen-orbital ionization potentials (IPs) and electron affinities (EAs), respectively.
+The negatives of the occupied and virtual orbital energies give the frozen-orbital IPs and EAs, respectively.
 
-What have we left out?
-Upon ionization, the remaining electrons relax in the field of the hole.
+In reality, the remaining electrons relax in the field of the hole upon ionization.
 Moreover, correlation affects both the neutral molecule and its ion.\cite{Cederbaum_1977a}
 In molecular quantum chemistry, the natural starting point is to expand these effects in powers of the fluctuation potential.
 The situation is quite different in a metal.
 There, an expansion in the bare Coulomb interaction already encounters divergences at low order.
 Resummation techniques that avoid these divergences, such as those developed by Macke~\cite{Macke_1950}, Bohm and Pines~\cite{Bohm_1953}, and Gell-Mann and Brueckner~\cite{GellMann_1957}, are therefore essential.
-Hedin took this idea one step further and made the screened interaction $W$ a central variable of the theory.\cite{Hedin_1965}
+Hedin took this idea one step further and made $W$ a central variable of the theory.\cite{Hedin_1965}
 We shall consider both choices of interaction.
 For either one, once we have an approximation to the self-energy, Dyson's equation gives
 \begin{equation}\label{eq:Dyson2}
@@ -378,13 +379,12 @@ To avoid scanning $\bG(\omega)$ to identify its poles, one can make use of the c
 \begin{equation}
   \det\bqty{\pqty{\bG_0(\omega)}^{-1} - \bSig(\omega)} = 0,
 \end{equation}
-or, equivalently, solve the nonlinear eigenvalue problem
+or, equivalently, solve the nonlinear eigenvalue problem for each pole $\omega_s$ and its orbital amplitudes $\boldsymbol{c}_s$,
 \begin{equation}\label{eq:QP_eigenvalue}
   \bqty{\beps + \bSig(\omega_s)} \boldsymbol{c}_s
     = \omega_s \boldsymbol{c}_s.
 \end{equation}
-Which of these solutions are quasiparticles and which are satellites?
-Recall that in Fig.~\ref{fig:pfmodel}(b) the same equation gave us both.
+The solutions include both quasiparticles and satellites, just as in Fig.~\ref{fig:pfmodel}(b).
 It was the distribution of spectral weight in Fig.~\ref{fig:pfmodel}(c) that allowed us to tell them apart.
 
 % ------------------------------------------------------------------------
@@ -394,18 +394,18 @@ The exact self-energy can be written as
 \begin{equation}\label{eq:SigmaADC}
   \bSig(\omega) = \bSig(\infty) + \bM(\omega),
 \end{equation}
-where $\bSig(\infty)$ denotes the static contribution to the self-energy, essentially describing single-particle renormalization effects \cite{Schirmer_2018}.
-Consider the usual M{\o}ller--Plesset partitioning,\cite{MP1934}
+where $\bSig(\infty)$ is the static, high-frequency limit and $\bM(\omega)$ is the dynamical contribution.\cite{Schirmer_2018}
+Introducing a coupling constant $\lambda$, we use the M{\o}ller--Plesset partitioning,\cite{MP1934}
 \begin{equation}
   \hH(\lambda) = \hH_0 + \lambda \hV,
 \end{equation}
 
 where $\hH_0$ is the Hartree--Fock zeroth-order Hamiltonian and $\hV$ the fluctuation potential.
-Expanding in $\lambda$, truncating at order $n$, and setting $\lambda=1$ gives
+We denote the coefficient of $\lambda^k$ by a superscript $(k)$. Truncating at order $n$ and setting $\lambda=1$ gives
 \begin{equation}\label{eq:GFNSelfEnergy_n}
   \bSig^{[n]}(\omega) = \sum_{k=3}^{n} \bSig^{(k)}(\infty) + \sum_{k=2}^{n} \bM^{(k)}(\omega).
 \end{equation}
-We refer to this approximation as GF($n$).\cite{Hirata_2015,Hirata_2017,Hirata_2024}
+We denote the solution of Dyson's equation with this self-energy by GF($n$).\cite{Hirata_2015,Hirata_2017,Hirata_2024}
 
 At second order, one obtains the GF($2$) self-energy, given by\cite{Cederbaum_1973,vonNiessen_1984,Backhouse_2020a}
 \begin{equation}\label{eq:Sigma2}
@@ -419,10 +419,10 @@ At second order, one obtains the GF($2$) self-energy, given by\cite{Cederbaum_19
     {\omega + \epsilon_a - \epsilon_i - \epsilon_j}.
   \end{aligned}
 \end{equation}
-Here and throughout, $i,j,\ldots$ denote occupied orbitals, $a,b,\ldots$ virtual orbitals, and $p,q,\ldots$ arbitrary orbitals, with orbital energies $\epsilon_p$.
+Here $\asERI{pq}{rs}=\mel{pq}{v}{rs}-\mel{pq}{v}{sr}$ denotes an antisymmetrized two-electron integral in a spin-orbital product basis.
 Look closely at the two sums in Eq.~\eqref{eq:Sigma2}.
 Each term has the same structure as the self-energy in Eq.~\eqref{eq:pffold}.
-The first sum describes propagation through 2p1h configurations and the second through 2h1p configurations.
+The first sum describes electron addition through 2p1h configurations. The second describes electron removal through 2h1p configurations.
 At this order, the configurations propagate independently of one another.
 
 What could possibly go wrong at third order?
@@ -441,21 +441,20 @@ On the right, no finite number of terms moves it at all!
 Instead, we get a double pole at $E$ at third order, a triple pole at fourth order, and so on.
 This is precisely where a finite-order expansion of the self-energy can lead us astray.\cite{Cederbaum_1975,Hirata_2024}
 
-For the $2s$ ionization of neon, GF(3) overestimates the IP by $1.95$~eV, well outside the range of Fig.~\ref{fig:NeConvergence}(a).
+For the $2s$ ionization of neon, GF(3) overshoots the full configuration interaction (FCI) result by $1.95$~eV, well outside the range of Fig.~\ref{fig:NeConvergence}(a).
 More troubling still is the pole strength, $Z=1.162$.
 Recall how the two lines in Fig.~\ref{fig:pfmodel}(c) shared a unit spectral weight [Eq.~\eqref{eq:pfweight}].
 Here, a single line claims more than the entire weight available to a normalized spin orbital.
 By GF(5), the target real root has disappeared.
 
-Equation~\eqref{eq:shiftedpole} also suggests a remedy.
-Why expand the fraction when we can expand the coupling and the energy shift separately?
-This is the idea behind the algebraic diagrammatic construction (ADC) of the self-energy.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
+Equation~\eqref{eq:shiftedpole} also suggests a remedy. We can leave the fraction intact and expand the coupling and the energy shift separately.
+This is the idea behind ADC.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
 The matrix counterpart of the left-hand side reads
 \begin{equation}\label{eq:Momega}
   \bM(\omega) = \bU \pqty{\omega\bI - \bK - \bC}^{-1} \bU^\dagger.
 \end{equation}
 The diagonal matrix $\bK$ collects the zeroth-order energies of the 2p1h/2h1p, 3p2h/3h2p, \dots\ configurations.
-The matrix $\bC$ shifts their energies and couples them to one another, while $\bU$ couples them to the one-body space.
+The matrix $\bC$ shifts their energies and couples them to one another, while $\bU$ couples them to the orbital space of 1h and 1p configurations.
 With $\bR_0=\pqty{\omega\bI-\bK}^{-1}$, the geometric series reads
 \begin{equation}\label{eq:CExpansion}
   \displaystyle
@@ -472,7 +471,7 @@ For our Hartree--Fock reference, both $\bU$ and $\bC$ start at first order,
 We use Eq.~\eqref{eq:CExpansion} to match the expansion of Eq.~\eqref{eq:Momega} to the dynamical part of Eq.~\eqref{eq:GFNSelfEnergy_n} through order $n$.
 We then set $\lambda=1$ and retain the inverse in Eq.~\eqref{eq:Momega}.
 At second order, $\bU^{(1)}$ alone suffices and Dyson-ADC(2) recovers GF(2).
-At third order, $\bU^{(2)}$ corrects the coupling to the one-body space and $\bC^{(1)}$ enters the inverse.
+At third order, $\bU^{(2)}$ corrects the coupling to the orbital space and $\bC^{(1)}$ enters the inverse.
 Even if we stop there, the configurations can now interact arbitrarily many times.
 
 We can now reverse the downfolding of Eq.~\eqref{eq:pffold}.
@@ -480,7 +479,7 @@ The single coupling $V$ becomes a matrix $\bU$, and the energy $E$ of the elimin
 Restoring these configurations explicitly, often called \emph{upfolding}, gives the ADC supermatrix
 
 \begin{equation}\label{eq:ISRunion}
-  \widetilde{\bM} = \pmqty{
+  \widetilde{\bH} = \pmqty{
     \beps + \bSig(\infty) & \bU \\
     \bU^\dagger & \bK + \bC
   }.
@@ -498,16 +497,16 @@ Downfolding the lower block recovers the inverse Green's function at any chosen 
 
 We can thus answer one question by inspection of Eq.~\eqref{eq:ISRunion}.
 At every order, the Hermitian ADC supermatrix guarantees real energies and nonnegative spectral weights.
-Does it also guarantee that the energies converge to the exact ones as we increase the order?
+Whether the energies converge to the exact values as we increase the order is another matter.
 
 \begin{figure}[!tb]
   \includegraphics[width=\columnwidth]{figures/error_vs_n.pdf}
   \caption{Signed errors in the (a) $2s$ and (b) $2p$ IPs of Ne relative to FCI (aug-cc-pVDZ, frozen $1s$).
   ADC($n$) denotes non-Dyson ADC.
-  GF($n$) uses the self-energy of Eq.~\eqref{eq:GFNSelfEnergy_n} in Dyson's equation.\cite{Hirata_2024}
+  For GF($n$), see Eq.~\eqref{eq:GFNSelfEnergy_n}.\cite{Hirata_2024}
   For $2s$, the target root is absent at $n=5,7,9,11$.
   Several GF errors lie outside the plotted range.
-  IP-EOM-CC truncations of ranks 2 through 7 are placed at $n=3,5,\ldots,13$ for comparison.
+  Ionization potentials from equation-of-motion CC (IP-EOM-CC) at ranks 2 through 7 are placed at $n=3,5,\ldots,13$ for comparison.
   The lower panels continue the ADC sequence on an expanded vertical scale.}
   \label{fig:NeConvergence}
 \end{figure}
@@ -520,31 +519,31 @@ Yet the most instructive part of Fig.~\ref{fig:NeConvergence} is arguably the la
 For the $2s$ IP, the absolute error of non-Dyson ADC decreases from $1.33$~eV at second order to $0.060$~eV at thirteenth order.
 By eighteenth order, it has grown to $0.074$~eV.
 Had we stopped at order thirteen, we might well have concluded that the sequence was converging.
-In the same basis, the inclusion of quadruple excitations in ionization-potential equation-of-motion CC (IP-EOM-CC) brings both IPs within $0.01$~eV of FCI.\cite{Hirata_2000a,Hirata_2004}
+In the same basis, the inclusion of quadruple excitations in IP-EOM-CC brings both IPs within $0.01$~eV of FCI.\cite{Hirata_2000a,Hirata_2004}
 
 \begin{figure}[!tb]
   \centering
   \includegraphics[width=\columnwidth]{figures/adc_cc_violin.pdf}
   \caption{Errors in 52 ionization energies of 22 systems from the SupInf set (aug-cc-pVDZ, frozen core).
   Each point gives the deviation from selected configuration interaction (sCI) for one IP.
+  In the CC labels, S, D, T, and Q denote single, double, triple, and quadruple excitations. CC2 and CC3 approximate CCSD and CCSDT, respectively.
   Horizontal bars mark the mean signed errors.
   The ADC results here are diagrammatic Dyson-ADC.
   The sCI and CC values are from Ref.~\citenum{Marie_2024b}.}
   \label{fig:ADCviolin}
 \end{figure}
 
-Is neon a particularly unfortunate choice?
-Figure~\ref{fig:ADCviolin} broadens the comparison to 52 IPs for which we have results from all eight methods.
+To see how representative neon is, we broaden the comparison in Fig.~\ref{fig:ADCviolin} to the 52 IPs for which we have results from all eight methods.
 This time we use Dyson-ADC.
 Follow the horizontal bars from ADC(2) to ADC(5).
 At each successive order, we overcorrect the mean error of the previous one.
-From ADC(3) to ADC(4), for example, the mean signed error swings from $+0.386$ to $-0.337$~eV, yet the mean absolute error drops by a mere $0.020$~eV.
+From ADC(3) to ADC(4), for example, the mean signed error swings from $+0.386$ to $-0.337$~eV, yet the mean absolute error (MAE) drops by a mere $0.020$~eV.
 
 The two series start remarkably close.
-The mean absolute errors of ADC(2) and CC2\cite{Christiansen_1995a} are $0.782$ and $0.787$~eV, respectively.
+The MAEs of ADC(2) and CC2\cite{Christiansen_1995a} are $0.782$ and $0.787$~eV, respectively.
 They soon part company.
 For ADC(3), ADC(4), and ADC(5), these errors fall to $0.414$, $0.394$, and $0.266$~eV, respectively, compared with $0.170$, $0.072$, and $0.038$~eV for CCSD, CC3,\cite{Christiansen_1995b,Koch_1997} and CCSDT.
-Despite the same nominal $\mathcal{O}(N^8)$ scaling, ADC(5) still yields a mean absolute error seven times that of CCSDT.
+Despite the same nominal eighth-power scaling with system size, ADC(5) still yields a mean absolute error seven times that of CCSDT.
 Which terms we sum to infinite order clearly matters.
 
 % ------------------------------------------------------------------------
@@ -552,36 +551,13 @@ Which terms we sum to infinite order clearly matters.
 
 \begin{figure*}[t!]
   \centering
-  % Retain the original panels. Replot the valence data from the state-matched export.
-  \begin{tikzpicture}
-    \node[inner sep=0] (overview) {\includegraphics[width=\textwidth]{figures/GW_Overview.pdf}};
-    \begin{scope}[shift={(overview.south west)},x=\textwidth,y=0.5625\textwidth]
-      \fill[white] (.276,0) rectangle (.709,.435);
-      \begin{scope}[shift={(.337,.175)},x=.0324\textwidth,y=.105\textwidth,
-        font=\fontsize{6}{7}\selectfont]
-        \foreach \h in {0,0.5,1}{
-          \draw[gray!45] (0,\h) -- (11,\h);
-          \node[left,inner sep=1pt] at (0,\h) {\h};
-        }
-        \draw (0,1.04) -- (0,0) -- (11,0);
-        \node[rotate=90] at (-1.05,.5) {MAE (eV)};
-        \foreach \j/\v/\lab in {
-          0/.81/GF(2),1/.77/CC2,2/.18/CCSD,3/.04/CCSDT,4/.01/CCSDTQ,
-          5/.45/$G_0W_0$,6/.35/First,7/.52/Rest,
-          8/.34/qs$GW$,9/.21/First,10/.42/Rest}{
-            \draw[fill=black!18] (\j+.13,0) rectangle (\j+.87,\v);
-            \node[above,inner sep=1pt] at (\j+.5,\v) {\v};
-            \node[rotate=90,anchor=east,inner sep=2pt] at (\j+.5,0) {\lab};
-          }
-        \end{scope}
-      \end{scope}
-    \end{tikzpicture}
-    \caption{(a) Electronic polaron and ring expansion of the correlation part of the $GW$ self-energy.
-    (b) Mean absolute errors (MAEs) in 58 valence IPs (aug-cc-pVTZ).\cite{Marie_2024b}
+  \includegraphics[width=\textwidth]{figures/Fig4_v4.pdf}
+  \caption{(a) Electronic polaron and ring expansion of the correlation part of the $GW$ self-energy.
+    (b) MAEs in 58 valence IPs (aug-cc-pVTZ).\cite{Marie_2024b}
     For each $GW$ variant we distinguish the first IP of each molecule (23) from the remaining valence IPs (35).
     (c) Signed errors in core IPs relative to the theoretical best estimates of Ref.~\citenum{Marie_2026}.
-    PBE($\alpha$) denotes a PBE hybrid\cite{Perdew_1996} with an exact-exchange fraction of 0.45 for second-period and 0.70 for third-period elements.
-    The flow parameter is $s=500$ for ev$GW$ and SRG-qs$GW$.\cite{Marie_2023}}
+    PBE($\alpha$) denotes a Perdew--Burke--Ernzerhof hybrid\cite{Perdew_1996} with an exact-exchange fraction $\alpha$ of 0.45 for second-period and 0.70 for third-period elements.
+    The eigenvalue (ev) and quasiparticle (qs) self-consistent $GW$ calculations use a similarity renormalization group (SRG) flow parameter $s=500$ in atomic units.\cite{Marie_2023}}
     \label{fig:GWOverview}
   \end{figure*}
 
@@ -589,10 +565,10 @@ So far we have asked how best to sum a perturbation series.
 We might equally well ask whether we have chosen the right quantity in which to expand.
 An electron added to a molecule polarizes its surroundings.
 A second electron therefore feels both the field of the added charge and that of the induced density.
-What if we include this response in the interaction from the very beginning?
+We could therefore build the response of the molecule into the interaction from the outset.
 
 Hedin's $GW$ approximation puts this idea into practice.\cite{Hedin_1965,Hybertsen_1985,Hybertsen_1986,Reining_2017,Golze_2019,Marie_2024a}
-To first order in the screened interaction $W$, the exchange--correlation self-energy reads
+To first order in $W$, the exchange--correlation (xc) self-energy reads
 \begin{equation}
   \begin{aligned}
     \Sigma^{GW}_{\mathrm{xc},pq}(\omega)
@@ -606,8 +582,7 @@ The screened interaction obeys Hedin's equation\cite{Hedin_1965,Hedin_1999}
 \begin{equation}\label{eq:screenW}
   W = v + v P W,
 \end{equation}
-where $v$ is the bare Coulomb interaction.
-In $GW$, the irreducible polarizability $P$ reduces to the bubble
+where $P$ is the irreducible polarizability and products imply sums over orbital pairs. In $GW$, $P$ reduces to the bubble
 \begin{equation}\label{eq:screenP}
   \displaystyle P_{pq,rs}(\omega)=-\ii\int\frac{\dd{\omega'}}{2\pi}
     G_{pr}(\omega')G_{sq}(\omega'-\omega).
@@ -622,8 +597,7 @@ Here lies much of the appeal of $GW$.
 A single diagram in $W_0$ stands for infinitely many diagrams in $v$ [Fig.~\ref{fig:GWOverview}(a)].
 One can picture the propagating charge and its accompanying cloud of electron--hole excitations as an electronic polaron.\cite{Lundqvist_1969,Hedin_1980,Hedin_1999,Tolle_2022}
 
-How far have we strayed from ADC?
-Let us reverse the downfolding once more.
+At first sight, we seem to have strayed quite far from ADC. Let us reverse the downfolding once more.
 For a Hartree--Fock starting point, the one-shot $G_0W_0$ approximation gives us a remarkably familiar matrix,\cite{Bintrim_2021,Monino_2022,Quintero_2022,Monino_2023,Scott_2023,Marie_2023}
 \begin{equation}\label{eq:GWmatrix}
   \displaystyle \bH^{G_0W_0}=\pmqty{
@@ -632,40 +606,37 @@ For a Hartree--Fock starting point, the one-shot $G_0W_0$ approximation gives us
     (\bU^+)^\dagger & \bO & \bK^+
   }.
 \end{equation}
-Compare this supermatrix with Eq.~\eqref{eq:ISRunion}.
-What has become of the 2h1p configuration of Fig.~\ref{fig:pfmodel}(a)?
-The hole can now be accompanied by a collective excitation of the neutral molecule.
-For a direct RPA mode of energy $\Omega_\nu$, the corresponding diagonal entry of $\bK^-$ is $\epsilon_i-\Omega_\nu$.
-An added electron accompanied by the same mode gives $\epsilon_a+\Omega_\nu$ in $\bK^+$.
+As in Eq.~\eqref{eq:ISRunion}, the first block spans the orbital space. The zero blocks show that the two branches couple only through this space.
+The 2h1p configuration of Fig.~\ref{fig:pfmodel}(a) has a familiar counterpart here. The hole can now be accompanied by a collective excitation of the neutral molecule.
+For a direct RPA mode of energy $\Omega_\mu$, the corresponding diagonal entry of $\bK^-$ is $\epsilon_i-\Omega_\mu$.
+An added electron accompanied by the same mode gives $\epsilon_a+\Omega_\mu$ in $\bK^+$.
 The couplings $\bU^\pm$ involve the Coulomb interaction with the transition density of that mode.
 In this basis, the modes already include screening and no residual coupling $\bC$ is needed between the intermediate configurations.
 Applying the ADC construction to the $G_0W_0$ self-energy yields precisely Eq.~\eqref{eq:GWmatrix}.\cite{Marie_2026_ADC}
 We have changed our view of the spectrum without moving a single pole.
 
-What if we treat each mode as a boson?
+A particularly appealing interpretation emerges when we treat each electron--hole mode as a boson. This is the quasiboson approximation.
 The electronic polaron of Fig.~\ref{fig:GWOverview}(a) now has a Hamiltonian of its own.
-T\"olle and Chan showed that an equation-of-motion (EOM) treatment of this electron--boson Hamiltonian in a basis containing at most one accompanying boson reproduces $G_0W_0$.\cite{Tolle_2022,Tolle_2023}
-Within the quasiboson approximation, this provides a link to unitary coupled cluster.\cite{Tolle_2022}
+T\"olle and Chan showed that an EOM treatment of this electron--boson Hamiltonian in a basis containing at most one accompanying boson reproduces $G_0W_0$.\cite{Tolle_2022,Tolle_2023}
+This provides a link to unitary coupled cluster.\cite{Tolle_2022}
 Extended coupled cluster (ECC) offers another route.\cite{Arponen_1983,Tolle_2026}
 The combined IP and EA equations of motion for direct-ring extended CC doubles reproduce the same spectrum.\cite{Tolle_2026}
 
-What have we left out?
 Unlike GF(2), $GW$ omits second-order exchange.
 An electron can thus contribute to the very screening that it experiences.\cite{Aryasetiawan_2012,Wetherell_2018}
 This \emph{self-screening} error is particularly easy to appreciate in a one-electron system.
 Which other electron could possibly screen it?
 
 Since $G$ determines $W$ and both enter the self-energy, we can iterate these equations to self-consistency.\cite{Holm_1998,Rostgaard_2010,Koval_2014,Caruso_2016}
-Quasiparticle self-consistent $GW$ (qs$GW$) updates an effective one-body Hamiltonian.\cite{Faleev_2004,vanSchilfgaarde_2006,Kotani_2007,Forster_2021,Marie_2023}
+In qs$GW$, one updates an effective one-body Hamiltonian.\cite{Faleev_2004,vanSchilfgaarde_2006,Kotani_2007,Forster_2021,Marie_2023}
 Evaluating the self-energy just once, as in $G_0W_0$, leaves us dependent on the starting point.\cite{Marom_2012,Bruneval_2013,vanSetten_2015,Knight_2016,Caruso_2016}
-Can we account for orbital relaxation without iterating Dyson's equation?
+One way to reduce this dependence is to allow the orbitals to relax without iterating Dyson's equation.
 Adding single excitations and de-excitations to the ECC treatment largely suppresses this dependence for both valence and core IPs, although the resulting singles-$G_0W_0$ values are not necessarily more accurate.\cite{Kitsaras2026Singles}
 
 For a molecular quantum chemist accustomed to the importance of exchange, the accuracy of $GW$ for many valence IPs may therefore come as something of a surprise.
 Bruneval and co-workers went so far as to speak of a $GW$ miracle.\cite{Bruneval_2021}
 As with hybrid density functionals, it is worth asking how much of this success we owe to a cancellation of errors.
 
-How far does screening alone take us?
 For the 58 valence IPs of Fig.~\ref{fig:GWOverview}(b), $G_0W_0$ reduces the MAE of GF(2) from $0.81$ to $0.45$~eV.
 With qs$GW$, it decreases further to $0.34$~eV.
 The average conceals an interesting difference.
@@ -683,206 +654,238 @@ The availability of $GW$ in a variety of electronic structure packages has made 
 
 For core ionizations, the choice of starting point can shift the entire error distribution by several electronvolts [Fig.~\ref{fig:GWOverview}(c)].\cite{Golze_2018,vanSetten_2018,Golze_2020,Marie_2026}
 A suitable fraction of exact exchange brings the distribution much closer to zero.
-How much of this improvement will survive a change of system?
+Whether the same choice of exact exchange will work as well for another system remains an open question.
 And if part of the celebrated success of $GW$ for valence IPs rests on a cancellation of errors,\cite{Bruneval_2021,Forster_2024} what happens if we correct only one of them?
 We return to this question in Sec.~\ref{sec:beyond}.
 
 % ------------------------------------------------------------------------
-\hypersetup{citecolor=red!70!black,linkcolor=red!50!black}
-\subsection{Perturbative expansion: Dyson vs.\ non-Dyson}\label{sec:pfsectors}
+\subsection{Dyson or non-Dyson?}\label{sec:pfsectors}
 % The coupled-cluster self-energy is discussed below.
 
-\titou{Suppose that we are interested only in ionization potentials.
+Suppose that we are interested only in ionization potentials.
 Why should we have to deal with electron affinities as well?
-The Hamiltonian conserves particle number, and the two sums in Eq.~\eqref{eq:Lehmann} can be evaluated independently.
-Yet both types of configurations enter the ADC and $G_0W_0$ supermatrices of Eqs.~\eqref{eq:ISRunion} and~\eqref{eq:GWmatrix}.\cite{Tolle_2022,Marie_2026_ADC}
-To understand this apparent paradox, let us return to our two-dimensional example.}
+After all, the two sums in Eq.~\eqref{eq:Lehmann} can be evaluated independently.
+Yet the Dyson-ADC and $G_0W_0$ supermatrices of Eqs.~\eqref{eq:ISRunion} and~\eqref{eq:GWmatrix} contain both removal and addition configurations.\cite{Tolle_2022,Marie_2026_ADC}
+The clue lies in how the spectral weight is distributed.
 
-\titou{This time, the two poles belong to \emph{different} ions.
-For simplicity, suppose that a spin orbital $p$ contributes to just one removal pole $\omega^-$ and one addition pole $\omega^+$.
-Writing $n=n_p$, the corresponding diagonal element is}
-\begin{equation}\label{eq:pftwosectors}
-  \titou{\displaystyle
-    G_{pp}(z)=\frac{n}{z-\omega^-}+\frac{1-n}{z-\omega^+}
-    = \bff^\dagger\pqty{z\bI - \bM}^{-1}\bff,
-  }
-\end{equation}
-\titou{where we work away from the real axis.
-The first choice of basis is obvious,}
-\begin{equation}
-  \titou{\displaystyle
-    \bM=\pmqty{\omega^-&0\\0&\omega^+},
-    \qquad \bff=\pmqty{\sqrt n\\\sqrt{1-n}}.
-  }
-\end{equation}
-\titou{All the information about the weights resides in the transition vector $\bff$.
-Since this vector has unit norm, we can equally well take it as the first basis vector.
-Choosing $(-\sqrt{1-n},\sqrt n)^{\mathrm T}$ as its orthogonal complement gives}
-\begin{equation}\label{eq:pfrotate}
-  \titou{\displaystyle
-    \widetilde{\bM}=\pmqty{\epsilon&V\\V&E},
-    \qquad \widetilde{\bff}=\pmqty{1\\0},
-  }
-\end{equation}
-\titou{with}
-\begin{equation}
-  \titou{\displaystyle
-    \begin{aligned}
-      \epsilon&=n\omega^-+(1-n)\omega^+,\\
-      E&=(1-n)\omega^-+n\omega^+,\\
-      V&=\sqrt{n(1-n)}\,(\omega^+-\omega^-).
-    \end{aligned}
-  }
-\end{equation}
-\titou{We have recovered Eq.~\eqref{eq:pfmodel}! Downfolding gives the same $G_{pp}$ as Eq.~\eqref{eq:pftwosectors}, now with a dynamical contribution $V^2/(z-E)$.
-The off-diagonal element $V$ comes entirely from our change of basis.
-No physical interaction converts a cation into an anion.
-In the limit $n=0$ or $1$, only one of the two poles is visible in this model.}
+In Fig.~\ref{fig:pfmodel}(a), the 2h1p configuration acquired spectral weight by mixing with the 1h configuration, the only one accessible by removing an electron from the reference determinant $\ket{\Phi_0}$.
+A correlated ground state offers a second route.
 
-\titou{How does this picture generalize?
-For a single determinant $\Phi_0$ in its occupied and virtual orbital basis, $\fani{i}\ket{\Phi_0}$ is a pure 1h state and $\fcre{a}\ket{\Phi_0}$ a pure one-particle (1p) state.
-The other two operations, $\fani{a}\ket{\Phi_0}$ and $\fcre{i}\ket{\Phi_0}$, give zero.
-Correlation changes this simple picture. Consider, for example, a double substitution $ij\to ab$ in the ground-state expansion.
-Removing the electron in $a$ from this determinant leaves a 2h1p configuration, while adding an electron in $i$ gives a 2p1h configuration. Thus, the very act of adding or removing an electron can give direct access to higher configurations.}
+Can we remove an electron from a virtual orbital?
+For the reference determinant, the answer is no, since $\fani{a}\ket{\Phi_0}=0$.
+Now suppose that the correlated ground state contains the doubly excited determinant $\ket{\Phi_{ij}^{ab}}$, in which two electrons have been promoted from $i$ and $j$ to $a$ and $b$.
+Removing an electron from $a$ or filling the hole in $i$ gives, up to a sign,
+\begin{equation}\label{eq:directAccess}
+  \displaystyle\begin{aligned}
+    \fani{a}\ket{\Phi_{ij}^{ab}} &\propto
+      \underbrace{\ket{\Phi_{ij}^{b}}}_{\hhp},\\
+    \fcre{i}\ket{\Phi_{ij}^{ab}} &\propto
+      \underbrace{\ket{\Phi_{j}^{ab}}}_{\pph}.
+  \end{aligned}
+\end{equation}
+We have reached a 2h1p or a 2p1h configuration in a single step!
+
+The same spin orbital $p$ can therefore contribute to both spectra.
+Recall from Eq.~\eqref{eq:Lehmann} that its removal and addition weights sum to $n_p$ and $1-n_p$, respectively.
+Both processes start from the same neutral ground state, but the two ions evolve independently.
+
+What is a 2p1h configuration doing in the calculation of an ionization energy?
+The answer is hiding in Eq.~\eqref{eq:Sigma2}.
+For an occupied spin orbital $k$, evaluate the first sum at $p=q=k$ and $\omega=\epsilon_k$.
+We recognize the contributions to the second-order M{\o}ller--Plesset (MP2) correlation energy of the neutral molecule from all electron pairs involving $k$.\cite{Pickup_1973,Cederbaum_1977a}
+Remove the electron in $k$ and we lose this correlation energy.
+Simply deleting the 2p1h block would miss this contribution to the IP.
 
 \begin{figure*}[t]
   \centering
-  \titou{\renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{5pt}
+  \renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{6pt}
   $\begin{array}{c@{\qquad}c}
-    \text{\bfseries (a) Separate removal and addition spaces}&
-    \text{\bfseries (b) Common one-particle space}\\[6pt]
-    \begin{array}{c|cc|cc@{\quad}c}
-      &1\mathrm h&\hhp&1\mathrm p&\pph&\bff\\ \cline{1-5}
-      1\mathrm h&X&X&0&0&f^-_1\\
-      \hhp&X&X&0&0&f^-_2\\ \cline{1-5}
-      1\mathrm p&0&0&X&X&f^+_1\\
-      \pph&0&0&X&X&f^+_2
+    \text{\bfseries (a) Dyson (common orbital space)}&
+    \text{\bfseries (b) Non-Dyson (separate ions)}\\[6pt]
+    \begin{array}{c|c|cc@{\quad}c}
+      &\mathrm{1h/1p}&\hhp&\pph&\widetilde{\bff}\\ \cline{1-4}
+      \mathrm{1h/1p}&\beps+\bSig(\infty)&\bU^-&\bU^+&\bI\\ \cline{1-4}
+      \hhp&(\bU^-)^\dagger&\ast&\ast&0\\
+      \pph&(\bU^+)^\dagger&\ast&\ast&0
     \end{array}
     &
-    \begin{array}{c|c|cc@{\quad}c}
-      &\mathrm{1h/1p}&\hhp&\pph&\bP\\ \cline{1-4}
-      \mathrm{1h/1p}&\beps+\bSig(\infty)&\bU^-&\bU^+&\bI\\ \cline{1-4}
-      \hhp&(\bU^-)^\dagger&\bD^-&\bX&0\\
-      \pph&(\bU^+)^\dagger&\bX^\dagger&\bD^+&0
+    \begin{array}{c|cc|cc@{\quad}c}
+      &1\mathrm h&\hhp&1\mathrm p&\pph&\bff\\ \cline{1-5}
+      1\mathrm h&\ast&\ast&0&0&\bff^-_1\\
+      \hhp&\ast&\ast&0&0&\bff^-_2\\ \cline{1-5}
+      1\mathrm p&0&0&\ast&\ast&\bff^+_1\\
+      \pph&0&0&\ast&\ast&\bff^+_2
     \end{array}
-  \end{array}$}
-  \caption{\titou{Two ways of organizing the projected resolvent.
-  The last column of each panel gives the transition amplitudes separately from the Hamiltonian blocks. (a) In a non-Dyson construction the two diagonal sectors can be treated independently. $X$ denotes a potentially nonzero block. (b) In a union-space intermediate-state representation the transition matrix selects the first block.
-  The blocks $\bD^\pm$ describe propagation within the satellite spaces, and a cross block $\bX$ may appear upon orthogonalization.
-  Only the lowest configuration classes are shown.
-  The block notation is inspired by Fig.~1 of Ref.~\citenum{Faucheaux2018}.}}
+  \end{array}$
+  \caption{Two ways of organizing the one-body Green's function.
+  Read the last column of each panel alongside the Hamiltonian.
+  (a) The transition matrix selects the orbital block, which couples to both 2h1p and 2p1h configurations.
+  (b) The ions occupy separate blocks, each with its own transition amplitudes. Subscripts 1 and 2 refer to the two classes shown for each ion.
+  Asterisks mark potentially nonzero blocks. In (a), the coupling between the 2h1p and 2p1h blocks depends on the basis.\cite{tarantelli1992configuration,Mertins_1996b}
+  Higher classes are omitted. The layout follows Fig.~1 of Ref.~\citenum{Faucheaux2018}.}
   \label{fig:pfsectors}
 \end{figure*}
 
-\titou{In a non-Dyson construction, one retains the separation between the ions [Fig.~\ref{fig:pfsectors}(a)].
-In an orthonormal intermediate-state basis, the two contributions have the form}
-\begin{equation}
-  \titou{\displaystyle
+Look at the last column of Fig.~\ref{fig:pfsectors}(a).
+With the supermatrix $\widetilde{\bH}$ of Eq.~\eqref{eq:ISRunion} and the transition matrix $\widetilde{\bff}$ shown in this column, the Dyson representation reads
+\begin{equation}\label{eq:dysonProjection}
+  \displaystyle
+    \bG(z)=\widetilde{\bff}^\dagger
+    \pqty{z\bI-\widetilde{\bH}}^{-1}\widetilde{\bff},
+    \qquad \widetilde{\bff}=\pmqty{\bI\\\bO}.
+\end{equation}
+In Eq.~\eqref{eq:pfspectral}, a single matrix element gave us $G_1$.
+Here, the entire orbital block gives us $\bG$.
+Both branches enter the same eigenvalue problem even when we start from a single determinant, as in Eq.~\eqref{eq:GWmatrix}.
+Dyson expansions about a correlated reference are also possible.\cite{Wang_2026}
+
+The \emph{intermediate-state representation} (ISR) of ADC allows us to treat the two ions separately while retaining ground-state correlation.\cite{Schirmer_1991,Mertins_1996,Schirmer_2018,Dreuw_2023}
+We start from the correlated neutral ground state and remove an electron in turn from each occupied orbital of the reference determinant.
+We then generate a second set of states by removing two electrons and adding one back.
+Unlike distinct Slater determinants, states generated this way can overlap.
+We subtract from each new class the components already present in the preceding classes and orthonormalize the states within each class.
+The resulting intermediate states all belong to the cation.
+We can repeat the procedure for electron addition to obtain a separate basis for the anion [Fig.~\ref{fig:pfsectors}(b)].
+
+\begingroup\interlinepenalty=10000
+In non-Dyson ADC, each ion has its own effective Hamiltonian $\bH^\pm$.
+The last column of Fig.~\ref{fig:pfsectors}(b) now contains the transition amplitudes $\bff^\pm$ for removing or adding an electron,
+\begin{equation}\label{eq:separateGF}
+  \displaystyle
     \bG^\pm(z)=(\bff^\pm)^\dagger
-    \pqty{z\bI - \bM^\pm}^{-1}\bff^\pm.
-  }
+    \pqty{z\bI-\bH^\pm}^{-1}\bff^\pm.
 \end{equation}
-\titou{The removal space comprises 1h, 2h1p, 3h2p, \ldots\ configurations, and its addition counterpart comprises 1p, 2p1h, 3p2h, \ldots\ configurations.
-If only the ionization energies are sought, one can diagonalize $\bM^-$ alone.
-The transition amplitudes are needed to determine which roots carry appreciable spectral weight.
-This is a practical attraction of non-Dyson ADC.\cite{Schirmer_1991,Mertins_1996,Schirmer_1998,Trofimov_2005,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Banerjee_2019,Banerjee_2023,Leitner2024Fourth-OrderMethods,Dreuw_2023}}
+\endgroup
+Comparing Eqs.~\eqref{eq:dysonProjection} and~\eqref{eq:separateGF} reveals the trade-off.
+In the Dyson formulation, the projection is simple, but both ions enter the same eigenvalue problem.
+In non-Dyson ADC, the two eigenvalue problems are independent, but we must calculate the transition amplitudes to obtain the spectral weights.
+If we want only the IPs, we can dispense with these amplitudes altogether and simply diagonalize $\bH^-$.\cite{Schirmer_1998,Trofimov_2005,Banerjee_2019,Dempwolff2020IntermediateImplementation,Dempwolff2021IntermediateBenchmarking,Banerjee_2023,Leitner2024Fourth-OrderMethods}
 
-\titou{The EOM formalism offers a related route to the charged states.\cite{Rowe_1968a,Pickup_1973,Simons_1973,Linderberg_2004}
-To see where the ground state enters, let $\hat X$ generate the correlated ground state from a determinant $\ket{\Phi_0}$.
-If $\hat X$ is invertible and $\hat X\ket{\Phi_0}=\ket{\Psi_0^N}$, then}
-\begin{equation}\label{eq:similarityGS}
-  \titou{\displaystyle
-    \bar H = \hat X^{-1}\hH\hat X,
-    \qquad \bar H\ket{\Phi_0} = E_0^N\ket{\Phi_0}.
-  }
-\end{equation}
-\titou{In CC theory, $\hat X=\exp(\hat T)$.
-With a truncated cluster operator, the projected ground-state equations enforce this decoupling for the retained excitation classes.
-Particle-number conservation already separates the two ions.
-The transformation allows us to describe both of them starting from the same reference determinant.
-One then solves separate IP- and EA-EOM problems for the similarity-transformed Hamiltonian.\cite{Nooijen_1992,Nooijen_1993,Stanton_1993a,Stanton_1994,Nooijen_1995,Musial_2003a,Musial_2003b,Krylov_2008} Since this Hamiltonian is generally non-Hermitian, independent left and right transition amplitudes enter the propagator.}
+The two approaches give the same answer in the exact limit.
+In practice, Dyson-ADC approximates the self-energy and non-Dyson ADC approximates the two parts of $G$ separately.
+They need not yield identical IPs at a given perturbative order.
 
-\titou{Alternatively, the combined removal and addition amplitudes obey $(\bff^-)^\dagger\bff^-+(\bff^+)^\dagger\bff^+=\bI$ in the exact theory, by fermionic anticommutation.
-This is the matrix counterpart of $n+(1-n)=1$.
-Their stacked columns can therefore serve as the first vectors of an orthonormal basis in the combined space, just as in Eq.~\eqref{eq:pfrotate}.
-In this basis [Fig.~\ref{fig:pfsectors}(b)],}
-\begin{equation}\label{eq:Dyson_tildeM}
-  \titou{\displaystyle
-    \bG(z)=\bP^\dagger\pqty{z\bI - \widetilde{\bM}}^{-1}\bP,
-    \qquad \bP=\pmqty{\bI\\\bO}.
-  }
-\end{equation}
-\titou{Orthogonalizing the higher configurations against this common one-particle space can introduce a cross block between the two satellite spaces.\cite{tarantelli1992configuration,Mertins_1996b} Its presence depends on the basis chosen for the remaining vectors.
-The simple form of $\bP$ is consequently compatible with a correlated ground state.
-This choice of basis is distinct from the choice of a reference propagator in a diagrammatic expansion.
-Formulating such an expansion around a correlated reference remains an active area of research.\cite{Wang_2026}}
-
-\titou{The two representations give identical spectra when the transformation is exact.
-At finite order, however, transforming the matrices and truncating their perturbation expansions need not commute.
-Two approximations can therefore agree through the prescribed order and still predict different ionization energies after diagonalization.}
+The possibility of treating electron removal and addition separately will sound familiar to practitioners of coupled-cluster theory.\cite{Rowe_1968a,Pickup_1973,Simons_1973,Linderberg_2004}
+A single CC calculation for the neutral molecule provides the cluster operator $\hat T$.
+The IP and EA calculations then use separate blocks of the same similarity-transformed Hamiltonian $e^{-\hat T}\hH e^{\hat T}$.\cite{Nooijen_1992,Nooijen_1993,Stanton_1993a,Stanton_1994,Nooijen_1995,Musial_2003a,Musial_2003b,Krylov_2008}
+Since this Hamiltonian is generally non-Hermitian, both left and right transition amplitudes enter the spectral weights.
+We can dispense with the calculation of the electron affinities and still retain the contribution of ground-state correlation to the IPs.
 
 % ------------------------------------------------------------------------
+\hypersetup{citecolor=red!70!black,linkcolor=red!50!black}
 \section{Beyond GW and ADC: vertex corrections, Faddeev, and parquet}\label{sec:beyond}
 
-\subsection{Which vertex should we correct?}
+\subsection{Can four points be simpler than three?}
 
-\titou{In Hedin's equations the same vertex $\Gamma$ appears twice.\cite{Hedin_1965}
-It enters the polarizability, which determines how the medium screens an external charge.
-It also enters the self-energy, which determines how the added particle interacts with this medium.\cite{Schindlmayr_1998,Romaniello_2009a,Gruneis_2014,Ren_2015,Maggio_2017b}
-Setting $\Gamma=1$ in both places gives $GW$.
-Restoring it in only one of them is a perfectly reasonable experiment.
-It can also be a rather disappointing one.}
+\titou{How many vertices did we neglect in writing down $GW$?
+Hedin's equations contain a single three-point vertex $\Gamma$, but we set it to unity \emph{twice} in the preceding section.\cite{Hedin_1965,Schindlmayr_1998,Romaniello_2009a}
+Omitting internal sums and integrals, we obtain}
+\begin{equation}\label{eq:vertexRoles}
+  \titou{\displaystyle
+    P=-\ii GG\underbrace{\Gamma}_{\text{inner}},
+    \qquad
+    \Sigma_{\mathrm{xc}}=\ii GW\underbrace{\Gamma}_{\text{outer}}.}
+\end{equation}
+\titou{The \emph{inner} vertex changes how the surrounding electrons respond to a propagating particle.
+Through $P$, it modifies the screened interaction $W$ in Eq.~\eqref{eq:screenW}.
+The \emph{outer} vertex changes how the particle interacts with this induced charge.\cite{Gruneis_2014,Ren_2015,Maggio_2017b}}
 
-\titou{For molecular IPs, vertex corrections to the polarizability (inner vertex) and to the self-energy (outer vertex) can be sizable and of opposite sign.\cite{Lewis_2019,Bruneval_2021,Forster_2024,Forster_2025}
-Consequently, a more accurate description of screening can yield a less accurate ionization energy.
-This observation gives a concrete meaning to the often invoked cancellation of errors in $GW$.}
+\titou{Improving the screening alone can actually worsen molecular IPs.\cite{Lewis_2019,Bruneval_2021}
+As F\"orster and Bruneval showed, the two corrections can each shift an IP appreciably, yet leave it almost unchanged when taken together.\cite{Forster_2024}
+Correcting just one can undo a cancellation that made $GW$ so successful in the first place.
+We should therefore consider the two corrections together.}
+
+\titou{The difficulty lies in the structure of the vertex itself.
+In $\Gamma(1,2;3)$, the first two points describe the propagation of the particle and the third specifies where we perturb the system.
+Each point denotes position, spin, and time.
+Even at equilibrium, $\Gamma$ depends on two independent frequencies.
+In forming $P$, we integrate over one of them.
+We thus lose information about $\Gamma$ that we still need for $\Sigma_{\mathrm{xc}}$.
+Knowing the improved $W$ alone is therefore insufficient to reconstruct the outer correction.}
+
+\titou{The last of Hedin's five coupled equations determines the vertex.\cite{Hedin_1965,Golze_2019}
+In compact notation,}
+\begin{equation}\label{eq:hedinVertex}
+  \titou{\displaystyle
+    \Gamma=1+\fdv{\Sigma_{\mathrm{xc}}}{G}GG\Gamma.}
+\end{equation}
+\titou{Together with Eqs.~\eqref{eq:Dyson}, \eqref{eq:screenW}, and~\eqref{eq:vertexRoles}, this equation closes the system.
+Neglecting the second term on the right gives $\Gamma=1$ and hence $GW$.}
+
+\titou{Curiously, the equation for the three-point vertex already involves a four-point quantity.
+The functional derivative tells us how the self-energy at one pair of points changes when we vary $G$ at another.
+Including the Hartree term, the corresponding four-point kernel reads\cite{Baym_1961,Strinati_1988,Forster_2025}}
+\begin{equation}\label{eq:fourKernel}
+  \titou{\displaystyle
+    I(1,2;3,4)=\delta_{13}\delta_{24}v(1,4)
+    +\ii\fdv{\Sigma_{\mathrm{xc}}(1,3)}{G(4,2)}.}
+\end{equation}
+\titou{Here $\delta_{13}$ identifies points 1 and 3.
+This suggests working directly with $I$.
+In an equivalent four-point formulation of Hedin's equations, the same kernel enters the Bethe--Salpeter equation (BSE) for the two-body response $L$ and the correlation self-energy $\Sigma_{\mathrm c}$.\cite{Baym_1961,Onida_2002,Forster_2025}
+In compact notation,}
+\begin{equation}\label{eq:fourVertex}
+  \titou{\displaystyle
+    L=L_0+L_0 I L,
+    \qquad
+    \Sigma_{\mathrm c}=\ii vG I L,}
+\end{equation}
+\titou{where $L_0=-\ii GG$ describes an electron and a hole propagating independently.
+Keeping only the first term of Eq.~\eqref{eq:fourKernel} in both places recovers $GW$.}
+
+\titou{The advantage of the four-point formulation becomes clear once we approximate the kernel.
+With a static kernel and a mean-field propagator, the electron--hole problem reduces to a matrix eigenvalue problem.\cite{Rohlfing_2000,Cunningham_2023}
+F\"orster used the same static approximation to screened exchange both to describe the electron--hole attraction in the BSE and to correct the self-energy explicitly.\cite{Forster_2025}
+Only the energy transferred to the electron--hole pair enters the resulting response function.
+Both the response and the self-energy retain their frequency dependence.}
+
+\titou{On the ACC24 set of organic molecules, including both corrections in qs$GW$ changed the MAE in the first IPs by just $0.01$~eV.
+For the EAs, however, the inner correction dominated and the MAE fell from $0.20$ to $0.07$~eV.\cite{Forster_2025}
+The cancellation that works so well for electron removal is much less effective for electron addition.}
 
 \titou{There is a second difficulty.
-Adding a diagram to the self-energy does not ensure that the resulting spectral function remains nonnegative.
+Adding a diagram to the self-energy does not ensure that the spectral function remains nonnegative.
 One can complete selected sets of diagrams to restore positivity,\cite{Stefanucci_2014,Uimonen_2015,Pavlyukh_2016,Bruneval_2025} or build a Hermitian matrix whose resolvent has this property from the outset.
 The latter strategy brings us back to ADC, this time with a screened interaction.\cite{Bruneval_2024,Marie_2026_ADC}
-The ADC-$G^3W^2$ construction illustrates the distinction particularly well.
-It recovers a spectral representation, yet in the molecular benchmark of Ref.~\citenum{Marie_2026_ADC} its valence IPs were less accurate on average than those of ADC-$GW$.}
+The ADC-$G^3W^2$ construction includes an outer vertex correction and preserves the spectral representation.
+Yet its valence IPs were less accurate on average than those of ADC-$GW$ in the molecular benchmark of Ref.~\citenum{Marie_2026_ADC}.
+What would happen if we improved the screening as well?}
 
 \subsection{What can we learn from coupled cluster?}
 
-\titou{What, then, does CC theory sum that $GW$ leaves out?
-At first sight one might expect a calculation including all single and double excitations to contain the entire $GW$ series.
+\titou{At first sight, one might expect a calculation including all single and double excitations to contain the entire $GW$ series.
 The diagrammatic analysis of Lange and Berkelbach reveals a more interesting situation.\cite{Lange_2018}
 EOM-CCSD includes exchange and ladder contributions absent from $GW$, yet misses some of its ring diagrams.
 The two approximations overlap without either one containing the other.}
 
-\titou{Where would these missing diagrams enter Eq.~\eqref{eq:GWmatrix}?
+\titou{The supermatrix in Eq.~\eqref{eq:GWmatrix} helps us locate the missing contributions.
 The connection between RPA and direct-ring coupled-cluster doubles (CCD) relates the screening modes to ground-state amplitudes.\cite{Scuseria_2008,Scuseria_2013,Berkelbach_2018}
 In ECC we can vary excitation and de-excitation amplitudes independently and examine how each changes the couplings and the propagation of the intermediate configurations.\cite{Arponen_1983,Tolle_2026}
-Coveney and co-workers reverse the question.
-Given a similarity-transformed Hamiltonian, which self-energy does it imply?\cite{Coveney_2025a,Coveney_2025b,Coveney_2025c}}
+Coveney and co-workers take the reverse route and ask which self-energy a given similarity-transformed Hamiltonian implies.\cite{Coveney_2025a,Coveney_2025b,Coveney_2025c}}
 
 \subsection{Three particles, three pairs}
 
 \titou{Consider again the 2h1p configuration of our opening example.
-The two holes can scatter with one another, or either hole can scatter with the particle.
+The two holes can scatter with one another, or either hole can scatter with the excited electron.
 Having treated one pair, how should we account for the other two?
 This elementary question brings us to the Faddeev and parquet approaches.}
 
-\titou{The Martin--Schwinger hierarchy connects propagators of increasing particle number through their equations of motion,\cite{Martin_1959,Dickhoff_2008}}
+\titou{The Martin--Schwinger hierarchy links $G$ to the two-body and three-body Green's functions $G_2$ and $G_3$ through their equations of motion,\cite{Martin_1959,Dickhoff_2008}}
 \begin{equation}
-  G_1 \longrightarrow G_2 \longrightarrow G_3
+  G \longrightarrow G_2 \longrightarrow G_3
   \longrightarrow \cdots.
 \end{equation}
 Closing this hierarchy requires suitable approximations, motivating
 different strategies for organizing higher-order correlations,
 including parquet theory and the Faddeev construction.
 
-At the two-particle level, the four-point Green's function $G_2$
-is related to the full two-particle vertex $F$ through
+The four-point function $G_2$ is related to the full two-body vertex $F$ through
 \begin{equation}
   G_2 \sim GG + GGFGG.
 \end{equation}
-%where the disconnected contributions, including exchange, are implicit.
+Here and below, $\sim$ suppresses permutations, numerical factors, and contractions over internal variables.
 Parquet theory\cite{DeDominicis_1964a,DeDominicis_1964b,Roulet_1969,Bickers_2004,Pudleiner_2019,Marie_2025b} organizes $F$ according to its reducibility
-in the particle--hole ($\ph$), transverse particle--hole
-($\overline{\ph}$), and particle--particle ($\pp$) channels:
+in three channels $r$, namely direct and crossed electron--hole ($\ph$ and $\overline{\ph}$) and electron--electron or hole--hole ($\pp$),
 \begin{equation}
   F = \Lambda + \sum_r \Phi_r,
   \qquad
@@ -893,99 +896,99 @@ reducible in channel $r$, and $\Xi_r$ is the corresponding irreducible
 kernel.
 The three channels are coupled through Bethe--Salpeter
 equations, while the Schwinger--Dyson equation connects the vertex
-to the one-body self-energy,
+to the correlation part of the self-energy,
 \begin{equation}
-  \Sigma \sim v\,GGG\,F.
+  \Sigma_{\mathrm c} \sim v\,GGG\,F.
 \end{equation}
 
-The Faddeev construction\cite{Faddeev_1961} has so far mostly been used in nuclear physics.\cite{Schuck1973,Rijsdijk1996,Barbieri_2001,Barbieri_2002,Barbieri_2003,Dickhoff_2004,Dickhoff_2008,Barbieri_2009a,Barbieri_2009b,Degroote_2011,Barbieri_2017} In contrast to parquet, it organizes the expansion of the self-energy around the three-particle Green's function $G_3$\cite{Winter_1972} that contains independent propagation,
+The Faddeev construction\cite{Faddeev_1961} has so far mostly been used in nuclear physics.\cite{Schuck1973,Rijsdijk1996,Barbieri_2001,Barbieri_2002,Barbieri_2003,Dickhoff_2004,Dickhoff_2008,Barbieri_2009a,Barbieri_2009b,Degroote_2011,Barbieri_2017} In contrast to parquet, it organizes the expansion of the self-energy around the three-body Green's function $G_3$\cite{Winter_1972} that contains independent propagation,
 correlated pairs accompanied by a spectator fermion, and fully
-connected three-body contributions:
+connected three-body contributions. Writing the connected parts with a superscript $\mathrm{c}$, we have
 \begin{equation}\label{eq:G3}
-  G_3 \sim GGG + G\,G_2^c + G_3^c.
+  G_3 \sim GGG + G\,G_2^{\mathrm c} + G_3^{\mathrm c}.
 \end{equation}
-In practice, it leads to ADC-like effective Hamiltonians, which is seen by partitioning Eq.~\eqref{eq:Momega} into three-particle configurations (class 1 satellites) and higher configuration classes,
+To make contact with ADC, partition the intermediate space in Eq.~\eqref{eq:Momega} into 2h1p and 2p1h configurations (subscript $1$) and all higher classes (subscript $\mathrm{H}$).
+Writing $\bD$ for the inverse intermediate-space resolvent gives
 \begin{equation}\label{eq:Fblocks}
   \begin{aligned}
-    \bM(\omega) &= \pmqty{\bU_1 & \bU_{\mathrm h}}
+    \bM(\omega) &= \pmqty{\bU_1 & \bU_{\mathrm{H}}}
     \bD^{-1}(\omega)
-    \pmqty{\bU_1^\dagger \\ \bU_{\mathrm h}^\dagger}, \\
+    \pmqty{\bU_1^\dagger \\ \bU_{\mathrm{H}}^\dagger}, \\
     \bD(\omega) &= \pmqty{
-      \omega\bI - \bK - \bC_{11} & -\bC_{1\mathrm h} \\
-      -\bC_{\mathrm h1} & \omega\bI - \bK_{\mathrm h} - \bC_{\mathrm{hh}}
+      \omega\bI - \bK_1 - \bC_{11} & -\bC_{1\mathrm{H}} \\
+      -\bC_{\mathrm{H}1} & \omega\bI - \bK_{\mathrm{H}} - \bC_{\mathrm{HH}}
     }.
   \end{aligned}
 \end{equation}
-Defining the dressed couplings
+Downfolding the higher classes dresses the coupling to the first class,
 \begin{equation}\label{eq:FUt}
   \begin{aligned}
     \widetilde{\bU}_1(\omega)
-    &= \bU_1 + \bU_{\mathrm h} \bR_{\mathrm h}(\omega) \bC_{\mathrm h1}, \\
-    \bR_{\mathrm h}(\omega)
-    &= \pqty{\omega\bI - \bK_{\mathrm h} - \bC_{\mathrm{hh}}}^{-1},
+    &= \bU_1 + \bU_{\mathrm{H}} \bR_{\mathrm{H}}(\omega) \bC_{\mathrm{H}1}, \\
+    \bR_{\mathrm{H}}(\omega)
+    &= \pqty{\omega\bI - \bK_{\mathrm{H}} - \bC_{\mathrm{HH}}}^{-1}.
   \end{aligned}
 \end{equation}
-the four terms that include couplings to class 1 configurations combine into a single product and the self-energy becomes
+For real $\omega$ away from the poles, the dynamical self-energy then reads
 \begin{equation}\label{eq:Fsigma}
   \bM(\omega)
-  = \widetilde{\bU}_1(\omega) \bR(\omega) \widetilde{\bU}_1^\dagger(\omega)
-  + \bU_{\mathrm h} \bR_{\mathrm h}(\omega) \bU_{\mathrm h}^\dagger.
+  = \widetilde{\bU}_1(\omega) \bR_1(\omega) \widetilde{\bU}_1^\dagger(\omega)
+  + \bU_{>} \bR_{>}(\omega) \bU_{>}^\dagger.
 \end{equation}
-The three-particle propagator, i.e., the 2h1p/2p1h block of $G_3$,
+The projected three-body propagator $\bR_1=(\bD^{-1})_{11}$ takes the form
 \begin{equation}\label{eq:FR}
-  \bR(\omega) = \bqty{\omega\bI - \bK - \bcK(\omega)}^{-1},
+  \bR_1(\omega) = \bqty{\omega\bI - \bK_1 - \bcK(\omega)}^{-1},
 \end{equation}
-contains the kernel\cite{Barbieri_2001,Degroote_2011}
+with a kernel that we split according to which lines interact,\cite{Barbieri_2001,Degroote_2011}
 \begin{equation}\label{eq:Fkernel}
-  \bcK(\omega) = \bcK_{\mathrm{line}}(\omega) + \sum_r \bcK_r(\omega) + \bcK_{\mathrm{3B}}(\omega).
+  \bcK(\omega) = \bcK_{\mathrm{line}}(\omega) + \sum_\alpha \bcK_\alpha(\omega) + \bcK_{\mathrm{3B}}(\omega).
 \end{equation}
 \titou{The first term dresses the individual propagating lines.
-The second describes the interaction of a pair in the presence of a spectator.
-For a 2p1h configuration $(a,b,i)$, the three choices are $(a,b)$, $(a,i)$, and $(b,i)$, with $i$, $b$, and $a$ as the respective spectators.
-Each pair kernel $\bcK_r$ plays a role analogous to that of $\Xi_r$ in parquet theory.}
-The first-order pair contributions add up to $\bC_{11}^{(1)}$, the kernel of ADC(3).
-The irreducible $\bcK_\mathrm{3B}$ connects all three lines and enters the self-energy first at fifth order in the Coulomb interaction.\cite{Kappl2025} This contribution is usually dropped in practice, which is known as the Faddeev approximation.\cite{Faddeev_1961,Rijsdijk1996} The second term on the \emph{r.h.s.} of Eq.~\eqref{eq:Fsigma} is usually dropped as well.
+The sum runs over the three choices of interacting pair $\alpha$, with the third particle acting as a spectator.
+For a 2p1h configuration $(a,b,i)$, the pairs are $(a,b)$, $(a,i)$, and $(b,i)$, with $i$, $b$, and $a$ as the respective spectators.
+Each pair kernel $\bcK_\alpha$ plays a role analogous to that of a channel kernel $\Xi_r$ in parquet theory.}
+The first-order pair contributions add up to $\bC_{11}^{(1)}$, the interaction block of ADC(3).
+The irreducible $\bcK_{\mathrm{3B}}$ connects all three lines and enters the self-energy first at fifth order in the Coulomb interaction.\cite{Kappl2025} This contribution is usually dropped in practice, which is known as the Faddeev approximation.\cite{Faddeev_1961,Rijsdijk1996} The second term on the \emph{r.h.s.} of Eq.~\eqref{eq:Fsigma} is usually dropped as well.
 
-In the Faddeev-ADC method,\cite{Barbieri_2001,Barbieri_2007,Degroote_2011} $\bcK_\mathrm{line}=\bO$, so that the lines are Hartree--Fock lines.
-\titou{The three pairs can still scatter in succession, but the kernel for each pair is determined independently by solving a random-phase problem,}
+In the Faddeev-ADC method,\cite{Barbieri_2001,Barbieri_2007,Degroote_2011} $\bcK_{\mathrm{line}}=\bO$, so that the lines are Hartree--Fock lines.
+\titou{The three pairs can still scatter in succession, but the kernel for each pair is determined independently by solving an RPA problem,}
 \begin{equation}\label{eq:pq:rpa}
   \pmqty{
-    \bK + \bC_r & \bB_r \\
-    -\bB_r^\dagger & -\bar{\bA}_r
+    \bK_1 + \bC_\alpha & \bB_\alpha \\
+    -\bB_\alpha^\dagger & -\bar{\bA}_\alpha
   }
-  \pmqty{\bX_r \\ \bY_r}
-  = \pmqty{\bX_r \\ \bY_r} \bOm_r.
+  \pmqty{\bX_\alpha \\ \bY_\alpha}
+  = \pmqty{\bX_\alpha \\ \bY_\alpha} \bOm_\alpha.
 \end{equation}
-Here, $\bC_r$ is the part of $\bC_{11}$ within pair $r$, and $\bB_r$ couples the class 1 configurations to the backward configurations of pair $r$ that are described by $\bar{\bA}_r$.
+The columns of $\bX_\alpha$ and $\bY_\alpha$ contain the forward and backward amplitudes, and $\bOm_\alpha$ is diagonal in the corresponding energies. Here $\bC_\alpha$ is the part of $\bC_{11}$ acting within pair $\alpha$, and $\bB_\alpha$ couples the class 1 configurations to the backward configurations of pair $\alpha$ that are described by $\bar{\bA}_\alpha$.
 Notice that in the usual RPA the backward solutions follow from the forward ones since the two diagonal blocks are related by complex conjugation. Eq.~\eqref{eq:pq:rpa} instead defines a three-body problem and the symmetry between forward and backward configurations is broken by the spectator.
-In the Faddeev formalism, only the forward solutions $(\bX_r,\bY_r)$ are kept.
+In the Faddeev formalism, only the forward solutions $(\bX_\alpha,\bY_\alpha)$ are kept.
 
-It is useful to introduce $\bZ_r=\bY_r\bX_r^{-1}$ that solves the Riccati equation of each channel.\cite{Scuseria_2013} The dressed coupling of Eq.~\eqref{eq:FUt} becomes
+The matrix $\bZ_\alpha=\bY_\alpha\bX_\alpha^{-1}$ solves the Riccati equation for pair $\alpha$.\cite{Scuseria_2013} In Faddeev-ADC the dressed coupling of Eq.~\eqref{eq:FUt} becomes
 \begin{equation}\label{eq:FU}
-  \widetilde{\bU}_{\mathrm F} = \bU^{(1)} + \sum_r \bar{\bU}_r \bZ_r,
+  \widetilde{\bU}_{\mathrm F} = \bU_1^{(1)} + \sum_\alpha \bar{\bU}_\alpha \bZ_\alpha,
 \end{equation}
-where $\bU^{(1)}$ is the first-order $\bU_1$ and $\bar{\bU}_r$ couples the orbitals to the backward configurations.
-The inverse of $\bR$ takes the form $\omega\bN-\bH_\mathrm{F}$, with the Hermitian Hamiltonian
+where $\bar{\bU}_\alpha$ couples the orbitals to the backward configurations.
+The inverse of $\bR_1$ takes the form $\omega\bN-\bH_{\mathrm F}$, with the Hermitian Faddeev Hamiltonian
 \begin{equation}\label{eq:FH}
   \begin{aligned}
-    \bH_{\mathrm F} &= \bK + \sum_r \Bigl(
-    \bC_r + \bB_r \bZ_r + \bZ_r^\dagger \bB_r^\dagger \\
-    &\qquad\qquad + \bZ_r^\dagger \bar{\bA}_r \bZ_r \Bigr)
+    \bH_{\mathrm F} &= \bK_1 + \sum_\alpha \Bigl(
+    \bC_\alpha + \bB_\alpha \bZ_\alpha + \bZ_\alpha^\dagger \bB_\alpha^\dagger \\
+    &\qquad\qquad + \bZ_\alpha^\dagger \bar{\bA}_\alpha \bZ_\alpha \Bigr)
   \end{aligned}
 \end{equation}
 and the metric
 \begin{equation}\label{eq:FN}
-  \bN = \bI - \sum_r \bZ_r^\dagger \bZ_r.
+  \bN = \bI - \sum_\alpha \bZ_\alpha^\dagger \bZ_\alpha.
 \end{equation}
 Much like in the usual solution of the Bethe--Salpeter equation,\cite{Stratmann_1998,Sander_2015}
-for positive definite $\bN$, the self-energy can be upfolded into the form of Eq.~\eqref{eq:Momega}, with the effective Hamiltonian $\bN^{-1/2}\bH_\mathrm{F}\bN^{-1/2}$ in place of $\bK+\bC$ and the coupling $\widetilde{\bU}_\mathrm{F}\bN^{-1/2}$ in place of $\bU$.
-With $\bH_\mathrm{F}$ taken to first order, the first-order doubles amplitudes in place of the $\bZ_r$ in Eq.~\eqref{eq:FU}, and supplemented with a suitable static self-energy, the ADC(3) self-energy is recovered.
+for positive definite $\bN$, the self-energy can be upfolded into the form of Eq.~\eqref{eq:Momega}, with the effective Hamiltonian $\bN^{-1/2}\bH_{\mathrm F}\bN^{-1/2}$ in place of $\bK+\bC$ and the coupling $\widetilde{\bU}_{\mathrm F}\bN^{-1/2}$ in place of $\bU$.
+With $\bH_{\mathrm F}$ taken to first order, the first-order doubles amplitudes in place of the $\bZ_\alpha$ in Eq.~\eqref{eq:FU}, and supplemented with a suitable static self-energy, the ADC(3) self-energy is recovered.
 
-\titou{What happens if we neglect the backward amplitudes?
-The answer depends on what we do with the couplings.
+\titou{The effect of neglecting the backward amplitudes depends on how we treat the couplings.
 In the formulation of Barbieri and co-workers, the ADC(3) couplings are retained to ensure third-order completeness.\cite{Barbieri_2001,Barbieri_2007}
 The Tamm--Dancoff approximation (TDA) then recovers ADC(3).
-If we instead set $\bZ_r=\bO$ also in Eq.~\eqref{eq:FU}, the couplings revert to first order while the interactions between the three lines survive.
+If we instead set $\bZ_\alpha=\bO$ also in Eq.~\eqref{eq:FU}, the couplings revert to first order while the interactions between the three lines survive.
 With the corresponding static term, this is the ADC(2)-X limit.\cite{Schirmer_1977,Schirmer_1978,Walter_1981,Schirmer_1983,Schirmer_1983a,vonNiessen_1984}
 Specifying a TDA kernel alone is therefore insufficient to identify the approximation.}
 
@@ -1003,8 +1006,8 @@ Its full vertex, however, depends on several frequencies.
 Retaining this dependence calls for sophisticated numerical representations,\cite{Li_2019b,Eckhardt_2020,Wallerberger_2021,Krien_2021,Krien_2022,Kugler_2018,Fraboulet_2026} while a static treatment discards part of the dynamics.\cite{Marie_2025b}
 In particular, the simple argument for spectral positivity based on a single Hermitian matrix is no longer immediately available.}
 
-\titou{Why not use the parquet kernel $\Xi_r$ directly for each Faddeev pair?
-Because a scattering process included in the kernel of one pair may already be generated by successive scatterings of different pairs in Eq.~\eqref{eq:FR}.
+\titou{Using the parquet kernel $\Xi_r$ directly for each Faddeev pair risks counting the same process twice.
+A scattering process included in the kernel of one pair may already be generated by successive scatterings of different pairs in Eq.~\eqref{eq:FR}.
 Before combining the two approaches, we must identify this overlap and separate it from genuinely three-body irreducible contributions.}
 
 % ------------------------------------------------------------------------
@@ -1035,7 +1038,7 @@ Before combining the two approaches, we must identify this overlap and separate 
 % 
 % \titou{We are thus led back to a deceptively simple question.
 % If removing one electron leaves only a fraction of its spectral weight in the main line, where has the rest gone?}
-\bibliography{Perspective_v15_refs}
+\bibliography{Perspective_v20_refs}
 %%%%%%%%%%%%%%%%%%%%%%%%
 
 \end{document}
