@@ -515,7 +515,8 @@ Whether the energies converge to the exact values as we increase the order is an
   For $2s$, the target root is absent at $n=5,7,9,11$.
   Several GF errors lie outside the plotted range.
   Ionization potentials from equation-of-motion CC (IP-EOM-CC) at ranks 2 through 7 are placed at $n=3,5,\ldots,13$ for comparison.
-  The lower panels continue the ADC sequence on an expanded vertical scale.}
+  The lower panels continue the ADC sequence on an expanded vertical scale.
+  \PFL{I think this figure is too small.}}
   \label{fig:NeConvergence}
 \end{figure}
 
@@ -561,10 +562,11 @@ Which terms we sum to infinite order clearly matters.
 
 \begin{figure*}[t!]
   \centering
-  \includegraphics[width=\textwidth]{figures/Fig4_v4.pdf}
-  \caption{(a) Electronic polaron and ring expansion of the correlation part of the $GW$ self-energy.
+  \includegraphics[width=\textwidth]{figures/Fig4.pdf}
+  \caption{(a) Schematic representation of an electronic polaron, consisting of an added electron surrounded by a polarization cloud of electron-hole excitations. 
+  The corresponding ring expansion of the correlation part of the $GW$ self-energy is shown below.
     (b) MAEs in 58 valence IPs (aug-cc-pVTZ).\cite{Marie_2024b}
-    For each $GW$ variant we distinguish the first IP of each molecule (23) from the remaining valence IPs (35).
+    For each $GW$ variant, we distinguish the first IP of each molecule (23) from the remaining valence IPs (35).
     (c) Signed errors in core IPs relative to the theoretical best estimates of Ref.~\citenum{Marie_2026}.
     PBE($\alpha$) denotes a Perdew--Burke--Ernzerhof hybrid\cite{Perdew_1996} with an exact-exchange fraction $\alpha$ of 0.45 for second-period and 0.70 for third-period elements.
     The eigenvalue (ev) and quasiparticle (qs) self-consistent $GW$ calculations use a similarity renormalization group (SRG) flow parameter $s=500$ in atomic units.\cite{Marie_2023}}
@@ -574,18 +576,16 @@ Which terms we sum to infinite order clearly matters.
 So far we have asked how best to sum a perturbation series.
 We might equally well ask whether we have chosen the right quantity in which to expand.
 An electron added to a molecule polarizes its surroundings.
-A second electron therefore feels both the field of the added charge and that of the induced density.
+The resulting redistribution of electronic charge modifies the interaction experienced by a second electron.
 We could therefore build the response of the molecule into the interaction from the outset.
 
 Hedin's $GW$ approximation puts this idea into practice.\cite{Hedin_1965,Hybertsen_1985,Hybertsen_1986,Reining_2017,Golze_2019,Marie_2024a}
 To first order in $W$, the exchange-correlation (xc) self-energy reads
 \begin{equation}
-  \begin{split}
     \Sigma^{GW}_{\mathrm{xc},pq}(\omega)
-    &= \lim_{\eta \to 0^+} \frac{\ii}{2\pi} \sum_{rs}
-    \int_{-\infty}^{\infty} \dd{\omega'} \exp(\ii\eta\omega') \\
-    &\qquad \times G_{rs}(\omega + \omega') W_{pr,qs}(\omega').
-  \end{split}
+    = \lim_{\eta \to 0^+} \frac{\ii}{2\pi} \sum_{rs}
+    \int_{-\infty}^{\infty} \dd{\omega'} e^{\ii\eta\omega'} 
+     G_{rs}(\omega + \omega') W_{pr,qs}(\omega').
 \end{equation}
 For a Hartree--Fock starting point, the exchange contribution is already included in the Fock operator and must be subtracted when forming the correction in Dyson's equation.
 The screened interaction obeys Hedin's equation\cite{Hedin_1965,Hedin_1999}
@@ -604,7 +604,7 @@ Iterating Eq.~\eqref{eq:screenW} with $P=\chi_0$ then yields the direct random-p
 \end{equation}
 
 Here lies much of the appeal of $GW$.
-A single diagram in $W_0$ stands for infinitely many diagrams in $v$ [Fig.~\ref{fig:GWOverview}(a)].
+A single diagram in $W_0$ stands for infinitely many diagrams in $v$ [see Fig.~\ref{fig:GWOverview}(a)].
 One can picture the propagating charge and its accompanying cloud of electron-hole excitations as an electronic polaron.\cite{Lundqvist_1969,Hedin_1980,Hedin_1999,Tolle_2022}
 
 At first sight, we seem to have strayed quite far from ADC. Let us reverse the downfolding once more.
@@ -623,7 +623,6 @@ An added electron accompanied by the same mode gives $\epsilon_a+\Omega_\mu$ in 
 The couplings $\bU^\pm$ involve the Coulomb interaction with the transition density of that mode.
 In this basis, the modes already include screening and no residual coupling $\bC$ is needed between the intermediate configurations.
 Applying the ADC construction to the $G_0W_0$ self-energy yields precisely Eq.~\eqref{eq:GWmatrix}.\cite{Marie_2026_ADC}
-We have changed our view of the spectrum without moving a single pole.
 
 A particularly appealing interpretation emerges when we treat each electron-hole mode as a boson. This is the quasiboson approximation.
 The electronic polaron of Fig.~\ref{fig:GWOverview}(a) now has a Hamiltonian of its own.
@@ -635,7 +634,6 @@ The combined IP and EA equations of motion for direct-ring extended CC doubles r
 Unlike GF(2), $GW$ omits second-order exchange.
 An electron can thus contribute to the very screening that it experiences.\cite{Aryasetiawan_2012,Wetherell_2018}
 This \emph{self-screening} error is particularly easy to appreciate in a one-electron system.
-Which other electron could possibly screen it?
 
 Since $G$ determines $W$ and both enter the self-energy, we can iterate these equations to self-consistency.\cite{Holm_1998,Rostgaard_2010,Koval_2014,Caruso_2016}
 In qs$GW$, one updates an effective one-body Hamiltonian.\cite{Faleev_2004,vanSchilfgaarde_2006,Kotani_2007,Forster_2021,Marie_2023}
@@ -654,7 +652,6 @@ For the first IP of each molecule, the qs$GW$ error is $0.21$~eV.
 For the remaining 35 ionizations, it doubles to $0.42$~eV.
 The corresponding $G_0W_0$ errors are $0.35$ and $0.52$~eV.
 This distinction concerns the order of the ionizations in the spectrum.
-Classifying a line as a satellite would require information about its weight.
 
 Figure~\ref{fig:GWOverview}(b) also puts these errors in perspective.
 CC2 and GF(2) yield very similar MAEs, while CCSD, CCSDT, and CCSDTQ reduce the MAE to $0.18$, $0.04$, and $0.01$~eV, respectively.
@@ -686,11 +683,11 @@ For the reference determinant, the answer is no, since $\fani{a}\ket{\Phi_0}=0$.
 Now suppose that the correlated ground state contains the doubly excited determinant $\ket{\Phi_{ij}^{ab}}$, in which two electrons have been promoted from $i$ and $j$ to $a$ and $b$.
 Removing an electron from $a$ or filling the hole in $i$ gives, up to a sign,
 \begin{align}\label{eq:directAccess}
-    \fani{a}\ket{\Phi_{ij}^{ab}} &\propto
-      \underbrace{\ket{\Phi_{ij}^{b}}}_{\hhp},
+    \fani{a}\ket*{\Phi_{ij}^{ab}} &\propto
+      \underbrace{\ket*{\Phi_{ij}^{b}}}_{\hhp},
       &
-    \fcre{i}\ket{\Phi_{ij}^{ab}} &\propto
-      \underbrace{\ket{\Phi_{j}^{ab}}}_{\pph}.
+    \fcre{i}\ket*{\Phi_{ij}^{ab}} &\propto
+      \underbrace{\ket*{\Phi_{j}^{ab}}}_{\pph}.
 \end{align}
 We have reached a 2h1p or a 2p1h configuration in a single step!
 
