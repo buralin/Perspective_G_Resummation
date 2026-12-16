@@ -680,8 +680,8 @@ A correlated ground state offers a second route.
 
 Can we remove an electron from a virtual orbital?
 For the reference determinant, the answer is no, since $\fani{a}\ket{\Phi_0}=0$.
-Now suppose that the correlated ground state contains the doubly excited determinant $\ket{\Phi_{ij}^{ab}}$, in which two electrons have been promoted from $i$ and $j$ to $a$ and $b$.
-Removing an electron from $a$ or filling the hole in $i$ gives, up to a sign,
+Now suppose that the correlated ground state contains the doubly excited determinant $\ket*{\Phi_{ij}^{ab}}$, in which two electrons have been promoted from $i$ and $j$ to $a$ and $b$.
+Removing an electron from $a$ or filling the hole in $i$ gives
 \begin{align}\label{eq:directAccess}
     \fani{a}\ket*{\Phi_{ij}^{ab}} &\propto
       \underbrace{\ket*{\Phi_{ij}^{b}}}_{\hhp},
@@ -769,7 +769,7 @@ Simply deleting the 2p1h block would miss this contribution to the IP.
     \end{scope}
   \end{tikzpicture}
   \caption{Two ways of organizing the one-body Green's function.
-  Blue denotes electron removal and rust denotes electron addition.
+  Blue denotes electron removal and red denotes electron addition.
   Read the last column of each panel alongside the Hamiltonian.
   (a) The transition matrix selects the orbital block, which couples to both 2h1p and 2p1h configurations.
   (b) The ions occupy separate blocks, each with its own transition amplitudes. Subscripts 1 and 2 refer to the two classes shown for each ion.
@@ -822,7 +822,7 @@ The possibility of treating electron removal and addition separately will sound 
 A single CC calculation for the neutral molecule provides the cluster operator $\hat T$.
 The IP and EA calculations then use separate blocks of the same similarity-transformed Hamiltonian $e^{-\hat T}\hH e^{\hat T}$.\cite{Nooijen_1992,Nooijen_1993,Stanton_1993a,Stanton_1994,Nooijen_1995,Musial_2003a,Musial_2003b,Krylov_2008}
 Since this Hamiltonian is generally non-Hermitian, both left and right transition amplitudes enter the spectral weights.
-We can dispense with the calculation of the electron affinities and still retain the contribution of ground-state correlation to the IPs.
+As in non-Dyson ADC, the IP and EA sectors are decoupled but share the same correlated ground state.
 
 % ------------------------------------------------------------------------
 \section{Beyond GW and ADC: vertex corrections, Faddeev, and parquet}\label{sec:beyond}
