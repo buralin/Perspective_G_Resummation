@@ -297,11 +297,11 @@ In Fig.~\ref{fig:pfmodel}(c), the pole carrying most of the 1h weight gives the 
 
 \subsection{Electron removal and addition}
 
-For a molecule, the experiment itself suggests which states to project onto. We either remove an electron or add one.
-Let $\ket{\Psi_0^N}$ be the ground state of the electronic Hamiltonian $\hH$ for $N$ electrons, with energy $E_0^N$.
+For a molecule, the natural choice is to project the resolvent onto the states obtained by removing an electron from, or adding one to, the $N$-electron ground state.
+Let $\ket*{\Psi_0^N}$ be the  for $N$-electron ground state of the electronic Hamiltonian $\hH$, with energy $E_0^N$.
 We use $p,q,r,s$ for arbitrary spin orbitals, $i,j$ for occupied ones and $a,b$ for virtual ones in a reference determinant.
 The annihilation operator $\fani{p}$ removes an electron from orbital $p$, and the creation operator $\fcre{p}$ adds one.
-Since $\hH$ conserves electron number, $\fani{p}\ket{\Psi_0^N}$ and $\fcre{p}\ket{\Psi_0^N}$ evolve independently in the $(N-1)$- and $(N+1)$-electron sectors of Fock space.
+Since $\hH$ conserves electron number, $\fani{p}\ket*{\Psi_0^N}$ and $\fcre{p}\ket*{\Psi_0^N}$ evolve independently in the $(N-1)$- and $(N+1)$-electron sectors of Fock space.
 We denote the removal and addition parts of $G$ by $G^-$ and $G^+$, respectively.
 For removal, we obtain
 \begin{equation}\label{eq:pfremove}
@@ -316,31 +316,32 @@ For the time-ordered one-body Green's function $G=G^-+G^+$ we approach the real 
   \begin{aligned}
     G_{pq}(\omega)
     &= \sum_\nu \frac{
-      \mel*{\Psi_0^N}{\fcre{q}}{\Psi_\nu^{N-1}}
-      \mel*{\Psi_\nu^{N-1}}{\fani{p}}{\Psi_0^N}
+      \mel{\Psi_0^N}{\fcre{q}}{\Psi_\nu^{N-1}}
+      \mel{\Psi_\nu^{N-1}}{\fani{p}}{\Psi_0^N}
     }{\omega - \pqty{E_0^N - E_\nu^{N-1}} - \ii\eta} \\
     &\quad + \sum_\nu \frac{
-      \mel*{\Psi_0^N}{\fani{p}}{\Psi_\nu^{N+1}}
-      \mel*{\Psi_\nu^{N+1}}{\fcre{q}}{\Psi_0^N}
+      \mel{\Psi_0^N}{\fani{p}}{\Psi_\nu^{N+1}}
+      \mel{\Psi_\nu^{N+1}}{\fcre{q}}{\Psi_0^N}
     }{\omega - \pqty{E_\nu^{N+1} - E_0^N} + \ii\eta}.
   \end{aligned}
 \end{equation}
 The first sum runs over the states of the cation and the second over those of the anion, including their respective ground states.
 The two sums carry complementary weights.
-For a spin orbital $p$ of occupation $n_p=\expval{\fcre{p}\fani{p}}{\Psi_0^N}$, the removal weights sum to $n_p$ and the addition weights to $1-n_p$.
+For a spin orbital $p$ of occupation $n_p=\expval*{\fcre{p}\fani{p}}{\Psi_0^N}$, the removal weights sum to $n_p$ and the addition weights to $1-n_p$.
 We shall return to this observation in Sec.~\ref{sec:pfsectors}.
 
-In the time domain ($\hbar=1$), the same quantity reads
+\titou{In the time domain, the same quantity reads
 \begin{equation}
-  G_{pq}(t-t')=-\ii\expval{\mathcal T\bqty{\fani{p}(t)\fcre{q}(t')}}{\Psi_0^N}.
+  G_{pq}(t-t')=-\ii\expval{\mathcal{T}\bqty{\fani{p}(t)\fcre{q}(t')}}{\Psi_0^N}.
 \end{equation}
-Here $\mathcal T$ orders the Heisenberg operators in time.
+Here $\mathcal{T}$ orders the Heisenberg operators in time.
 For $t>t'$ an electron is added at $t'$ and removed at $t$.
-For $t<t'$ a hole propagates from $t$ to $t'$.
+For $t<t'$ a hole propagates from $t$ to $t'$.}
+\PFL{Is this part really worth adding?}
 
 Equations~\eqref{eq:Dyson} and \eqref{eq:Lehmann} are the many-electron counterparts of the two sides of Eq.~\eqref{eq:pftwo}.
 In the Lehmann representation we start from the ground state and ask which states of the two ions we can reach by removing or adding an electron.
-In the Dyson representation we seek $\bSig=\bG_0^{-1}-\bG^{-1}$ for a given $\bG_0$.
+In the Dyson representation we seek $\Sigma=G_0^{-1}-G^{-1}$ for a given $G_0$.
 This second route allows us to locate the poles without explicitly constructing the many-electron eigenstates.
 The distinction becomes particularly useful when we have to decide what to approximate.
 
@@ -353,11 +354,11 @@ The corresponding intensities depend on transition matrix elements, whereas the 
 with $\eF$ denoting the Fermi level.
 Furthermore, the ground-state energy and density matrix can be deduced from the Green's function as\cite{Galitskii_1958,Holm_2000,Dickhoff_2008}
 \begin{align}
-    E_0^N & = \frac{1}{4 \pi \ii} \sum_{pq} \oint_{\mathrm{IP}} \dd{\omega} \pqty{h_{pq} + \omega \delta_{pq} } G_{qp}(\omega)
+    E_0^N & = \frac{1}{4 \pi \ii} \sum_{pq} \oint_{\text{IP}} \dd{\omega} \pqty{h_{pq} + \omega \delta_{pq} } G_{qp}(\omega)
     \\
-    \gamma_{pq} & = \frac{1}{2 \pi \ii} \oint_{\mathrm{IP}} \dd{\omega} G_{qp}(\omega).
+    \gamma_{pq} & = \frac{1}{2 \pi \ii} \oint_{\text{IP}} \dd{\omega} G_{qp}(\omega).
 \end{align}
-Here $\bh$ is the one-electron Hamiltonian, $\gamma_{pq}=\expval{\fcre{p}\fani{q}}{\Psi_0^N}$ is an element of the one-body density matrix, and the contour encloses the removal poles counterclockwise.
+Here $\bh$ is the one-electron Hamiltonian, $\gamma_{pq}=\expval*{\fcre{p}\fani{q}}{\Psi_0^N}$ is an element of the one-body density matrix, and the contour encloses the removal poles counterclockwise.
 
 % ------------------------------------------------------------------------
 \section{One Green's function, two communities}
