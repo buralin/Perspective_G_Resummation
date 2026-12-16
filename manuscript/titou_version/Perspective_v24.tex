@@ -412,7 +412,6 @@ Introducing a coupling constant $\lambda$, we use the M{\o}ller--Plesset partiti
 \begin{equation}
   \hH(\lambda) = \hH_0 + \lambda \hV,
 \end{equation}
-
 where $\hH_0$ is the Hartree--Fock zeroth-order Hamiltonian and $\hV$ the fluctuation potential.
 We denote the coefficient of $\lambda^k$ by a superscript $(k)$. Truncating at order $n$ and setting $\lambda=1$ gives
 \begin{equation}\label{eq:GFNSelfEnergy_n}
@@ -420,34 +419,32 @@ We denote the coefficient of $\lambda^k$ by a superscript $(k)$. Truncating at o
 \end{equation}
 We denote the solution of Dyson's equation with this self-energy by GF($n$).\cite{Hirata_2015,Hirata_2017,Hirata_2024}
 
-At second order, one obtains the GF($2$) self-energy, given by\cite{Cederbaum_1973,vonNiessen_1984,Backhouse_2020a}
+At second order, one obtains the well-known GF($2$) self-energy, given by\cite{Cederbaum_1973,vonNiessen_1984,Backhouse_2020a}
 \begin{equation}\label{eq:Sigma2}
-  \begin{aligned}
     M^{(2)}_{pq}(\omega)
-    &= \frac{1}{2} \sum_{iab}
+    = \frac{1}{2} \sum_{iab}
     \frac{\asERI{pi}{ab} \asERI{ab}{qi}}
-    {\omega + \epsilon_i - \epsilon_a - \epsilon_b} \\
-    &\quad + \frac{1}{2} \sum_{ija}
+    {\omega + \epsilon_i - \epsilon_a - \epsilon_b} 
+    + \frac{1}{2} \sum_{ija}
     \frac{\asERI{pa}{ij} \asERI{ij}{qa}}
     {\omega + \epsilon_a - \epsilon_i - \epsilon_j}.
-  \end{aligned}
 \end{equation}
-Here $\asERI{pq}{rs}=\mel{pq}{v}{rs}-\mel{pq}{v}{sr}$ denotes an antisymmetrized two-electron integral in a spin-orbital product basis.
-Look closely at the two sums in Eq.~\eqref{eq:Sigma2}.
-Each term has the same structure as the self-energy in Eq.~\eqref{eq:pffold}.
-The first sum describes electron addition through 2p1h configurations. The second describes electron removal through 2h1p configurations.
-At this order, the configurations propagate independently of one another.
+Here $\asERI{pq}{rs}=\mel{pq}{v}{rs}-\mel{pq}{v}{sr}$ denotes an antisymmetrized two-electron integral in a spin-orbital basis.
+Looking closely at the two sums in Eq.~\eqref{eq:Sigma2}, one can see that each term has the same structure as the self-energy in Eq.~\eqref{eq:pffold}.
+The first sum describes electron addition through 2p1h configurations. 
+The second describes electron removal through 2h1p configurations.
+At second order, each intermediate configuration contributes separately to the self-energy. 
+All its poles are real and simple, and the resulting Green's function has nonnegative spectral weights.
+One might reasonably expect that including higher-order contributions would progressively improve this description.
 
 What could possibly go wrong at third order?
 Let us go back to our two configurations and simply shift the energy of the second one.
 Counting both the coupling $\lambda V$ and the shift $\lambda C$ as first order, we obtain
 \begin{equation}\label{eq:shiftedpole}
-  \displaystyle\begin{aligned}
     \frac{\lambda^2 V^2}{\omega-E-\lambda C}
-    &=\frac{\lambda^2 V^2}{\omega-E}
-      +\frac{\lambda^3 V^2 C}{(\omega-E)^2}\\
-    &\quad+\frac{\lambda^4 V^2 C^2}{(\omega-E)^3}+\cdots.
-  \end{aligned}
+    =\frac{\lambda^2 V^2}{\omega-E}
+      +\frac{\lambda^3 V^2 C}{(\omega-E)^2}
+    +\frac{\lambda^4 V^2 C^2}{(\omega-E)^3}+\cdots.
 \end{equation}
 On the left, a single simple pole has moved from $E$ to $E+\lambda C$.
 On the right, no finite number of terms moves it at all!
@@ -711,26 +708,72 @@ Simply deleting the 2p1h block would miss this contribution to the IP.
 
 \begin{figure*}[t]
   \centering
-  \renewcommand{\arraystretch}{1.2}\setlength{\arraycolsep}{6pt}
-  $\begin{array}{c@{\qquad}c}
-    \text{\bfseries (a) Dyson (common orbital space)}&
-    \text{\bfseries (b) Non-Dyson (separate ions)}\\[6pt]
-    \begin{array}{c|c|cc@{\quad}c}
-      &\mathrm{1h/1p}&\hhp&\pph&\widetilde{\bff}\\ \cline{1-4}
-      \mathrm{1h/1p}&\beps+\bSig(\infty)&\bU^-&\bU^+&\bI\\ \cline{1-4}
-      \hhp&(\bU^-)^\dagger&\ast&\ast&0\\
-      \pph&(\bU^+)^\dagger&\ast&\ast&0
-    \end{array}
-    &
-    \begin{array}{c|cc|cc@{\quad}c}
-      &1\mathrm h&\hhp&1\mathrm p&\pph&\bff\\ \cline{1-5}
-      1\mathrm h&\ast&\ast&0&0&\bff^-_1\\
-      \hhp&\ast&\ast&0&0&\bff^-_2\\ \cline{1-5}
-      1\mathrm p&0&0&\ast&\ast&\bff^+_1\\
-      \pph&0&0&\ast&\ast&\bff^+_2
-    \end{array}
-  \end{array}$
+  % Local colors from Figs. 1 and 4
+  \definecolor{pfBlue}{HTML}{185987}
+  \definecolor{pfRust}{HTML}{BC492D}
+  \definecolor{pfInk}{HTML}{192B39}
+  \begin{tikzpicture}[x=1pt,y=1pt,text=pfInk,font=\small,
+    every node/.style={inner sep=0pt},
+    rule/.style={draw=pfInk!65,line width=.45pt},
+    ip/.style={text=pfBlue},ea/.style={text=pfRust},
+    zero/.style={text=pfInk!65}]
+    \node[font=\bfseries] at (119,101) {(a) Dyson (common orbital space)};
+    \node[font=\bfseries] at (380,101) {(b) Non-Dyson (separate ions)};
+    % (a) Common orbital space
+    \begin{scope}
+      \fill[pfInk!7] (45,45) rectangle (118,63);
+      \fill[pfBlue!10] (118,45) rectangle (157,63) (45,27) rectangle (118,45);
+      \fill[pfRust!10] (157,45) rectangle (196,63) (45,9) rectangle (118,27);
+      \draw[rule] (0,63)--(196,63) (0,45)--(196,45)
+        (45,9)--(45,81) (118,9)--(118,81);
+      \node at (81.5,72) {$\mathrm{1h/1p}$};
+      \node[ip] at (137.5,72) {$\hhp$};
+      \node[ea] at (176.5,72) {$\pph$};
+      \node at (219,72) {$\widetilde{\bff}$};
+      \node at (22.5,54) {$\mathrm{1h/1p}$};
+      \node[ip] at (22.5,36) {$\hhp$};
+      \node[ea] at (22.5,18) {$\pph$};
+      \node at (81.5,54) {$\beps+\bSig(\infty)$};
+      \node[ip] at (137.5,54) {$\bU^-$};
+      \node[ea] at (176.5,54) {$\bU^+$};
+      \node[ip] at (81.5,36) {$(\bU^-)^\dagger$};
+      \node[ea] at (81.5,18) {$(\bU^+)^\dagger$};
+      \foreach \x in {137.5,176.5}
+        \foreach \y in {36,18} \node at (\x,\y) {$\ast$};
+      \node at (219,54) {$\bI$};
+      \foreach \y in {36,18} \node[zero] at (219,\y) {$0$};
+    \end{scope}
+    % (b) Separate ionic blocks
+    \begin{scope}[xshift=266pt]
+      \fill[pfBlue!10] (38,36) rectangle (110,72);
+      \fill[pfRust!10] (110,0) rectangle (182,36);
+      \draw[rule] (0,72)--(182,72) (0,36)--(182,36)
+        (38,0)--(38,90) (110,0)--(110,90);
+      \node[ip] at (56,81) {$1\mathrm h$};
+      \node[ip] at (92,81) {$\hhp$};
+      \node[ea] at (128,81) {$1\mathrm p$};
+      \node[ea] at (164,81) {$\pph$};
+      \node at (205,81) {$\bff$};
+      \node[ip] at (19,63) {$1\mathrm h$};
+      \node[ip] at (19,45) {$\hhp$};
+      \node[ea] at (19,27) {$1\mathrm p$};
+      \node[ea] at (19,9) {$\pph$};
+      \foreach \x in {56,92}{
+        \foreach \y in {63,45}{
+          \node[ip] at (\x,\y) {$\ast$};
+          \node[zero] at (\x+72,\y) {$0$};
+          \node[zero] at (\x,\y-36) {$0$};
+          \node[ea] at (\x+72,\y-36) {$\ast$};
+        }
+      }
+      \node[ip] at (205,63) {$\bff^-_1$};
+      \node[ip] at (205,45) {$\bff^-_2$};
+      \node[ea] at (205,27) {$\bff^+_1$};
+      \node[ea] at (205,9) {$\bff^+_2$};
+    \end{scope}
+  \end{tikzpicture}
   \caption{Two ways of organizing the one-body Green's function.
+  Blue denotes electron removal and rust denotes electron addition.
   Read the last column of each panel alongside the Hamiltonian.
   (a) The transition matrix selects the orbital block, which couples to both 2h1p and 2p1h configurations.
   (b) The ions occupy separate blocks, each with its own transition amplitudes. Subscripts 1 and 2 refer to the two classes shown for each ion.
@@ -738,6 +781,7 @@ Simply deleting the 2p1h block would miss this contribution to the IP.
   Higher classes are omitted. The layout follows Fig.~1 of Ref.~\citenum{Faucheaux2018}.}
   \label{fig:pfsectors}
 \end{figure*}
+
 
 Look at the last column of Fig.~\ref{fig:pfsectors}(a).
 With the supermatrix $\widetilde{\bH}$ of Eq.~\eqref{eq:ISRunion} and the transition matrix $\widetilde{\bff}$ shown in this column, the Dyson representation reads
