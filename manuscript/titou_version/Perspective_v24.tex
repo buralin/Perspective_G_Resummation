@@ -313,17 +313,17 @@ Resolving the identity in the ionic eigenstates $\ket{\Psi_\nu^{N\pm1}}$ of ener
 For the time-ordered one-body Green's function $G=G^-+G^+$ we approach the real axis from below for removal and from above for addition ($\eta\to0^+$),
 
 \begin{equation}\label{eq:Lehmann}
-  \begin{aligned}
+  \begin{split}
     G_{pq}(\omega)
     &= \sum_\nu \frac{
       \mel{\Psi_0^N}{\fcre{q}}{\Psi_\nu^{N-1}}
       \mel{\Psi_\nu^{N-1}}{\fani{p}}{\Psi_0^N}
     }{\omega - \pqty{E_0^N - E_\nu^{N-1}} - \ii\eta} \\
-    &\quad + \sum_\nu \frac{
+    &+ \sum_\nu \frac{
       \mel{\Psi_0^N}{\fani{p}}{\Psi_\nu^{N+1}}
       \mel{\Psi_\nu^{N+1}}{\fcre{q}}{\Psi_0^N}
     }{\omega - \pqty{E_\nu^{N+1} - E_0^N} + \ii\eta}.
-  \end{aligned}
+  \end{split}
 \end{equation}
 The first sum runs over the states of the cation and the second over those of the anion, including their respective ground states.
 The two sums carry complementary weights.
@@ -453,9 +453,9 @@ This is precisely where a finite-order expansion of the self-energy can lead us 
 
 For the $2s$ ionization of neon, GF(3) overshoots the full configuration interaction (FCI) result by $1.95$~eV, well outside the range of Fig.~\ref{fig:NeConvergence}(a).
 More troubling still is the pole strength, $Z=1.162$.
-Recall how the two lines in Fig.~\ref{fig:pfmodel}(c) shared a unit spectral weight [Eq.~\eqref{eq:pfweight}].
+Recall how the two lines in Fig.~\ref{fig:pfmodel}(c) shared a unit spectral weight [see Eq.~\eqref{eq:pfweight}].
 Here, a single line claims more than the entire weight available to a normalized spin orbital.
-By GF(5), the target real root has disappeared.
+By GF(5), the target real-valued root has disappeared.
 
 Equation~\eqref{eq:shiftedpole} also suggests a remedy. We can leave the fraction intact and expand the coupling and the energy shift separately.
 This is the idea behind ADC.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
@@ -472,12 +472,10 @@ With $\bR_0=\pqty{\omega\bI-\bK}^{-1}$, the geometric series reads
   =\bR_0+\bR_0\bC\bR_0+\cdots.
 \end{equation}
 For our Hartree--Fock reference, both $\bU$ and $\bC$ start at first order,
-\begin{equation}\label{eq:UExpansion}
-  \displaystyle\begin{aligned}
+\begin{align}\label{eq:UExpansion}
     \bU &= \lambda\bU^{(1)}+\lambda^2\bU^{(2)}+\cdots,\\
     \bC &= \lambda\bC^{(1)}+\lambda^2\bC^{(2)}+\cdots.
-  \end{aligned}
-\end{equation}
+\end{align}
 We use Eq.~\eqref{eq:CExpansion} to match the expansion of Eq.~\eqref{eq:Momega} to the dynamical part of Eq.~\eqref{eq:GFNSelfEnergy_n} through order $n$.
 We then set $\lambda=1$ and retain the inverse in Eq.~\eqref{eq:Momega}.
 At second order, $\bU^{(1)}$ alone suffices and Dyson-ADC(2) recovers GF(2).
@@ -521,7 +519,7 @@ Whether the energies converge to the exact values as we increase the order is an
   \label{fig:NeConvergence}
 \end{figure}
 
-Let us return to neon.
+\titou{Let us return to neon.
 Figure~\ref{fig:NeConvergence} shows the \emph{non-Dyson} ADC sequence for the $2s$ and $2p$ IPs.
 We discuss how it differs from the Dyson construction above in Sec.~\ref{sec:pfsectors}.
 The improvement over GF($n$) is striking, particularly for the $2s$ hole.
@@ -529,7 +527,8 @@ Yet the most instructive part of Fig.~\ref{fig:NeConvergence} is arguably the la
 For the $2s$ IP, the absolute error of non-Dyson ADC decreases from $1.33$~eV at second order to $0.060$~eV at thirteenth order.
 By eighteenth order, it has grown to $0.074$~eV.
 Had we stopped at order thirteen, we might well have concluded that the sequence was converging.
-In the same basis, the inclusion of quadruple excitations in IP-EOM-CC brings both IPs within $0.01$~eV of FCI.\cite{Hirata_2000a,Hirata_2004}
+In the same basis, the inclusion of quadruple excitations in IP-EOM-CC brings both IPs within $0.01$~eV of FCI.\cite{Hirata_2000a,Hirata_2004}}
+\PFL{We need to reintroduce the non-Dyson results.}
 
 \begin{figure}[!tb]
   \centering
@@ -539,7 +538,8 @@ In the same basis, the inclusion of quadruple excitations in IP-EOM-CC brings bo
   In the CC labels, S, D, T, and Q denote single, double, triple, and quadruple excitations. CC2 and CC3 approximate CCSD and CCSDT, respectively.
   Horizontal bars mark the mean signed errors.
   The ADC results here are diagrammatic Dyson-ADC.
-  The sCI and CC values are from Ref.~\citenum{Marie_2024b}.}
+  The sCI and CC values are from Ref.~\citenum{Marie_2024b}.
+  \PFL{Could we have the MAE and MSE for each on the figure? Same for the other figures.}}
   \label{fig:ADCviolin}
 \end{figure}
 
@@ -580,14 +580,14 @@ We could therefore build the response of the molecule into the interaction from 
 Hedin's $GW$ approximation puts this idea into practice.\cite{Hedin_1965,Hybertsen_1985,Hybertsen_1986,Reining_2017,Golze_2019,Marie_2024a}
 To first order in $W$, the exchange-correlation (xc) self-energy reads
 \begin{equation}
-  \begin{aligned}
+  \begin{split}
     \Sigma^{GW}_{\mathrm{xc},pq}(\omega)
     &= \lim_{\eta \to 0^+} \frac{\ii}{2\pi} \sum_{rs}
     \int_{-\infty}^{\infty} \dd{\omega'} \exp(\ii\eta\omega') \\
     &\qquad \times G_{rs}(\omega + \omega') W_{pr,qs}(\omega').
-  \end{aligned}
+  \end{split}
 \end{equation}
-For a Hartree--Fock starting point the exchange contribution is already included in the Fock operator and must be subtracted when forming the correction in Dyson's equation.
+For a Hartree--Fock starting point, the exchange contribution is already included in the Fock operator and must be subtracted when forming the correction in Dyson's equation.
 The screened interaction obeys Hedin's equation\cite{Hedin_1965,Hedin_1999}
 \begin{equation}\label{eq:screenW}
   W = v + v P W,
@@ -685,14 +685,13 @@ Can we remove an electron from a virtual orbital?
 For the reference determinant, the answer is no, since $\fani{a}\ket{\Phi_0}=0$.
 Now suppose that the correlated ground state contains the doubly excited determinant $\ket{\Phi_{ij}^{ab}}$, in which two electrons have been promoted from $i$ and $j$ to $a$ and $b$.
 Removing an electron from $a$ or filling the hole in $i$ gives, up to a sign,
-\begin{equation}\label{eq:directAccess}
-  \displaystyle\begin{aligned}
+\begin{align}\label{eq:directAccess}
     \fani{a}\ket{\Phi_{ij}^{ab}} &\propto
-      \underbrace{\ket{\Phi_{ij}^{b}}}_{\hhp},\\
+      \underbrace{\ket{\Phi_{ij}^{b}}}_{\hhp},
+      &
     \fcre{i}\ket{\Phi_{ij}^{ab}} &\propto
       \underbrace{\ket{\Phi_{j}^{ab}}}_{\pph}.
-  \end{aligned}
-\end{equation}
+\end{align}
 We have reached a 2h1p or a 2p1h configuration in a single step!
 
 The same spin orbital $p$ can therefore contribute to both spectra.
@@ -969,8 +968,7 @@ connected three-body contributions. Writing the connected parts with a superscri
 \end{equation}
 To make contact with ADC, partition the intermediate space in Eq.~\eqref{eq:Momega} into 2h1p and 2p1h configurations (subscript $1$) and all higher classes (subscript $\mathrm{H}$).
 Writing $\bD$ for the inverse intermediate-space resolvent gives
-\begin{equation}\label{eq:Fblocks}
-  \begin{aligned}
+\begin{align}\label{eq:Fblocks}
     \bM(\omega) &= \pmqty{\bU_1 & \bU_{\mathrm{H}}}
     \bD^{-1}(\omega)
     \pmqty{\bU_1^\dagger \\ \bU_{\mathrm{H}}^\dagger}, \\
@@ -978,17 +976,14 @@ Writing $\bD$ for the inverse intermediate-space resolvent gives
       \omega\bI - \bK_1 - \bC_{11} & -\bC_{1\mathrm{H}} \\
       -\bC_{\mathrm{H}1} & \omega\bI - \bK_{\mathrm{H}} - \bC_{\mathrm{HH}}
     }.
-  \end{aligned}
-\end{equation}
+\end{align}
 Downfolding the higher classes dresses the coupling to the first class,
-\begin{equation}\label{eq:FUt}
-  \begin{aligned}
+\begin{align}\label{eq:FUt}
     \widetilde{\bU}_1(\omega)
     &= \bU_1 + \bU_{\mathrm{H}} \bR_{\mathrm{H}}(\omega) \bC_{\mathrm{H}1}, \\
     \bR_{\mathrm{H}}(\omega)
     &= \pqty{\omega\bI - \bK_{\mathrm{H}} - \bC_{\mathrm{HH}}}^{-1}.
-  \end{aligned}
-\end{equation}
+\end{align}
 For real $\omega$ away from the poles, the dynamical self-energy then reads
 \begin{equation}\label{eq:Fsigma}
   \bM(\omega)
@@ -1031,11 +1026,9 @@ The matrix $\bZ_\alpha=\bY_\alpha\bX_\alpha^{-1}$ solves the Riccati equation fo
 where $\bar{\bU}_\alpha$ couples the orbitals to the backward configurations.
 The inverse of $\bR_1$ takes the form $\omega\bN-\bH_{\mathrm F}$, with the Hermitian Faddeev Hamiltonian
 \begin{equation}\label{eq:FH}
-  \begin{aligned}
-    \bH_{\mathrm F} &= \bK_1 + \sum_\alpha \Bigl(
+    \bH_{\mathrm F} = \bK_1 + \sum_\alpha \Bigl(
     \bC_\alpha + \bB_\alpha \bZ_\alpha + \bZ_\alpha^\dagger \bB_\alpha^\dagger \\
-    &\qquad\qquad + \bZ_\alpha^\dagger \bar{\bA}_\alpha \bZ_\alpha \Bigr)
-  \end{aligned}
+    + \bZ_\alpha^\dagger \bar{\bA}_\alpha \bZ_\alpha \Bigr)
 \end{equation}
 and the metric
 \begin{equation}\label{eq:FN}
