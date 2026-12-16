@@ -139,11 +139,11 @@ As we shall see, $G$ tells us both where the corresponding lines appear in the s
 The self-energy $\Sigma$ describes how the propagating particle interacts with the remaining electrons.
 In general, this quantity is both nonlocal and energy dependent.
 Dyson's equation relates the interacting Green's function $G$ to the noninteracting reference $G_0$.\cite{Dyson1949,FetterBook}
-Omitting the frequency argument, we have
+Using boldface for matrices and vectors and omitting the frequency argument, we have
 \begin{equation}\label{eq:Dyson}
   \begin{split}
-    G &= G_0 + G_0 \Sigma G \\
-      &= G_0 + G_0 \Sigma G_0 + G_0 \Sigma G_0 \Sigma G_0 + \cdots .
+    \bG &= \bG_0 + \bG_0 \bSig \bG \\
+      &= \bG_0 + \bG_0 \bSig \bG_0 + \bG_0 \bSig \bG_0 \bSig \bG_0 + \cdots .
   \end{split}
 \end{equation}
 This simple equation already reveals a distinctive feature of Green's function theory.
@@ -341,7 +341,7 @@ For $t<t'$ a hole propagates from $t$ to $t'$.}
 
 Equations~\eqref{eq:Dyson} and \eqref{eq:Lehmann} are the many-electron counterparts of the two sides of Eq.~\eqref{eq:pftwo}.
 In the Lehmann representation we start from the ground state and ask which states of the two ions we can reach by removing or adding an electron.
-In the Dyson representation we seek $\Sigma=G_0^{-1}-G^{-1}$ for a given $G_0$.
+In the Dyson representation we seek $\bSig=\bG_0^{-1}-\bG^{-1}$ for a given $\bG_0$.
 This second route allows us to locate the poles without explicitly constructing the many-electron eigenstates.
 The distinction becomes particularly useful when we have to decide what to approximate.
 
@@ -365,8 +365,9 @@ Here $\bh$ is the one-electron Hamiltonian, $\gamma_{pq}=\expval*{\fcre{p}\fani{
 
 \subsection{Perturbative expansions}
 
-We are now in a position to ask how much of this spectrum survives if we switch off the interaction between electrons.
-In the canonical spin-orbital basis, $\beps$ is diagonal with entries $\epsilon_p$. Using the Kronecker delta $\delta_{pq}$, we obtain
+We are now in a position to ask how much of this spectrum survives at the mean-field level.
+In the canonical spin-orbital basis, the one-body reference Hamiltonian is represented by the diagonal matrix $\beps$, whose entries $\epsilon_p$ are the orbital energies.
+Using the Kronecker delta $\delta_{pq}$, we obtain
 \begin{equation}
   G_{0,pq}(\omega) = \frac{\delta_{pq}}{\omega - \epsilon_p + \ii \eta \sgn(\epsilon_p - \eF)}.
 \end{equation}
@@ -382,13 +383,14 @@ There, an expansion in the bare Coulomb interaction already encounters divergenc
 Resummation techniques that avoid these divergences, such as those developed by Macke~\cite{Macke_1950}, Bohm and Pines~\cite{Bohm_1953}, and Gell-Mann and Brueckner~\cite{GellMann_1957}, are therefore essential.
 Hedin took this idea one step further and made $W$ a central variable of the theory.\cite{Hedin_1965}
 We shall consider both choices of interaction.
+
 For either one, once we have an approximation to the self-energy, Dyson's equation gives
 \begin{equation}\label{eq:Dyson2}
-  \bG(\omega) = \bqty{\pqty{\bG_0(\omega)}^{-1} - \bSig(\omega) }^{-1}.
+  \bG(\omega) = \bqty{\bG^{-1}_0(\omega)- \bSig(\omega) }^{-1}.
 \end{equation}
-To avoid scanning $\bG(\omega)$ to identify its poles, one can make use of the condition
+To avoid scanning $G(\omega)$ to identify its poles, one can make use of the condition
 \begin{equation}
-  \det\bqty{\pqty{\bG_0(\omega)}^{-1} - \bSig(\omega)} = 0,
+  \det\bqty{\bG^{-1}_0(\omega) - \bSig(\omega)} = 0,
 \end{equation}
 or, equivalently, solve the nonlinear eigenvalue problem for each pole $\omega_s$ and its orbital amplitudes $\boldsymbol{c}_s$,
 \begin{equation}\label{eq:QP_eigenvalue}
