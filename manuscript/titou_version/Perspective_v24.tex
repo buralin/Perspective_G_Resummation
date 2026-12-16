@@ -13,12 +13,11 @@
 \usepackage{microtype,graphicx,xcolor,tikz}
 \usepackage{hyperref}
 \hypersetup{
-    colorlinks,
-    linkcolor={red!50!black},
-    citecolor={red!70!black},
-    urlcolor={red!80!black}
+  colorlinks = true,
+  linkcolor  = blue!60!black,
+  citecolor  = red!65!black,
+  urlcolor   = red!65!black
 }
-
 % Author markup
 % Set \showrevisionstrue for the marked version, \showrevisionsfalse for reading.
 \newif\ifshowrevisions
@@ -97,7 +96,6 @@
 	\email{loos@irsamc.ups-tlse.fr}
 	\affiliation{\LCPQ}
 
-\hypersetup{citecolor=black,linkcolor=black}
 \begin{abstract}
 How many ionization energies can we associate with a single molecular orbital?
 The answer to this seemingly simple question lies at the heart of one-body Green's function theory.
@@ -193,8 +191,8 @@ Since $\ket{1}$ is normalized, the weights sum to unity.
 
 In configuration labels, h counts holes in occupied spin orbitals and p counts electrons in virtual spin orbitals, relative to a reference determinant.
 Removing an electron leaves a 1h configuration $\ket{1}$.
-Promoting a second electron to a virtual orbital gives a 2h1p configuration $\ket{2}$ [Fig.~\ref{fig:pfmodel}(a)].
-Let $\epsilon$ and $E$ be their respective uncoupled removal energies and $V$ their real coupling.
+Promoting a second electron to a virtual orbital gives a 2h1p configuration $\ket{2}$ [see Fig.~\ref{fig:pfmodel}(a)].
+Let $\epsilon$ and $E$ be their respective uncoupled removal energies and $V$ their real-valued coupling.
 Taking removal energies as negative IPs, the amplitudes $c_1$ and $c_2$ obey
 \begin{equation}\label{eq:pfmodel}
   \pmqty{\epsilon & V \\ V & E}
@@ -207,11 +205,13 @@ Can we recover both energies while retaining only $\ket{1}$?
 
 Following L\"owdin,\cite{Lowdin_1963} we substitute $c_2=Vc_1/(\omega-E)$ into the first row of Eq.~\eqref{eq:pfmodel} to obtain
 \begin{equation}\label{eq:pffold}
-  \bqty{\epsilon+\underbrace{\frac{V^2}{\omega-E}}_{\Sigma_1(\omega)}}c_1
+  \bqty{\epsilon+\underbrace{V (\omega-E)^{-1} V}_{\Sigma_1(\omega)}}c_1
   = \omega c_1.
 \end{equation}
 This \emph{downfolding} leaves a single equation with an energy-dependent self-energy $\Sigma_1$.
-Its two factors of $V$ describe the passage from $\ket{1}$ to $\ket{2}$ and back, while the denominator describes propagation in the eliminated configuration.
+Its physical interpretation is particularly simple.
+The system leaves configuration $\ket{1}$, propagates in configuration $\ket{2}$, and returns to $\ket{1}$.
+Each transition contributes a factor of $V$, while the denominator accounts for the propagation in the eliminated configuration.
 As Fig.~\ref{fig:pfmodel}(b) illustrates, the straight line $\omega-\epsilon$ intersects $\Sigma_1(\omega)$ on either side of its pole, yielding both eigenvalues.
 
 Evaluating the $(1,1)$ element of $\pqty{z\bI - \bH}^{-1}$ gives a particularly useful identity,
@@ -236,52 +236,64 @@ Normalizing the eigenvector at each root $\omega_s$ gives
   = \bqty{1 + \frac{V^2}{(\omega_s-E)^2}}^{-1}
   = \bqty{1 - \Sigma_1'(\omega_s)}^{-1}.
 \end{equation}
-The prime denotes differentiation with respect to energy. The derivative of the self-energy thus accounts for the norm carried by the eliminated configuration.
+%The prime denotes differentiation with respect to energy. 
+The derivative of the self-energy thus accounts for the norm carried by the eliminated configuration.
 In Fig.~\ref{fig:pfmodel}(c), the pole carrying most of the 1h weight gives the main (quasiparticle) line and the weaker pole gives its satellite.
-At resonance ($\epsilon=E$, $V\ne0$), the two lines carry equal weight.
-Which one would we call the satellite?
+%At resonance ($\epsilon=E$, $V\ne0$), the two lines carry equal weight.
+%Which one would we call the satellite?
 
 \begin{figure*}[t]
   \centering
-  \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  % Same palette as Fig. 4. Definitions are local to the float.
+  \definecolor{pfBlue}{HTML}{185987}
+  \definecolor{pfRust}{HTML}{BC492D}
+  \definecolor{pfInk}{HTML}{192B39}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=pfInk]
     \node at (2.5,3.55) {\bfseries (a) Configuration mixing};
     \node at (8.35,3.55) {\bfseries (b) Downfolding};
     \node at (14.2,3.55) {\bfseries (c) Spectral weights};
     \begin{scope}[xshift=0.1cm]
-      \draw[thick] (.35,2.4)--(1.55,2.4) node[midway,above] {$1\mathrm{h}$};
-      \draw[thick] (.35,.9)--(1.55,.9) node[midway,below] {$2\mathrm{h}1\mathrm{p}$};
-      \draw[dashed] (1.55,2.4)--(3.35,2.9) (1.55,.9)--(3.35,.4);
-      \draw[very thick] (3.35,2.9)--(4.5,2.9) node[midway,below] {$-9$};
-      \draw[very thick] (3.35,.4)--(4.5,.4) node[midway,above] {$-14$};
+      \draw[pfBlue,text=pfBlue,thick] (.35,2.4)--(1.55,2.4) node[midway,above] {$1\mathrm{h}$};
+      \draw[pfRust,text=pfRust,thick] (.35,.9)--(1.55,.9) node[midway,below] {$2\mathrm{h}1\mathrm{p}$};
+      \draw[pfBlue!65,dashed] (1.55,2.4)--(3.35,2.9);
+      \draw[pfRust!65,dashed] (1.55,.9)--(3.35,.4);
+      \draw[pfBlue,text=pfBlue,very thick] (3.35,2.9)--(4.5,2.9) node[midway,below] {$-9$};
+      \draw[pfRust,text=pfRust,very thick] (3.35,.4)--(4.5,.4) node[midway,above] {$-14$};
       \node at (2.43,1.65) {$\pmqty{-10&2\\2&-13}$};
       \node at (.95,0) {$V=0$};\node at (3.92,0) {$V=2$};
     \end{scope}
-    \begin{scope}[shift={(9.3,2.2)},x=.63cm,y=.36cm]
-      \draw[->] (-5.2,0)--(2.5,0);
-      \draw[densely dotted] (-3,-5.2)--(-3,2.6);
-      \draw[thick] (-5,-5)--(2.25,2.25) node[above left,inner sep=1pt] {$\omega-\epsilon$};
-      \draw[thick,dashed,domain=-5:-3.8,samples=60] plot (\x,{4/(\x+3)});
-      \draw[thick,dashed,domain=-1.4:2.2,samples=60] plot (\x,{4/(\x+3)});
-      \node at (-.35,2.16) {$\Sigma_1(\omega)$};
-      \fill (-4,-4) circle (2pt) (1,1) circle (2pt);
-      \node[above left,inner sep=1pt] at (-4,-4) {$-14$};\node[below] at (1,0) {$-9$};
-      \node[below] at (-3,0) {$E$};
-      \node at (-1.35,-6.1) {$\omega$ (eV)};
+    \begin{scope}[shift={(9.3,1.75)},x=.63cm,y=.14cm]
+      % x = omega - epsilon in eV. Plot the branches separately.
+      \draw[pfInk,->] (-5.35,0)--(2.65,0);
+      \draw[pfInk!80,densely dotted,thick] (-3,-10)--(-3,10);
+      \draw[pfInk,thick] (-5.2,-5.2)--(2.5,2.5) node[above left,inner sep=2pt] {$\omega-\epsilon$};
+      \draw[pfInk,thick,dashed,domain=-5.2:-3.4,samples=100] plot (\x,{4/(\x+3)});
+      \draw[pfInk,thick,dashed,domain=-2.6:2.5,samples=140] plot (\x,{4/(\x+3)});
+      \node at (-1.55,7.3) {$\Sigma_1(\omega)$};
+      \filldraw[fill=pfRust,draw=white,line width=.45pt] (-4,-4) circle (2.5pt);
+      \filldraw[fill=pfBlue,draw=white,line width=.45pt] (1,1) circle (2.5pt);
+      \node[text=pfRust,below left,inner sep=5pt] at (-4,-4) {$-14$};\node[text=pfBlue,below] at (1,0) {$-9$};
+      \node[below] at (-3.29,0) {$E$};
+      \node at (-1.35,-12.5) {$\omega$ (eV)};
     \end{scope}
-    \begin{scope}[shift={(11.85,.55)}]
-      \draw[->] (0,0)--(4.9,0);
-      \draw[very thick,->] (.8,0)--(.8,.52) node[above] {$0.20$};
-      \draw[very thick,->] (3.9,0)--(3.9,2.08) node[above] {$0.80$};
-      \draw[densely dashed] (3.28,0)--(3.28,2.6);
-      \node[left] at (3.28,2.35) {$V=0$};
-      \node[below] at (.8,0) {$-14$};\node[below] at (3.9,0) {$-9$};
-      \node at (2.35,-.55) {$\omega$ (eV)};
+    \begin{scope}[shift={(11.85,.55)},y=.90cm]
+      \draw[pfInk,->] (0,0)--(4.9,0);
+      \draw[pfRust,text=pfRust,very thick,->] (.8,0)--(.8,.52) node[above] {$0.20$};
+      \draw[pfBlue,text=pfBlue,very thick,->] (3.9,0)--(3.9,2.08) node[above] {$0.80$};
+      \draw[pfInk!65,densely dashed] (3.28,0)--(3.28,2.55);
+      \node[text=pfRust,font=\footnotesize] at (.8,1.11) {Satellite};
+      \node[text=pfBlue,font=\footnotesize] at (3.9,2.8) {Quasiparticle};
+      \node[left] at (3.28,2.05) {$V=0$};
+      \node[text=pfRust,below] at (.8,0) {$-14$};\node[text=pfBlue,below] at (3.9,0) {$-9$};
+      \node at (2.35,-.611) {$\omega$ (eV)};
     \end{scope}
   \end{tikzpicture}
   \caption{Three views of the same two configurations ($\epsilon=-10$, $E=-13$, and $V=2$ in eV). (a) Diagonalizing the Hamiltonian gives two removal energies. (b) The intersections of the straight line and the dashed self-energy curve give the same energies.
   The dotted asymptote at $E$ is a pole of $\Sigma_1$ and a zero of $G_1$. (c) The unit weight of the uncoupled 1h configuration (dashed) is distributed over the two poles of $G_1$ (solid).}
   \label{fig:pfmodel}
 \end{figure*}
+
+
 
 \subsection{Electron removal and addition}
 
