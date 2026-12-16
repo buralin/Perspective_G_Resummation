@@ -13,16 +13,16 @@
 \usepackage{microtype,graphicx,xcolor,tikz}
 \usepackage{hyperref}
 \hypersetup{
-  colorlinks,
-  linkcolor = red!50!black,
-  citecolor = red!70!black,
-  urlcolor  = red!80!black
+    colorlinks,
+    linkcolor={red!50!black},
+    citecolor={red!70!black},
+    urlcolor={red!80!black}
 }
 
 % Author markup
 % Set \showrevisionstrue for the marked version, \showrevisionsfalse for reading.
 \newif\ifshowrevisions
-\showrevisionsfalse
+\showrevisionstrue
 \ifshowrevisions
   \DeclareRobustCommand{\titou}[1]{\textcolor{red}{#1}}
 \else
@@ -83,17 +83,17 @@
 
 \begin{document}
 
-\title{When Infinity Is Not Enough:\texorpdfstring{\\}{ }A Perspective on One-Body Green's Function Methods}
+\title{When Infinity Is Not Enough: A Perspective on One-Body Green's Function Methods}
 
 \author{Johannes T\"olle$^{\ast}$}
         \email{johannes.toelle@uni-hamburg.de}
         \affiliation{\UnHam}
 
-\author{Arno Förster}
+\author{Arno Förster$^{\ast}$}
 	\email{a.t.l.foerster@vu.nl}
 	\affiliation{\VUA}
 
-\author{Pierre-Fran\c{c}ois \surname{Loos}$^{*}$}
+\author{Pierre-Fran\c{c}ois Loos$^{\ast}$}
 	\email{loos@irsamc.ups-tlse.fr}
 	\affiliation{\LCPQ}
 
@@ -116,14 +116,13 @@ Drawing on molecular ionization energies, we discuss what coupled-cluster theory
 
 Despite the remarkable progress achieved in electronic structure theory over the past decades, a number of seemingly elementary questions remain surprisingly difficult to answer.
 What determines the relative stability of competing electronic phases in strongly correlated materials?
-How do the numerous electrons of the iron--sulfur clusters of nitrogenase\cite{Hoffman_2014,VanStappen_2020,Sharma_2014} and photosystem~I,\cite{Jordan_2001} or of the \ce{Mn4CaO5} cluster of photosystem~II,\cite{Kurashige_2013} conspire to determine their electronic structure?
-And how can we accurately describe electronic excitations involving the simultaneous rearrangement of several electrons, such as double excitations and satellite states?
+How do the numerous electrons of the iron-sulfur clusters of nitrogenase\cite{Hoffman_2014,VanStappen_2020,Sharma_2014} and photosystem~I,\cite{Jordan_2001} or of the \ce{Mn4CaO5} cluster of photosystem~II,\cite{Kurashige_2013} conspire to determine their electronic structure?
+And how can we accurately describe electronic excitations involving the simultaneous rearrangement of several electrons, such as double excitations and satellite states? \titou{REF}
 Although seemingly unrelated, these problems share a common feature.
 Their satisfactory description requires accounting for increasingly complex many-electron configurations, whose explicit treatment rapidly becomes computationally prohibitive.
 
 One might expect these difficulties to recede as we go from a metal cluster to a single atom, particularly if we choose a noble gas.
 How difficult can it be to remove an electron from a neon atom?
-
 From a quantum chemical standpoint, neon would appear to be a particularly reassuring choice.
 Its ground state is a closed shell, the Hartree--Fock determinant provides an excellent starting point, and the distinction between a $2s$ and a $2p$ hole hardly calls for an elaborate many-body treatment.
 Yet, as we shall see below, the calculated ionization energies of neon can appear to converge over many successive orders of perturbation theory, only to drift away from the exact values again.
@@ -139,16 +138,15 @@ We can retain the familiar language of molecular orbitals while allowing the rem
 Even at fixed nuclear positions, removing an electron from a single orbital can leave the ion in several electronic states.\cite{Cederbaum_1974,Cederbaum_1977,Cederbaum_1978,Cederbaum_1980}
 As we shall see, $G$ tells us both where the corresponding lines appear in the spectrum and how much weight each carries.
 
-The self-energy $\bSig$ describes how the propagating particle interacts with the remaining electrons.
+The self-energy $\Sigma$ describes how the propagating particle interacts with the remaining electrons.
 In general, this quantity is both nonlocal and energy dependent.
-Dyson's equation relates the interacting Green's function $\bG$ to the noninteracting reference $\bG_0$.\cite{Dyson1949,FetterBook}
-Using boldface for matrices and vectors and omitting the frequency argument, we have
+Dyson's equation relates the interacting Green's function $G$ to the noninteracting reference $G_0$.\cite{Dyson1949,FetterBook}
+Omitting the frequency argument, we have
 \begin{equation}\label{eq:Dyson}
-  \begin{aligned}
-    \bG &= \bG_0 + \bG_0 \bSig \bG \\
-        &= \bG_0 + \bG_0 \bSig \bG_0 \\
-        &\quad + \bG_0 \bSig \bG_0 \bSig \bG_0 + \cdots .
-  \end{aligned}
+  \begin{split}
+    G &= G_0 + G_0 \Sigma G \\
+      &= G_0 + G_0 \Sigma G_0 + G_0 \Sigma G_0 \Sigma G_0 + \cdots .
+  \end{split}
 \end{equation}
 This simple equation already reveals a distinctive feature of Green's function theory.
 Even the most modest approximation to the self-energy, when inserted into Dyson's equation, generates a formal infinite series of contributions to the Green's function.
@@ -159,17 +157,17 @@ Having already summed infinitely many contributions, how do we decide which ones
 Over the years, quantum chemists and condensed-matter physicists have developed two remarkably successful ways of approximating the self-energy.
 The algebraic diagrammatic construction (ADC) starts from a perturbation expansion in the bare Coulomb interaction $v$ and provides an explicit spectral representation at each order.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
 The $GW$ approximation starts one step further down the road by building electronic screening into the interaction, replacing $v$ with $W$.\cite{Hedin_1965,Reining_2017,Marie_2024a}
-The success of $GW$ in predicting principal ionization energies is all the more intriguing given how few diagrams one needs to draw.
+%The success of $GW$ in predicting principal ionization energies is all the more intriguing given how few diagrams one needs to draw.
 
 In this Perspective, we ask why comparatively simple resummations sometimes outperform formally more complete approximations.
 We examine how ground-state correlation enters the Dyson and non-Dyson constructions of the propagator and what we can learn from the CC hierarchy.
 We then turn to vertex corrections to $GW$, which affect both the screening of an added charge and its interaction with the induced density.
-The need to treat both effects consistently leads us to the Faddeev and parquet approaches, in which several scattering channels enter the description of a single added electron or hole.
+The need to treat both effects consistently leads us to the Faddeev and parquet approaches, in which several correlation channels enter the description of a single added electron or hole.
 
 Before discussing the relative merits of these different resummation strategies, it is instructive to take a step back and ask a deceptively simple question.
 Where does the self-energy come from?
-To answer it, we shall dispense with Feynman diagrams altogether.
-A two-by-two Hamiltonian will suffice.
+%To answer it, we shall dispense with Feynman diagrams altogether.
+%A two-by-two Hamiltonian will suffice.
 
 % ------------------------------------------------------------------------
 \section{From the Hamiltonian to the one-body Green's function}
@@ -568,7 +566,7 @@ A second electron therefore feels both the field of the added charge and that of
 We could therefore build the response of the molecule into the interaction from the outset.
 
 Hedin's $GW$ approximation puts this idea into practice.\cite{Hedin_1965,Hybertsen_1985,Hybertsen_1986,Reining_2017,Golze_2019,Marie_2024a}
-To first order in $W$, the exchange--correlation (xc) self-energy reads
+To first order in $W$, the exchange-correlation (xc) self-energy reads
 \begin{equation}
   \begin{aligned}
     \Sigma^{GW}_{\mathrm{xc},pq}(\omega)
@@ -595,7 +593,7 @@ Iterating Eq.~\eqref{eq:screenW} with $P=\chi_0$ then yields the direct random-p
 
 Here lies much of the appeal of $GW$.
 A single diagram in $W_0$ stands for infinitely many diagrams in $v$ [Fig.~\ref{fig:GWOverview}(a)].
-One can picture the propagating charge and its accompanying cloud of electron--hole excitations as an electronic polaron.\cite{Lundqvist_1969,Hedin_1980,Hedin_1999,Tolle_2022}
+One can picture the propagating charge and its accompanying cloud of electron-hole excitations as an electronic polaron.\cite{Lundqvist_1969,Hedin_1980,Hedin_1999,Tolle_2022}
 
 At first sight, we seem to have strayed quite far from ADC. Let us reverse the downfolding once more.
 For a Hartree--Fock starting point, the one-shot $G_0W_0$ approximation gives us a remarkably familiar matrix,\cite{Bintrim_2021,Monino_2022,Quintero_2022,Monino_2023,Scott_2023,Marie_2023}
@@ -615,9 +613,9 @@ In this basis, the modes already include screening and no residual coupling $\bC
 Applying the ADC construction to the $G_0W_0$ self-energy yields precisely Eq.~\eqref{eq:GWmatrix}.\cite{Marie_2026_ADC}
 We have changed our view of the spectrum without moving a single pole.
 
-A particularly appealing interpretation emerges when we treat each electron--hole mode as a boson. This is the quasiboson approximation.
+A particularly appealing interpretation emerges when we treat each electron-hole mode as a boson. This is the quasiboson approximation.
 The electronic polaron of Fig.~\ref{fig:GWOverview}(a) now has a Hamiltonian of its own.
-T\"olle and Chan showed that an EOM treatment of this electron--boson Hamiltonian in a basis containing at most one accompanying boson reproduces $G_0W_0$.\cite{Tolle_2022,Tolle_2023}
+T\"olle and Chan showed that an EOM treatment of this electron-boson Hamiltonian in a basis containing at most one accompanying boson reproduces $G_0W_0$.\cite{Tolle_2022,Tolle_2023}
 This provides a link to unitary coupled cluster.\cite{Tolle_2022}
 Extended coupled cluster (ECC) offers another route.\cite{Arponen_1983,Tolle_2026}
 The combined IP and EA equations of motion for direct-ring extended CC doubles reproduce the same spectrum.\cite{Tolle_2026}
@@ -772,105 +770,108 @@ Since this Hamiltonian is generally non-Hermitian, both left and right transitio
 We can dispense with the calculation of the electron affinities and still retain the contribution of ground-state correlation to the IPs.
 
 % ------------------------------------------------------------------------
-\hypersetup{citecolor=red!70!black,linkcolor=red!50!black}
 \section{Beyond GW and ADC: vertex corrections, Faddeev, and parquet}\label{sec:beyond}
 
 \subsection{Can four points be simpler than three?}
 
-\titou{How many vertices did we neglect in writing down $GW$?
+How many vertices did we neglect in writing down $GW$?
 Hedin's equations contain a single three-point vertex $\Gamma$, but we set it to unity \emph{twice} in the preceding section.\cite{Hedin_1965,Schindlmayr_1998,Romaniello_2009a}
-Omitting internal sums and integrals, we obtain}
+Omitting internal sums and integrals, we obtain
 \begin{equation}\label{eq:vertexRoles}
-  \titou{\displaystyle
+  \displaystyle
     P=-\ii GG\underbrace{\Gamma}_{\text{inner}},
     \qquad
-    \Sigma_{\mathrm{xc}}=\ii GW\underbrace{\Gamma}_{\text{outer}}.}
+    \Sigma_{\mathrm{xc}}=\ii GW\underbrace{\Gamma}_{\text{outer}}.
 \end{equation}
-\titou{The \emph{inner} vertex changes how the surrounding electrons respond to a propagating particle.
+The \emph{inner} vertex changes how the surrounding electrons respond to a propagating particle.
 Through $P$, it modifies the screened interaction $W$ in Eq.~\eqref{eq:screenW}.
-The \emph{outer} vertex changes how the particle interacts with this induced charge.\cite{Gruneis_2014,Ren_2015,Maggio_2017b}}
+The \emph{outer} vertex changes how the particle interacts with this induced charge.\cite{Gruneis_2014,Ren_2015,Maggio_2017b}
 
-\titou{Improving the screening alone can actually worsen molecular IPs.\cite{Lewis_2019,Bruneval_2021}
+Improving the screening alone can actually worsen molecular IPs.\cite{Lewis_2019,Bruneval_2021}
 As F\"orster and Bruneval showed, the two corrections can each shift an IP appreciably, yet leave it almost unchanged when taken together.\cite{Forster_2024}
 Correcting just one can undo a cancellation that made $GW$ so successful in the first place.
-We should therefore consider the two corrections together.}
+We should therefore consider the two corrections together.
 
-\titou{The difficulty lies in the structure of the vertex itself.
+The difficulty lies in the structure of the vertex itself.
 In $\Gamma(1,2;3)$, the first two points describe the propagation of the particle and the third specifies where we perturb the system.
 Each point denotes position, spin, and time.
 Even at equilibrium, $\Gamma$ depends on two independent frequencies.
 In forming $P$, we integrate over one of them.
 We thus lose information about $\Gamma$ that we still need for $\Sigma_{\mathrm{xc}}$.
-Knowing the improved $W$ alone is therefore insufficient to reconstruct the outer correction.}
+Knowing the improved $W$ alone is therefore insufficient to reconstruct the outer correction.
 
-\titou{The last of Hedin's five coupled equations determines the vertex.\cite{Hedin_1965,Golze_2019}
-In compact notation,}
+The last of Hedin's five coupled equations determines the vertex.\cite{Hedin_1965,Golze_2019}
+In compact notation,
 \begin{equation}\label{eq:hedinVertex}
-  \titou{\displaystyle
-    \Gamma=1+\fdv{\Sigma_{\mathrm{xc}}}{G}GG\Gamma.}
+  \displaystyle
+    \Gamma=1+\fdv{\Sigma_{\mathrm{xc}}}{G}GG\Gamma.
 \end{equation}
-\titou{Together with Eqs.~\eqref{eq:Dyson}, \eqref{eq:screenW}, and~\eqref{eq:vertexRoles}, this equation closes the system.
-Neglecting the second term on the right gives $\Gamma=1$ and hence $GW$.}
+Together with Eqs.~\eqref{eq:Dyson}, \eqref{eq:screenW}, and~\eqref{eq:vertexRoles}, this equation closes the system.
+Neglecting the second term on the right gives $\Gamma=1$ and hence $GW$.
 
-\titou{Curiously, the equation for the three-point vertex already involves a four-point quantity.
+Curiously, the equation for the three-point vertex already involves a four-point quantity.
 The functional derivative tells us how the self-energy at one pair of points changes when we vary $G$ at another.
-Including the Hartree term, the corresponding four-point kernel reads\cite{Baym_1961,Strinati_1988,Forster_2025}}
+Including the Hartree term, the corresponding four-point kernel reads\cite{Baym_1961,Strinati_1988,Forster_2025}
 \begin{equation}\label{eq:fourKernel}
-  \titou{\displaystyle
-    I(1,2;3,4)=\delta_{13}\delta_{24}v(1,4)
-    +\ii\fdv{\Sigma_{\mathrm{xc}}(1,3)}{G(4,2)}.}
+  \displaystyle
+    \Xi(1,2;3,4)=\delta_{13}\delta_{24}v(1,4)
+    +\ii\fdv{\Sigma_{\mathrm{xc}}(1,3)}{G(4,2)}.
 \end{equation}
-\titou{Here $\delta_{13}$ identifies points 1 and 3.
-This suggests working directly with $I$.
+Here $\delta_{13}$ identifies points 1 and 3.
+This suggests working directly with $\Xi$.
 In an equivalent four-point formulation of Hedin's equations, the same kernel enters the Bethe--Salpeter equation (BSE) for the two-body response $L$ and the correlation self-energy $\Sigma_{\mathrm c}$.\cite{Baym_1961,Onida_2002,Forster_2025}
-In compact notation,}
+In compact notation,
 \begin{equation}\label{eq:fourVertex}
-  \titou{\displaystyle
-    L=L_0+L_0 I L,
+  \displaystyle
+    L=L_0+L_0 \Xi L,
     \qquad
-    \Sigma_{\mathrm c}=\ii vG I L,}
+    \Sigma_{\mathrm c}=\ii vG \Xi L,
 \end{equation}
-\titou{where $L_0=-\ii GG$ describes an electron and a hole propagating independently.
-Keeping only the first term of Eq.~\eqref{eq:fourKernel} in both places recovers $GW$.}
+where $L_0=-\ii GG$ describes an electron and a hole propagating independently.
+Keeping only the first term of Eq.~\eqref{eq:fourKernel} in both places recovers $GW$.
 
-\titou{The advantage of the four-point formulation becomes clear once we approximate the kernel.
-With a static kernel and a mean-field propagator, the electron--hole problem reduces to a matrix eigenvalue problem.\cite{Rohlfing_2000,Cunningham_2023}
-F\"orster used the same static approximation to screened exchange both to describe the electron--hole attraction in the BSE and to correct the self-energy explicitly.\cite{Forster_2025}
-Only the energy transferred to the electron--hole pair enters the resulting response function.
-Both the response and the self-energy retain their frequency dependence.}
+The advantage of the four-point formulation becomes clear once we approximate the kernel.
+With a static kernel and a mean-field propagator, the electron-hole problem reduces to a matrix eigenvalue problem.\cite{Rohlfing_2000,Cunningham_2023}
+F\"orster used the same static approximation to screened exchange both to describe the electron-hole attraction in the BSE and to correct the self-energy explicitly.\cite{Forster_2025}
+Only the energy transferred to the electron-hole pair enters the resulting response function.
+Both the response and the self-energy retain their frequency dependence.
 
-\titou{On the ACC24 set of organic molecules, including both corrections in qs$GW$ changed the MAE in the first IPs by just $0.01$~eV.
+On the ACC24 set of organic molecules, including both corrections in qs$GW$ changed the MAE in the first IPs by just $0.01$~eV.
 For the EAs, however, the inner correction dominated and the MAE fell from $0.20$ to $0.07$~eV.\cite{Forster_2025}
-The cancellation that works so well for electron removal is much less effective for electron addition.}
+The cancellation that works so well for electron removal is much less effective for electron addition.
 
-\titou{There is a second difficulty.
-Adding a diagram to the self-energy does not ensure that the spectral function remains nonnegative.
-One can complete selected sets of diagrams to restore positivity,\cite{Stefanucci_2014,Uimonen_2015,Pavlyukh_2016,Bruneval_2025} or build a Hermitian matrix whose resolvent has this property from the outset.
-The latter strategy brings us back to ADC, this time with a screened interaction.\cite{Bruneval_2024,Marie_2026_ADC}
-The ADC-$G^3W^2$ construction includes an outer vertex correction and preserves the spectral representation.
+A vertex correction can improve an IP and still give a negative spectral weight elsewhere in the spectrum.
+One way to prevent this is to complete the set of diagrams so that the spectral function is positive semidefinite (PSD).\cite{Stefanucci_2014,Uimonen_2015,Pavlyukh_2016}
+Bruneval and F\"orster evaluated the second-order correction in $W$, known as $G^3W^2$, for atoms and molecules, retaining the full frequency dependence of both screened interactions.\cite{Bruneval_2024}
+Together with Pavlyukh, they subsequently analyzed the poles of $G^3W^2$ and devised a PSD extension of $GW$+2SOSEX, a screened second-order exchange approximation.\cite{Bruneval_2025}
+More recently, Pavlyukh, Bruneval, and F\"orster restored positivity in the BSE-based self-energy discussed above by including additional scattering processes involving triplet excitations.\cite{Pavlyukh_2026}
+
+We can also guarantee nonnegative spectral weights from the outset by constructing a Hermitian matrix.
+This brings us back to ADC, this time with a screened interaction.
+ADC-$G^3W^2$ incorporates an outer vertex correction while preserving the spectral representation.\cite{Marie_2026_ADC}
 Yet its valence IPs were less accurate on average than those of ADC-$GW$ in the molecular benchmark of Ref.~\citenum{Marie_2026_ADC}.
-What would happen if we improved the screening as well?}
+What would happen if we improved the screening as well?
 
 \subsection{What can we learn from coupled cluster?}
 
-\titou{At first sight, one might expect a calculation including all single and double excitations to contain the entire $GW$ series.
+At first sight, one might expect a calculation including all single and double excitations to contain the entire $GW$ series.
 The diagrammatic analysis of Lange and Berkelbach reveals a more interesting situation.\cite{Lange_2018}
 EOM-CCSD includes exchange and ladder contributions absent from $GW$, yet misses some of its ring diagrams.
-The two approximations overlap without either one containing the other.}
+The two approximations overlap without either one containing the other.
 
-\titou{The supermatrix in Eq.~\eqref{eq:GWmatrix} helps us locate the missing contributions.
+The supermatrix in Eq.~\eqref{eq:GWmatrix} helps us locate the missing contributions.
 The connection between RPA and direct-ring coupled-cluster doubles (CCD) relates the screening modes to ground-state amplitudes.\cite{Scuseria_2008,Scuseria_2013,Berkelbach_2018}
 In ECC we can vary excitation and de-excitation amplitudes independently and examine how each changes the couplings and the propagation of the intermediate configurations.\cite{Arponen_1983,Tolle_2026}
-Coveney and co-workers take the reverse route and ask which self-energy a given similarity-transformed Hamiltonian implies.\cite{Coveney_2025a,Coveney_2025b,Coveney_2025c}}
+Coveney and co-workers take the reverse route and ask which self-energy a given similarity-transformed Hamiltonian implies.\cite{Coveney_2025a,Coveney_2025b,Coveney_2025c}
 
 \subsection{Three particles, three pairs}
 
-\titou{Consider again the 2h1p configuration of our opening example.
+Consider again the 2h1p configuration of our opening example.
 The two holes can scatter with one another, or either hole can scatter with the excited electron.
 Having treated one pair, how should we account for the other two?
-This elementary question brings us to the Faddeev and parquet approaches.}
+This elementary question brings us to the Faddeev and parquet approaches.
 
-\titou{The Martin--Schwinger hierarchy links $G$ to the two-body and three-body Green's functions $G_2$ and $G_3$ through their equations of motion,\cite{Martin_1959,Dickhoff_2008}}
+The Martin--Schwinger hierarchy links $G$ to the two-body and three-body Green's functions $G_2$ and $G_3$ through their equations of motion,\cite{Martin_1959,Dickhoff_2008}
 \begin{equation}
   G \longrightarrow G_2 \longrightarrow G_3
   \longrightarrow \cdots.
@@ -885,7 +886,7 @@ The four-point function $G_2$ is related to the full two-body vertex $F$ through
 \end{equation}
 Here and below, $\sim$ suppresses permutations, numerical factors, and contractions over internal variables.
 Parquet theory\cite{DeDominicis_1964a,DeDominicis_1964b,Roulet_1969,Bickers_2004,Pudleiner_2019,Marie_2025b} organizes $F$ according to its reducibility
-in three channels $r$, namely direct and crossed electron--hole ($\ph$ and $\overline{\ph}$) and electron--electron or hole--hole ($\pp$),
+in three channels $r$, namely direct and crossed electron-hole ($\ph$ and $\overline{\ph}$) and electron-electron or hole-hole ($\pp$),
 \begin{equation}
   F = \Lambda + \sum_r \Phi_r,
   \qquad
@@ -943,15 +944,15 @@ with a kernel that we split according to which lines interact,\cite{Barbieri_200
 \begin{equation}\label{eq:Fkernel}
   \bcK(\omega) = \bcK_{\mathrm{line}}(\omega) + \sum_\alpha \bcK_\alpha(\omega) + \bcK_{\mathrm{3B}}(\omega).
 \end{equation}
-\titou{The first term dresses the individual propagating lines.
+The first term dresses the individual propagating lines.
 The sum runs over the three choices of interacting pair $\alpha$, with the third particle acting as a spectator.
 For a 2p1h configuration $(a,b,i)$, the pairs are $(a,b)$, $(a,i)$, and $(b,i)$, with $i$, $b$, and $a$ as the respective spectators.
-Each pair kernel $\bcK_\alpha$ plays a role analogous to that of a channel kernel $\Xi_r$ in parquet theory.}
+Each pair kernel $\bcK_\alpha$ plays a role analogous to that of a channel kernel $\Xi_r$ in parquet theory.
 The first-order pair contributions add up to $\bC_{11}^{(1)}$, the interaction block of ADC(3).
 The irreducible $\bcK_{\mathrm{3B}}$ connects all three lines and enters the self-energy first at fifth order in the Coulomb interaction.\cite{Kappl2025} This contribution is usually dropped in practice, which is known as the Faddeev approximation.\cite{Faddeev_1961,Rijsdijk1996} The second term on the \emph{r.h.s.} of Eq.~\eqref{eq:Fsigma} is usually dropped as well.
 
 In the Faddeev-ADC method,\cite{Barbieri_2001,Barbieri_2007,Degroote_2011} $\bcK_{\mathrm{line}}=\bO$, so that the lines are Hartree--Fock lines.
-\titou{The three pairs can still scatter in succession, but the kernel for each pair is determined independently by solving an RPA problem,}
+The three pairs can still scatter in succession, but the kernel for each pair is determined independently by solving an RPA problem,
 \begin{equation}\label{eq:pq:rpa}
   \pmqty{
     \bK_1 + \bC_\alpha & \bB_\alpha \\
@@ -985,30 +986,30 @@ Much like in the usual solution of the Bethe--Salpeter equation,\cite{Stratmann_
 for positive definite $\bN$, the self-energy can be upfolded into the form of Eq.~\eqref{eq:Momega}, with the effective Hamiltonian $\bN^{-1/2}\bH_{\mathrm F}\bN^{-1/2}$ in place of $\bK+\bC$ and the coupling $\widetilde{\bU}_{\mathrm F}\bN^{-1/2}$ in place of $\bU$.
 With $\bH_{\mathrm F}$ taken to first order, the first-order doubles amplitudes in place of the $\bZ_\alpha$ in Eq.~\eqref{eq:FU}, and supplemented with a suitable static self-energy, the ADC(3) self-energy is recovered.
 
-\titou{The effect of neglecting the backward amplitudes depends on how we treat the couplings.
+The effect of neglecting the backward amplitudes depends on how we treat the couplings.
 In the formulation of Barbieri and co-workers, the ADC(3) couplings are retained to ensure third-order completeness.\cite{Barbieri_2001,Barbieri_2007}
 The Tamm--Dancoff approximation (TDA) then recovers ADC(3).
 If we instead set $\bZ_\alpha=\bO$ also in Eq.~\eqref{eq:FU}, the couplings revert to first order while the interactions between the three lines survive.
 With the corresponding static term, this is the ADC(2)-X limit.\cite{Schirmer_1977,Schirmer_1978,Walter_1981,Schirmer_1983,Schirmer_1983a,vonNiessen_1984}
-Specifying a TDA kernel alone is therefore insufficient to identify the approximation.}
+Specifying a TDA kernel alone is therefore insufficient to identify the approximation.
 
-\titou{The metric in Eq.~\eqref{eq:FN} makes the price of this dressing particularly transparent.
+The metric in Eq.~\eqref{eq:FN} makes the price of this dressing particularly transparent.
 Near a triplet instability of the underlying time-dependent Hartree--Fock problem, the backward amplitudes can become large.\cite{Degroote_2011,Pavlyukh_2026}
 If an eigenvalue of $\bN$ approaches zero, the corresponding component of $\bN^{-1/2}$ grows without bound.
-Even a perfectly regular coupling can then become very large upon orthogonalization.}
+Even a perfectly regular coupling can then become very large upon orthogonalization.
 
-\titou{In CCD, the equations for different scattering channels are coupled, which can alleviate instabilities encountered when the channels are treated separately.\cite{Scuseria_2013,Shepherd_2014b}
+In CCD, the equations for different scattering channels are coupled, which can alleviate instabilities encountered when the channels are treated separately.\cite{Scuseria_2013,Shepherd_2014b}
 Replacing the individual pair amplitudes by CCD amplitudes is therefore an attractive numerical test.
-It leaves open how to modify the pair kernels, the couplings, and the metric consistently.}
+It leaves open how to modify the pair kernels, the couplings, and the metric consistently.
 
-\titou{Parquet theory tackles precisely this interplay between channels.\cite{Bickers_1991,Yang_2009,Pudleiner_2019}
+Parquet theory tackles precisely this interplay between channels.\cite{Bickers_1991,Yang_2009,Pudleiner_2019}
 Its full vertex, however, depends on several frequencies.
 Retaining this dependence calls for sophisticated numerical representations,\cite{Li_2019b,Eckhardt_2020,Wallerberger_2021,Krien_2021,Krien_2022,Kugler_2018,Fraboulet_2026} while a static treatment discards part of the dynamics.\cite{Marie_2025b}
-In particular, the simple argument for spectral positivity based on a single Hermitian matrix is no longer immediately available.}
+In particular, the simple argument for spectral positivity based on a single Hermitian matrix is no longer immediately available.
 
-\titou{Using the parquet kernel $\Xi_r$ directly for each Faddeev pair risks counting the same process twice.
+Using the parquet kernel $\Xi_r$ directly for each Faddeev pair risks counting the same process twice.
 A scattering process included in the kernel of one pair may already be generated by successive scatterings of different pairs in Eq.~\eqref{eq:FR}.
-Before combining the two approaches, we must identify this overlap and separate it from genuinely three-body irreducible contributions.}
+Before combining the two approaches, we must identify this overlap and separate it from genuinely three-body irreducible contributions.
 
 % ------------------------------------------------------------------------
 % \section{\texorpdfstring{\titou{What should we resum?}}{What should we resum?}}
@@ -1038,7 +1039,7 @@ Before combining the two approaches, we must identify this overlap and separate 
 % 
 % \titou{We are thus led back to a deceptively simple question.
 % If removing one electron leaves only a fraction of its spectral weight in the main line, where has the rest gone?}
-\bibliography{Perspective_v20_refs}
+\bibliography{Perspective_v24_refs}
 %%%%%%%%%%%%%%%%%%%%%%%%
 
 \end{document}
