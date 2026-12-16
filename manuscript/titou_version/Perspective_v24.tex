@@ -467,7 +467,6 @@ The diagonal matrix $\bK$ collects the zeroth-order energies of the 2p1h/2h1p, 3
 The matrix $\bC$ shifts their energies and couples them to one another, while $\bU$ couples them to the orbital space of 1h and 1p configurations.
 With $\bR_0=\pqty{\omega\bI-\bK}^{-1}$, the geometric series reads
 \begin{equation}\label{eq:CExpansion}
-  \displaystyle
   \pqty{\omega\bI-\bK-\bC}^{-1}
   =\bR_0+\bR_0\bC\bR_0+\cdots.
 \end{equation}
@@ -559,6 +558,7 @@ Which terms we sum to infinite order clearly matters.
 
 % ------------------------------------------------------------------------
 \subsection{Perturbative expansion: Screened Coulomb interaction}
+\label{sec:GW}
 
 \begin{figure*}[t!]
   \centering
@@ -588,13 +588,14 @@ To first order in $W$, the exchange-correlation (xc) self-energy reads
      G_{rs}(\omega + \omega') W_{pr,qs}(\omega').
 \end{equation}
 For a Hartree--Fock starting point, the exchange contribution is already included in the Fock operator and must be subtracted when forming the correction in Dyson's equation.
-The screened interaction obeys Hedin's equation\cite{Hedin_1965,Hedin_1999}
+The screened Coulomb interaction satisfies a Dyson-like equation,
 \begin{equation}\label{eq:screenW}
   W = v + v P W,
 \end{equation}
-where $P$ is the irreducible polarizability and products imply sums over orbital pairs. In $GW$, $P$ reduces to the bubble
+where $P$ is the irreducible polarizability and products imply sums over orbital pairs. 
+Within the $GW$ approximation, $P$ is approximated by the electron-hole bubble,
 \begin{equation}\label{eq:screenP}
-  \displaystyle P_{pq,rs}(\omega)=-\ii\int\frac{\dd{\omega'}}{2\pi}
+    P_{pq,rs}(\omega)=-\ii\int\frac{\dd{\omega'}}{2\pi}
     G_{pr}(\omega')G_{sq}(\omega'-\omega).
 \end{equation}
 Replacing $G$ by $G_0$ gives the independent-particle polarizability $\chi_0$.
@@ -610,7 +611,7 @@ One can picture the propagating charge and its accompanying cloud of electron-ho
 At first sight, we seem to have strayed quite far from ADC. Let us reverse the downfolding once more.
 For a Hartree--Fock starting point, the one-shot $G_0W_0$ approximation gives us a remarkably familiar matrix,\cite{Bintrim_2021,Monino_2022,Quintero_2022,Monino_2023,Scott_2023,Marie_2023}
 \begin{equation}\label{eq:GWmatrix}
-  \displaystyle \bH^{G_0W_0}=\pmqty{
+    \bH^{G_0W_0}=\pmqty{
     \beps & \bU^- & \bU^+ \\
     (\bU^-)^\dagger & \bK^- & \bO \\
     (\bU^+)^\dagger & \bO & \bK^+
@@ -666,7 +667,7 @@ And if part of the celebrated success of $GW$ for valence IPs rests on a cancell
 We return to this question in Sec.~\ref{sec:beyond}.
 
 % ------------------------------------------------------------------------
-\subsection{Dyson or non-Dyson?}\label{sec:pfsectors}
+\subsection{Dyson or non-Dyson}\label{sec:pfsectors}
 % The coupled-cluster self-energy is discussed below.
 
 Suppose that we are interested only in ionization potentials.
@@ -782,7 +783,6 @@ Simply deleting the 2p1h block would miss this contribution to the IP.
 Look at the last column of Fig.~\ref{fig:pfsectors}(a).
 With the supermatrix $\widetilde{\bH}$ of Eq.~\eqref{eq:ISRunion} and the transition matrix $\widetilde{\bff}$ shown in this column, the Dyson representation reads
 \begin{equation}\label{eq:dysonProjection}
-  \displaystyle
     \bG(z)=\widetilde{\bff}^\dagger
     \pqty{z\bI-\widetilde{\bH}}^{-1}\widetilde{\bff},
     \qquad \widetilde{\bff}=\pmqty{\bI\\\bO}.
@@ -804,7 +804,6 @@ We can repeat the procedure for electron addition to obtain a separate basis for
 In non-Dyson ADC, each ion has its own effective Hamiltonian $\bH^\pm$.
 The last column of Fig.~\ref{fig:pfsectors}(b) now contains the transition amplitudes $\bff^\pm$ for removing or adding an electron,
 \begin{equation}\label{eq:separateGF}
-  \displaystyle
     \bG^\pm(z)=(\bff^\pm)^\dagger
     \pqty{z\bI-\bH^\pm}^{-1}\bff^\pm.
 \end{equation}
@@ -833,7 +832,6 @@ How many vertices did we neglect in writing down $GW$?
 Hedin's equations contain a single three-point vertex $\Gamma$, but we set it to unity \emph{twice} in the preceding section.\cite{Hedin_1965,Schindlmayr_1998,Romaniello_2009a}
 Omitting internal sums and integrals, we obtain
 \begin{equation}\label{eq:vertexRoles}
-  \displaystyle
     P=-\ii GG\underbrace{\Gamma}_{\text{inner}},
     \qquad
     \Sigma_{\mathrm{xc}}=\ii GW\underbrace{\Gamma}_{\text{outer}}.
@@ -850,16 +848,14 @@ We should therefore consider the two corrections together.
 The difficulty lies in the structure of the vertex itself.
 In $\Gamma(1,2;3)$, the first two points describe the propagation of the particle and the third specifies where we perturb the system.
 Each point denotes position, spin, and time.
-Even at equilibrium, $\Gamma$ depends on two independent frequencies.
-In forming $P$, we integrate over one of them.
-We thus lose information about $\Gamma$ that we still need for $\Sigma_{\mathrm{xc}}$.
-Knowing the improved $W$ alone is therefore insufficient to reconstruct the outer correction.
+Even at equilibrium, the three-point vertex depends on two independent frequencies, namely the energy of the propagating particle and the energy transferred to its surroundings. 
+In forming $P$, we integrate over the former, whereas in forming $\Sigma_{\text{xc}}$, we integrate over the latter. Part of the information contained in the vertex is therefore lost when constructing the screened interaction. \titou{REF}
+Even exact knowledge of $W$ would generally be insufficient to reconstruct the outer vertex correction.
 
 The last of Hedin's five coupled equations determines the vertex.\cite{Hedin_1965,Golze_2019}
 In compact notation,
 \begin{equation}\label{eq:hedinVertex}
-  \displaystyle
-    \Gamma=1+\fdv{\Sigma_{\mathrm{xc}}}{G}GG\Gamma.
+    \Gamma=1+\fdv{\Sigma_{\text{xc}}}{G}GG\Gamma.
 \end{equation}
 Together with Eqs.~\eqref{eq:Dyson}, \eqref{eq:screenW}, and~\eqref{eq:vertexRoles}, this equation closes the system.
 Neglecting the second term on the right gives $\Gamma=1$ and hence $GW$.
@@ -868,16 +864,14 @@ Curiously, the equation for the three-point vertex already involves a four-point
 The functional derivative tells us how the self-energy at one pair of points changes when we vary $G$ at another.
 Including the Hartree term, the corresponding four-point kernel reads\cite{Baym_1961,Strinati_1988,Forster_2025}
 \begin{equation}\label{eq:fourKernel}
-  \displaystyle
-    \Xi(1,2;3,4)=\delta_{13}\delta_{24}v(1,4)
+    \Xi(1,2;3,4)=\delta(1,3)\delta(2,4)v(1,4)
     +\ii\fdv{\Sigma_{\mathrm{xc}}(1,3)}{G(4,2)}.
 \end{equation}
-Here $\delta_{13}$ identifies points 1 and 3.
+%Here $\delta(1,3)$ identifies points 1 and 3.
 This suggests working directly with $\Xi$.
 In an equivalent four-point formulation of Hedin's equations, the same kernel enters the Bethe--Salpeter equation (BSE) for the two-body response $L$ and the correlation self-energy $\Sigma_{\mathrm c}$.\cite{Baym_1961,Onida_2002,Forster_2025}
 In compact notation,
 \begin{equation}\label{eq:fourVertex}
-  \displaystyle
     L=L_0+L_0 \Xi L,
     \qquad
     \Sigma_{\mathrm c}=\ii vG \Xi L,
@@ -891,33 +885,39 @@ F\"orster used the same static approximation to screened exchange both to descri
 Only the energy transferred to the electron-hole pair enters the resulting response function.
 Both the response and the self-energy retain their frequency dependence.
 
-On the ACC24 set of organic molecules, including both corrections in qs$GW$ changed the MAE in the first IPs by just $0.01$~eV.
+\titou{On the ACC24 set of organic molecules, including both corrections in qs$GW$ changed the MAE in the first IPs by just $0.01$~eV.
 For the EAs, however, the inner correction dominated and the MAE fell from $0.20$ to $0.07$~eV.\cite{Forster_2025}
-The cancellation that works so well for electron removal is much less effective for electron addition.
+The cancellation that works so well for electron removal is much less effective for electron addition.}
+\PFL{Get more data for Antoine's set to replace this.}
 
 A vertex correction can improve an IP and still give a negative spectral weight elsewhere in the spectrum.
 One way to prevent this is to complete the set of diagrams so that the spectral function is positive semidefinite (PSD).\cite{Stefanucci_2014,Uimonen_2015,Pavlyukh_2016}
-Bruneval and F\"orster evaluated the second-order correction in $W$, known as $G^3W^2$, for atoms and molecules, retaining the full frequency dependence of both screened interactions.\cite{Bruneval_2024}
-Together with Pavlyukh, they subsequently analyzed the poles of $G^3W^2$ and devised a PSD extension of $GW$+2SOSEX, a screened second-order exchange approximation.\cite{Bruneval_2025}
+Bruneval and F\"orster evaluated the second-order correction in $W$, known as $G3W2$, for atoms and molecules, retaining the full frequency dependence of both screened interactions.\cite{Bruneval_2024}
+Together with Pavlyukh, they subsequently analyzed the poles of $G3W2$ and devised a PSD extension of $GW$+2SOSEX, a screened second-order exchange approximation.\cite{Bruneval_2025}
 More recently, Pavlyukh, Bruneval, and F\"orster restored positivity in the BSE-based self-energy discussed above by including additional scattering processes involving triplet excitations.\cite{Pavlyukh_2026}
 
 We can also guarantee nonnegative spectral weights from the outset by constructing a Hermitian matrix.
 This brings us back to ADC, this time with a screened interaction.
-ADC-$G^3W^2$ incorporates an outer vertex correction while preserving the spectral representation.\cite{Marie_2026_ADC}
-Yet its valence IPs were less accurate on average than those of ADC-$GW$ in the molecular benchmark of Ref.~\citenum{Marie_2026_ADC}.
-What would happen if we improved the screening as well?
+ADC-$G3W2$ incorporates an outer vertex correction while preserving the spectral representation.\cite{Marie_2026_ADC}
+Yet its valence IPs were less accurate on average than those of ADC-$GW$ in the molecular benchmark of Ref.~\citenum{Marie_2026_ADC} that we also consider here.
+%What would happen if we improved the screening as well?
 
 \subsection{What can we learn from coupled cluster?}
 
 At first sight, one might expect a calculation including all single and double excitations to contain the entire $GW$ series.
 The diagrammatic analysis of Lange and Berkelbach reveals a more interesting situation.\cite{Lange_2018}
-EOM-CCSD includes exchange and ladder contributions absent from $GW$, yet misses some of its ring diagrams.
-The two approximations overlap without either one containing the other.
 
-The supermatrix in Eq.~\eqref{eq:GWmatrix} helps us locate the missing contributions.
-The connection between RPA and direct-ring coupled-cluster doubles (CCD) relates the screening modes to ground-state amplitudes.\cite{Scuseria_2008,Scuseria_2013,Berkelbach_2018}
-In ECC we can vary excitation and de-excitation amplitudes independently and examine how each changes the couplings and the propagation of the intermediate configurations.\cite{Arponen_1983,Tolle_2026}
-Coveney and co-workers take the reverse route and ask which self-energy a given similarity-transformed Hamiltonian implies.\cite{Coveney_2025a,Coveney_2025b,Coveney_2025c}
+Imagine removing an electron from a molecule.
+As the resulting hole propagates, the surrounding electrons rearrange to screen it.
+One electron-hole pair may disappear before another is created, or the two may coexist for a while.
+The $GW$ approximation includes all time orderings of the ring diagrams, whereas IP-EOM-CCSD misses some of them as early as third order.\cite{Lange_2018}
+Recovering the full ring series within conventional EOM-CC requires triple excitations.\cite{Lange_2018,Tolle_2026}
+Conversely, IP-EOM-CCSD includes exchange and ladder diagrams absent from $GW$.\cite{Lange_2018}
+
+There is, however, another way to recover the missing contributions.
+As discussed in Sec.~\ref{sec:GW}, the RPA description of screening is closely related to direct-ring coupled-cluster doubles (CCD).\cite{Scuseria_2008,Scuseria_2013,Berkelbach_2018}
+In extended coupled cluster (ECC), we can vary the ground-state excitation and de-excitation amplitudes independently.\cite{Arponen_1983,Tolle_2026}
+With this additional freedom, the combined IP and EA equations reproduce the entire $G_0W_0$ spectrum using only direct-ring doubles in the ground-state parametrization.\cite{Tolle_2026}
 
 \subsection{Three particles, three pairs}
 
