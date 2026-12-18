@@ -1,0 +1,110 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{amsmath,txfonts}
+\usetikzlibrary{arrows.meta}
+\definecolor{blueG}{HTML}{185987}
+\definecolor{resp}{HTML}{BC492D}
+\definecolor{ink}{HTML}{192B39}
+\newlength{\FigWidth}\setlength{\FigWidth}{530pt}\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,font=\small,
+ dot/.style={circle,inner sep=0pt,minimum size=9pt,font=\scriptsize}]
+\foreach \x/\p/\t in {74/a/Electronic polaron,259/b/Valence ionization potentials,448/c/Core ionization potentials}{
+\node at (\x,259) {\textbf{(\p)}~~\t};}
+% Schematic change in the surrounding electron density, excluding the added electron.
+% Rust denotes depletion and pale blue denotes accumulation.
+\pgfdeclareradialshading{polarization}{\pgfpointorigin}{
+ color(0pt)=(resp!64);
+ color(11pt)=(resp!64);
+ color(16pt)=(resp!49);
+ color(21pt)=(resp!23);
+ color(26pt)=(white);
+ color(32pt)=(blueG!20);
+ color(37pt)=(blueG!26);
+ color(42pt)=(blueG!19);
+ color(48pt)=(blueG!6);
+ color(53pt)=(white)}
+\node[inner sep=0pt] at (59,188) {\pgfuseshading{polarization}};
+% Schematic electron-hole contributions to the polarization cloud.
+\begin{scope}[shift={(59,188)}]
+  \foreach \a in {0,60,...,300}{
+    \draw[ink!52,line width=.65pt] (\a:19pt)--(\a:38pt);
+    \node[dot,fill=resp,text=white] at (\a:19pt) {$+$};
+    \node[dot,draw=blueG,line width=.65pt,fill=white,text=blueG] at (\a:38pt) {$-$};
+  }
+\end{scope}
+\node[circle,fill=blueG,draw=white,line width=.7pt,text=white,minimum size=19pt,inner sep=0pt] at (59,188) {$e^-$};
+\draw[ink!80,line width=.5pt] (89,206)--(106,217)--(114,217);
+\node[anchor=west,align=left,font=\scriptsize,inner sep=2pt] at (114,217) {Polarization\\cloud};
+\draw[blueG!80,line width=.5pt] (67.66,183)--(106,159)--(114,159);
+\node[anchor=west,align=left,font=\scriptsize,text=blueG,inner sep=2pt] at (114,159) {Added\\electron};
+% The correlation part only
+\node at (74,117) {$\Sigma_{\mathrm c}^{G_0W_0}=\mathrm i\,{\color{blueG}G_0}({\color{resp}W_0-v})$};
+% Polarization bubbles and the bare Coulomb lines.
+% Draw the two vertical segments separately so dashes never overlap.
+\foreach \x/\n in {39/1,95/2}{
+  \begin{scope}[shift={(\x,41)}]
+    \draw[blueG,line width=1.1pt] (-16,0)--(16,0);
+    \fill[blueG] (-2.4,-2.35)--(2.8,0)--(-2.4,2.35)--cycle;
+    \foreach \s in {-16,16}{
+      \fill[blueG] (\s,0) circle (1.45pt);
+      \foreach \j in {1,...,\n}{
+        \draw[ink,line width=.78pt,dash pattern=on 2.4pt off 1.6pt]
+          (\s,{25*(\j-1)+1.3}) -- (\s,{25*\j-1.3});
+      }
+    }
+    \foreach \j in {1,...,\n}{
+      \begin{scope}[shift={(0,25*\j)}]
+        \draw[resp,line width=1pt] (0,0) ellipse [x radius=16pt,y radius=9.6pt];
+        \foreach \a in {0,180}{
+          \begin{scope}[rotate=\a]
+            \fill[resp] (16,0) circle (1.45pt);
+            \fill[resp] (-2.4,7.25)--(2.8,9.6)--(-2.4,11.95)--cycle;
+          \end{scope}
+        }
+      \end{scope}
+    }
+  \end{scope}
+}
+\node at (12,41) {$=$};
+\node at (67,41) {$+$};
+\node at (131,41) {$+\;\cdots$};
+\node[font=\footnotesize] at (39,25) {$\mathrm i{\color{blueG}G_0}v{\color{resp}\chi_0}v$};
+\node[font=\footnotesize] at (95,25) {$\mathrm i{\color{blueG}G_0}v{\color{resp}\chi_0}v{\color{resp}\chi_0}v$};
+% Ionization from the valence and core levels
+\foreach \x/\hole in {259/182,448/147}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink,-Stealth] (-36,141)--(-36,238) node[left] {$E$};
+\foreach \y in {147,154,168,175,182,196,203,219,226}{
+\draw[ink,line width=.82pt] (-16,\y)--(16,\y);
+\ifnum\y<189
+\fill[ink] (-7,\y) circle (1.7pt);
+\ifnum\y=\hole
+\draw[resp,line width=1pt,fill=white] (7,\y) circle(2.2pt);
+\else\fill[ink] (7,\y) circle (1.7pt);\fi\fi}
+\draw[resp,densely dotted,thick] (-24,189)--(21,189);
+\node[text=resp,font=\scriptsize] at (-29,189) {$\epsilon_{\rm F}$};
+\draw[blueG,line width=1pt,-Stealth] (17,\hole) to[out=48,in=-57] (22,238);
+\node[text=blueG] at (43,211) {$e^-$};
+\end{scope}}
+% Original v20 lower panels, with a shared width of 530 pt
+\begin{scope}[shift={(0,-2)},x=530pt,y=298.125pt,text=black]
+\begin{scope}[shift={(.337,.175)},x=.0324\FigWidth,y=.105\FigWidth,
+        font=\fontsize{6}{7}\selectfont]
+        \foreach \h in {0,0.5,1}{
+          \draw[gray!45] (0,\h) -- (11,\h);
+          \node[left,inner sep=1pt] at (0,\h) {\h};
+        }
+        \draw (0,1.04) -- (0,0) -- (11,0);
+        \node[rotate=90] at (-1.05,.5) {MAE (eV)};
+        \foreach \j/\v/\lab in {
+          0/.81/GF(2),1/.77/CC2,2/.18/CCSD,3/.04/CCSDT,4/.01/CCSDTQ,
+          5/.45/$G_0W_0$,6/.35/First,7/.52/Rest,
+          8/.34/qs$GW$,9/.21/First,10/.42/Rest}{
+            \draw[fill=black!18] (\j+.13,0) rectangle (\j+.87,\v);
+            \node[above,inner sep=1pt] at (\j+.5,\v) {\v};
+            \node[rotate=90,anchor=east,inner sep=2pt] at (\j+.5,0) {\lab};
+          }
+        \end{scope}
+\node[inner sep=0pt,anchor=south west] at (.719,0) {\includegraphics[width=154pt]{figures/violin_plot_core.pdf}};
+\end{scope}
+\end{tikzpicture}
+\end{document}
