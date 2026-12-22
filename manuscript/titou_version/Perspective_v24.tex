@@ -172,8 +172,10 @@ Where does the self-energy come from?
 
 % ------------------------------------------------------------------------
 \subsection{A two-configuration model}
+\jt{In the following, we would like to demonstrate how the one-body Green's function arises from the resolvent of an effective Hamiltonian, and its relation to the self-energy. 
+Note that this section relies on simplifications and sacrifices some rigour for the sake of clarity.}
 
-Suppose that we have diagonalized a Hermitian Hamiltonian $\bH$ in an orthonormal basis.
+Suppose that we have diagonalized a Hermitian effective Hamiltonian $\bH$ in an orthonormal basis.
 We would like to know how much of a particular basis state $\ket{1}$ we find in each eigenstate $\ket{s}$ of energy $\omega_s$.
 We need only inspect one row of the eigenvector matrix $\boldsymbol{Q}$, $Q_{1s}=\braket{1}{s}$. A convenient way of keeping track of both the energies and the weights is to form the resolvent of $\bH$,
 \begin{equation}\label{eq:pfres}
@@ -230,7 +232,7 @@ Each successive term in Eq.~\eqref{eq:Dyson} describes one more excursion from $
 Even in a two-dimensional space, infinitely many such excursions are possible.
 
 The spectral weights are equally informative.
-Normalizing the eigenvector at each root $\omega_s$ gives
+Normalizing the eigenvector at each root $\omega_s$ gives \cite{Canestraight_2025}
 \begin{equation}\label{eq:pfweight}
   Z_s=\abs{c_1^{(s)}}^2
   = \bqty{1 + \frac{V^2}{(\omega_s-E)^2}}^{-1}
@@ -310,7 +312,7 @@ For removal, we obtain
 \end{equation}
 The operator $E_0^N-\hH$ in this resolvent plays the role of the matrix in Eq.~\eqref{eq:pfmodel}.
 Resolving the identity in the ionic eigenstates $\ket{\Psi_\nu^{N\pm1}}$ of energies $E_\nu^{N\pm1}$ gives the Lehmann representation.\cite{Lehmann1954,Linderberg_2004}
-For the time-ordered one-body Green's function $G=G^-+G^+$ we approach the real axis from below for removal and from above for addition ($\eta\to0^+$),
+For the \jt{time-ordered} one-body Green's function $G=G^-+G^+$ \cite{FetterBook} we approach the real axis from below for removal and from above for addition ($\eta\to0^+$),
 
 \begin{equation}\label{eq:Lehmann}
   \begin{split}
@@ -330,6 +332,7 @@ The two sums carry complementary weights.
 For a spin orbital $p$ of occupation $n_p=\expval*{\fcre{p}\fani{p}}{\Psi_0^N}$, the removal weights sum to $n_p$ and the addition weights to $1-n_p$.
 We shall return to this observation in Sec.~\ref{sec:pfsectors}.
 
+\iffalse
 \titou{In the time domain, the same quantity reads
 \begin{equation}
   G_{pq}(t-t')=-\ii\expval{\mathcal{T}\bqty{\fani{p}(t)\fcre{q}(t')}}{\Psi_0^N}.
@@ -338,10 +341,12 @@ Here $\mathcal{T}$ orders the Heisenberg operators in time.
 For $t>t'$ an electron is added at $t'$ and removed at $t$.
 For $t<t'$ a hole propagates from $t$ to $t'$.}
 \PFL{Is this part really worth adding?}
+\fi
 
 Equations~\eqref{eq:Dyson} and \eqref{eq:Lehmann} are the many-electron counterparts of the two sides of Eq.~\eqref{eq:pftwo}.
 In the Lehmann representation we start from the ground state and ask which states of the two ions we can reach by removing or adding an electron.
-In the Dyson representation we seek $\bSig=\bG_0^{-1}-\bG^{-1}$ for a given $\bG_0$.
+This point of view is often referred to as the non-Dyson representation in the literature since the focus lies on states of the $(N\pm1)$-electron system rather than on the self-energy.
+In the Dyson representation [Eq.~\eqref{eq:Dyson}], we seek $\bSig=\bG_0^{-1}-\bG^{-1}$ for a given $\bG_0$, which illustrates also the connection between the two points of view.
 This second route allows us to locate the poles without explicitly constructing the many-electron eigenstates.
 The distinction becomes particularly useful when we have to decide what to approximate.
 
@@ -377,7 +382,7 @@ The negatives of the occupied and virtual orbital energies give the frozen-orbit
 
 In reality, the remaining electrons relax in the field of the hole upon ionization.
 Moreover, correlation affects both the neutral molecule and its ion.\cite{Cederbaum_1977a}
-In molecular quantum chemistry, the natural starting point is to expand these effects in powers of the fluctuation potential.
+In molecular quantum chemistry, the natural starting point to account for these effects (relaxation and correlation) is to expand these effects in powers of the fluctuation potential $\hat{V}$ [Eq.~\eqref{eq:HamPartitioning}].
 The situation is quite different in a metal.
 There, an expansion in the bare Coulomb interaction already encounters divergences at low order.
 Resummation techniques that avoid these divergences, such as those developed by Macke~\cite{Macke_1950}, Bohm and Pines~\cite{Bohm_1953}, and Gell-Mann and Brueckner~\cite{GellMann_1957}, are therefore essential.
@@ -411,6 +416,7 @@ where $\bSig(\infty)$ is the static, high-frequency limit and $\bM(\omega)$ is t
 Introducing a coupling constant $\lambda$, we use the M{\o}ller--Plesset partitioning,\cite{MP1934}
 \begin{equation}
   \hH(\lambda) = \hH_0 + \lambda \hV,
+  \label{eq:HamPartitioning}
 \end{equation}
 where $\hH_0$ is the Hartree--Fock zeroth-order Hamiltonian and $\hV$ the fluctuation potential.
 We denote the coefficient of $\lambda^k$ by a superscript $(k)$. Truncating at order $n$ and setting $\lambda=1$ gives
@@ -459,21 +465,21 @@ By GF(5), the target real-valued root has disappeared.
 
 Equation~\eqref{eq:shiftedpole} also suggests a remedy. We can leave the fraction intact and expand the coupling and the energy shift separately.
 This is the idea behind ADC.\cite{Schirmer_1983,Schirmer_1991,Schirmer_2018,Dreuw_2023}
-The matrix counterpart of the left-hand side reads
+The matrix counterpart of the left-hand side for the addition ($+$) and removal ($-$) processes reads
 \begin{equation}\label{eq:Momega}
-  \bM(\omega) = \bU \pqty{\omega\bI - \bK - \bC}^{-1} \bU^\dagger.
+  \bM^{\pm }(\omega) = \bU^{\pm } \pqty{\omega\bI - \bK^{\pm } - \bC^{\pm }}^{-1} \bU^{{\pm,\dagger}}.
 \end{equation}
-The diagonal matrix $\bK$ collects the zeroth-order energies of the 2p1h/2h1p, 3p2h/3h2p, \dots\ configurations.
-The matrix $\bC$ shifts their energies and couples them to one another, while $\bU$ couples them to the orbital space of 1h and 1p configurations.
-With $\bR_0=\pqty{\omega\bI-\bK}^{-1}$, the geometric series reads
+The diagonal matrix $\bK^{\pm}$ collects the zeroth-order energies of the 2p1h/2h1p, 3p2h/3h2p, \dots\ configurations.
+The matrix $\bC^{\pm}$ shifts their energies and couples them to one another, while $\bU^{\pm}$ couples them to the orbital space of 1h and 1p configurations.
+With $\bR^{\pm}_0=\pqty{\omega\bI-\bK^{\pm}}^{-1}$, the geometric series reads
 \begin{equation}\label{eq:CExpansion}
-  \pqty{\omega\bI-\bK-\bC}^{-1}
-  =\bR_0+\bR_0\bC\bR_0+\cdots.
+  \pqty{\omega\bI-\bK^{\pm}-\bC^{\pm}}^{-1}
+  =\bR^{\pm}_0+\bR^{\pm}_0\bC^{\pm}\bR^{\pm}_0+\cdots.
 \end{equation}
 For our Hartree--Fock reference, both $\bU$ and $\bC$ start at first order,
 \begin{align}\label{eq:UExpansion}
-    \bU &= \lambda\bU^{(1)}+\lambda^2\bU^{(2)}+\cdots,\\
-    \bC &= \lambda\bC^{(1)}+\lambda^2\bC^{(2)}+\cdots.
+    \bU^{\pm} &= \lambda\bU^{\pm,(1)}+\lambda^2\bU^{\pm,(2)}+\cdots,\\
+    \bC^{\pm} &= \lambda\bC^{\pm,(1)}+\lambda^2\bC^{\pm,(2)}+\cdots.
 \end{align}
 We use Eq.~\eqref{eq:CExpansion} to match the expansion of Eq.~\eqref{eq:Momega} to the dynamical part of Eq.~\eqref{eq:GFNSelfEnergy_n} through order $n$.
 We then set $\lambda=1$ and retain the inverse in Eq.~\eqref{eq:Momega}.
@@ -484,13 +490,14 @@ Even if we stop there, the configurations can now interact arbitrarily many time
 We can now reverse the downfolding of Eq.~\eqref{eq:pffold}.
 The single coupling $V$ becomes a matrix $\bU$, and the energy $E$ of the eliminated configuration becomes the entire block $\bK+\bC$.
 Restoring these configurations explicitly, often called \emph{upfolding}, gives the ADC supermatrix
-
 \begin{equation}\label{eq:ISRunion}
-  \widetilde{\bH} = \pmqty{
-    \beps + \bSig(\infty) & \bU \\
-    \bU^\dagger & \bK + \bC
+    \bH^{G_0W_0}=\pmqty{
+    \beps + \bSig(\infty)& \bU^- & \bU^+ \\
+    (\bU^-)^\dagger & \bK^- + \bC^- & \bO \\
+    (\bU^+)^\dagger & \bO & \bK^+ + \bC^+
   }.
 \end{equation}
+
 This linear Hermitian eigenvalue problem has real eigenvalues.
 The squared norms of the upper components of its normalized eigenvectors give the pole strengths.
 Downfolding the lower block recovers the inverse Green's function at any chosen ADC order,
@@ -559,6 +566,9 @@ Which terms we sum to infinite order clearly matters.
 % ------------------------------------------------------------------------
 \subsection{Perturbative expansion: Screened Coulomb interaction}
 \label{sec:GW}
+
+\JT{Write Hedin's equations and then just write the SOS of the $GW$ self-energy}
+
 
 \begin{figure*}[t!]
   \centering
@@ -698,10 +708,16 @@ Both processes start from the same neutral ground state, but the two ions evolve
 
 What is a 2p1h configuration doing in the calculation of an ionization energy?
 The answer is hiding in Eq.~\eqref{eq:Sigma2}.
-For an occupied spin orbital $k$, evaluate the first sum at $p=q=k$ and $\omega=\epsilon_k$.
-We recognize the contributions to the second-order M{\o}ller--Plesset (MP2) correlation energy of the neutral molecule from all electron pairs involving $k$.\cite{Pickup_1973,Cederbaum_1977a}
-Remove the electron in $k$ and we lose this correlation energy.
-Simply deleting the 2p1h block would miss this contribution to the IP.
+For an occupied spin orbital $k$, evaluate both sums at $p=q=k$ and $\omega=\epsilon_k$.
+In the first sum, we recognize the contributions to the second-order M{\o}ller--Plesset (MP2) correlation energy of the neutral molecule from all electron pairs involving $k$.
+Remove the electron in $k$ and we lose this correlation energy, which increases the IP.
+Simply deleting the 2p1h block would miss this \emph{pair-removal} contribution.
+The second sum contains two further effects.
+Terms with $i=k$ or $j=k$ describe the relaxation of the remaining orbitals around the hole and lower the IP.
+Terms with $i,j\neq k$ describe \emph{pair relaxation}: in the cation, the remaining electron pairs can correlate by exciting into the vacated orbital $k$.
+To second order, the self-energy thus contains relaxation, pair removal, and pair relaxation.\cite{Pickup_1973,Cederbaum_1977a}
+
+\JT{now make connection to non-Dyson}
 
 \begin{figure*}[t]
   \centering
